@@ -13,3 +13,8 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Experiment raw outputs (contain names and OCR text); RESULTS.md, results/summary.json and runs/ are committed
+experiments/results/app/
+experiments/results/gemini/
+experiments/results/tesseract/

@@ -11,13 +11,34 @@ dates count as the most serious error, because they could mark an expired worker
 
 | File | What it does |
 |---|---|
-| `run_gemini.py` | Approach A: sends each image to Gemini (free tier) and asks for JSON |
-| `run_tesseract.py` | Approach B: Tesseract OCR + transparent rules (`ocr_rules.py`) |
-| `evaluate.py` | Compares both with the ground truth and writes `RESULTS.md` |
+| `run_app.py` | **M4:** runs the CertiKeep app's own extraction (`certikeep/extraction.py`) on every scan — measures exactly what the product does |
+| `run_gemini.py` | Approach A (M2): sends each image to Gemini and asks for JSON |
+| `run_tesseract.py` | Approach B (M2): Tesseract OCR + transparent rules (`ocr_rules.py`) |
+| `evaluate.py` | Compares every method with the ground truth and writes `RESULTS.md` (summary, accuracy per document type, before/after runs) |
+| `runs/` | Saved scores of earlier runs (`evaluate.py --save-run LABEL`), used for the before/after table. No names or raw text. |
 | `validation.py` | Checks in code (expiry after issue, plausible range, known worker, low confidence) + status rules |
 | `common.py` | Shared helpers: date parsing (FR/DE/EN), certificate types, file handling |
-| `ground_truth.example.csv` | Template for `ground_truth.csv` |
-| `workers.example.csv` | Template for `workers.csv` (names of known workers) |
+| `ground_truth.csv` | What is printed on each document, typed by a person. `source` says where it comes from; anything marked `synthetic` / `specimen` counts as invented |
+| `workers.csv` | Names of known workers (pseudonyms for real documents) |
+
+## M4: measuring the app before and after a change
+
+```bash
+python experiments/run_app.py                                   # app's extraction on every scan
+python experiments/evaluate.py --save-run baseline --note "M3 prompt, gemini-3.5-flash-lite"
+# ... change certikeep/extraction.py (prompt, model, preprocessing) ...
+python experiments/run_app.py
+python experiments/evaluate.py --save-run prompt-v2 --note "what changed"
+```
+
+`RESULTS.md` then shows both runs side by side, overall and per document type. Only compare runs
+on the same set of documents (the table shows the dataset of each run). If every document in
+`ground_truth.csv` is invented, the report says so at the top: those numbers only show that the
+pipeline works, not how accurate it is on real certificates.
+
+Real certificates: replace the name with a pseudonym (and add it to `workers.csv`), set `source`
+to where it came from (e.g. `redacted, Company A, received 2026-12-03`), use a paid-tier Gemini key,
+and do not commit the scan.
 
 ## Steps
 
