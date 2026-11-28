@@ -39,7 +39,19 @@
 ## Cost estimate — [date]
 Experiment: €0 (Gemini free tier, Tesseract is open source, Apache-2.0: https://github.com/tesseract-ocr/tesseract/blob/main/LICENSE).
 
-Production estimate for the chosen approach: [if Gemini: tokens per certificate image from `results/gemini` × current paid price for the model from https://ai.google.dev/gemini-api/docs/pricing; if Tesseract: hosting cost]. Example customer: 40 workers × 4 certificates = 160 documents per year → [€ per customer per year].
+On average for a single document, Gemini uses around 1700 input tokens and 700 output tokens (including a marging of error).
+
+If a company sends in approximately 200 certificates per month, their cost would total to :
+- (1700 * 200) * 12 = 4080000 of input tokens per year of Gemini 3.6 Flash
+- (700 * 200) * 12 = 1680000 of output tokens per year of Gemini 3.6 Flash
+
+Which equates to around :
+
+| Token type | Usage | Price / 1M tokens | Cost |
+|---|---:|---:|---:|
+| Input | 4M | $0.75 | $3.00 |
+| Output | 1.6M | $3.75 | $6.00 |
+| **Total** | **5.6M** | | **$9.00** |
 
 ## Architecture
 
