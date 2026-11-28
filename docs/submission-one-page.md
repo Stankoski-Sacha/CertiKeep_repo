@@ -93,3 +93,4 @@ We would switch approach if, on a larger set (≥ 30 documents), the other appro
 | Review screen: scan next to extracted fields, confirm button (M3) | [owner] | [date] |
 | Workers × certificates status table + reminders (M3) | [owner] | [date] |
 | Audit export with confirmed_by / confirmed_at (M3) | [owner] | [date] |
+| Made costs approximations for regular company usage | Sacha | |
