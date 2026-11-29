@@ -31,6 +31,12 @@ python experiments/run_app.py
 python experiments/evaluate.py --save-run prompt-v2 --note "what changed"
 ```
 
+`run_app.py` switches off the app's backup model by default: if the main model is busy, the
+document is retried and, if it still fails, left out — never read by another model. Otherwise one run
+can silently mix two models and before/after comparisons mean nothing. Options:
+`--model <name>` to measure another model, `--with-fallback` to measure the product exactly as it
+behaves (backup included). The report warns when a run mixes models.
+
 `RESULTS.md` then shows both runs side by side, overall and per document type. Only compare runs
 on the same set of documents (the table shows the dataset of each run). If every document in
 `ground_truth.csv` is invented, the report says so at the top: those numbers only show that the

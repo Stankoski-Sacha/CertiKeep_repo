@@ -9,3 +9,4 @@ specimen_07_scaffolding_DE.pdf,Jane Doe,scaffolding,2025-05-03,2028-05-03,yes,sy
 specimen_08_crane_EN.pdf,John Smith,crane,2021-09-20,2026-09-20,yes,synthetic specimen (team-made),EN landscape; expired
 specimen_09_electrical_FR.pdf,Sophie Martin,electrical,2025-06-12,2028-06-12,yes,synthetic specimen (team-made),FR; "date d'échéance" wording
 specimen_blurry.png,,,,,no,synthetic specimen (team-made),page 2 blurred on purpose
+real_stm_appointment_letter_FR_DE.pdf,,other,,,yes,"real, redacted: STM appointment letter (convocation), employer and signatory blacked out; given by [to fill], received 2026-11-29","Not a certificate: no fit/unfit, no expiry. Letter date 29/01/2026 and appointment 05/02/2026 are distractors. FR page 1, DE page 2; low-res screenshot (~85 dpi)"

@@ -30,6 +30,18 @@ Rules:
 - Do not calculate an expiry date from the issue date and a validity period.
 - For each field give confidence "high", "medium" or "low".
 - Set readable=false if the image is too blurry, cut off, or not a certificate.
+
+First decide whether the document IS a certificate: a document that itself proves a training was
+passed, a licence was granted, or a person was found fit for work. Letters ABOUT a certificate or an
+exam are NOT certificates: appointment letters / convocations, exam requests, reminders, invoices,
+registration confirmations, cover letters. For those:
+- certificate_type: "other"
+- issue_date and expiry_date: null (a letter date or appointment date is never an issue or expiry date)
+- worker_name: null unless the name is clearly printed
+- notes: say what kind of document it is.
+
+Date format: every date on these documents is written DAY first, whatever the separator
+(05.09.2026, 05/09/2026, 05-09-2026 all mean 5 September 2026 -> "2026-09-05"). Never read a date month first.
 {workers}"""
 
 _FIELD_SCHEMA = {

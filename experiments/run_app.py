@@ -10,12 +10,17 @@ parsing), so any change to the app's extraction can be measured before/after:
     python experiments/run_app.py
     python experiments/evaluate.py --save-run after-prompt-v2
 
+By default the app's backup model is switched off, so a busy main model is retried
+instead of silently replaced (a run that mixes models can't be compared with another run).
+Use --with-fallback to measure the product exactly as it behaves, backup model included.
+
 GEMINI_API_KEY is read from the environment or the repo's .env file.
 Only send real certificates through a paid-tier key (free-tier inputs may be used by Google).
 """
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 import time
 from pathlib import Path
@@ -31,6 +36,10 @@ def main() -> None:
     ap.add_argument("--scans", default=str(SCANS_DIR))
     ap.add_argument("--pause", type=float, default=7.0, help="seconds between documents (free tier is rate-limited)")
     ap.add_argument("--retries", type=int, default=3, help="retries when Gemini is busy or over quota")
+    ap.add_argument("--model", help="model to measure (default: the app's GEMINI_MODEL / default model)")
+    ap.add_argument("--with-fallback", action="store_true",
+                    help="allow the app's backup model when the main one is busy, as in the product. Off by default "
+                         "so every document in a run is read by the same model and runs stay comparable")
     args = ap.parse_args()
 
     try:
@@ -38,7 +47,14 @@ def main() -> None:
         load_dotenv(REPO / ".env")
     except ImportError:
         pass
-    from certikeep.extraction import ExtractionError, extract
+    # extraction.model_chain() reads these at call time.
+    if args.model:
+        os.environ["GEMINI_MODEL"] = args.model
+    if not args.with_fallback:
+        os.environ["GEMINI_FALLBACK_MODEL"] = ""
+    from certikeep.extraction import ExtractionError, extract, model_chain
+    chain = model_chain()
+    print(f"[app] models: {' -> '.join(chain)}" + ("" if args.with_fallback else " (no fallback)"))
 
     workers = load_workers()
     files = list_scans(Path(args.scans))
