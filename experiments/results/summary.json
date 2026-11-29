@@ -1,6 +1,6 @@
 {
   "app": {
-    "documents": 10,
+    "documents": 12,
     "accuracy": {
       "worker_name": 1.0,
       "certificate_type": 1.0,
@@ -10,19 +10,19 @@
     "overall": 1.0,
     "per_field": {
       "worker_name": {
-        "correct": 9,
+        "correct": 11,
         "abstained_ok": 1
       },
       "certificate_type": {
-        "correct": 10
+        "correct": 12
       },
       "issue_date": {
-        "correct": 9,
+        "correct": 11,
         "abstained_ok": 1
       },
       "expiry_date": {
         "correct": 8,
-        "abstained_ok": 2
+        "abstained_ok": 4
       }
     },
     "per_type": {
@@ -88,19 +88,28 @@
           "issue_date": 1,
           "expiry_date": 1
         }
+      },
+      "forklift": {
+        "docs": 2,
+        "ok": {
+          "worker_name": 2,
+          "certificate_type": 2,
+          "issue_date": 2,
+          "expiry_date": 2
+        }
       }
     },
     "models": [
       "gemini-3.5-flash-lite"
     ],
-    "correct_fields": 40,
-    "total_fields": 40,
+    "correct_fields": 48,
+    "total_fields": 48,
     "dangerous": 0,
     "dangerous_caught": 0,
     "expiry_dangerous": 0,
     "unreadable_total": 0,
     "unreadable_flagged": 0,
-    "avg_latency": 3.932
+    "avg_latency": 3.565
   },
   "gemini": {
     "documents": 9,
@@ -196,32 +205,34 @@
     "avg_latency": 53.66333333333333
   },
   "tesseract": {
-    "documents": 10,
+    "documents": 12,
     "accuracy": {
-      "worker_name": 0.9,
-      "certificate_type": 0.9,
-      "issue_date": 0.7,
-      "expiry_date": 0.9
+      "worker_name": 0.75,
+      "certificate_type": 0.9166666666666666,
+      "issue_date": 0.5833333333333334,
+      "expiry_date": 0.8333333333333334
     },
-    "overall": 0.85,
+    "overall": 0.7708333333333334,
     "per_field": {
       "worker_name": {
         "correct": 9,
-        "invented": 1
+        "invented": 1,
+        "missed": 2
       },
       "certificate_type": {
-        "correct": 9,
+        "correct": 11,
         "wrong": 1
       },
       "issue_date": {
         "correct": 7,
-        "missed": 2,
-        "invented": 1
+        "missed": 3,
+        "invented": 1,
+        "wrong": 1
       },
       "expiry_date": {
         "correct": 8,
-        "abstained_ok": 1,
-        "invented": 1
+        "abstained_ok": 2,
+        "invented": 2
       }
     },
     "per_type": {
@@ -287,16 +298,25 @@
           "issue_date": 0,
           "expiry_date": 0
         }
+      },
+      "forklift": {
+        "docs": 2,
+        "ok": {
+          "worker_name": 0,
+          "certificate_type": 2,
+          "issue_date": 0,
+          "expiry_date": 1
+        }
       }
     },
     "models": [],
-    "correct_fields": 34,
-    "total_fields": 40,
-    "dangerous": 4,
-    "dangerous_caught": 4,
-    "expiry_dangerous": 1,
+    "correct_fields": 37,
+    "total_fields": 48,
+    "dangerous": 6,
+    "dangerous_caught": 6,
+    "expiry_dangerous": 2,
     "unreadable_total": 0,
     "unreadable_flagged": 0,
-    "avg_latency": 1.909
+    "avg_latency": 1.9808333333333332
   }
 }
