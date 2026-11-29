@@ -1,27 +1,28 @@
 {
   "app": {
-    "documents": 9,
+    "documents": 10,
     "accuracy": {
       "worker_name": 1.0,
       "certificate_type": 1.0,
-      "issue_date": 0.7777777777777778,
+      "issue_date": 1.0,
       "expiry_date": 1.0
     },
-    "overall": 0.9444444444444444,
+    "overall": 1.0,
     "per_field": {
       "worker_name": {
-        "correct": 9
+        "correct": 9,
+        "abstained_ok": 1
       },
       "certificate_type": {
-        "correct": 9
+        "correct": 10
       },
       "issue_date": {
-        "correct": 7,
-        "wrong": 2
+        "correct": 9,
+        "abstained_ok": 1
       },
       "expiry_date": {
         "correct": 8,
-        "abstained_ok": 1
+        "abstained_ok": 2
       }
     },
     "per_type": {
@@ -30,7 +31,7 @@
         "ok": {
           "worker_name": 4,
           "certificate_type": 4,
-          "issue_date": 3,
+          "issue_date": 4,
           "expiry_date": 4
         }
       },
@@ -57,7 +58,7 @@
         "ok": {
           "worker_name": 1,
           "certificate_type": 1,
-          "issue_date": 0,
+          "issue_date": 1,
           "expiry_date": 1
         }
       },
@@ -78,20 +79,28 @@
           "issue_date": 1,
           "expiry_date": 1
         }
+      },
+      "other": {
+        "docs": 1,
+        "ok": {
+          "worker_name": 1,
+          "certificate_type": 1,
+          "issue_date": 1,
+          "expiry_date": 1
+        }
       }
     },
     "models": [
-      "gemini-3.5-flash-lite",
-      "gemini-3.6-flash"
+      "gemini-3.5-flash-lite"
     ],
-    "correct_fields": 34,
-    "total_fields": 36,
-    "dangerous": 2,
+    "correct_fields": 40,
+    "total_fields": 40,
+    "dangerous": 0,
     "dangerous_caught": 0,
     "expiry_dangerous": 0,
     "unreadable_total": 0,
     "unreadable_flagged": 0,
-    "avg_latency": 14.603333333333333
+    "avg_latency": 3.932
   },
   "gemini": {
     "documents": 9,
@@ -187,28 +196,32 @@
     "avg_latency": 53.66333333333333
   },
   "tesseract": {
-    "documents": 9,
+    "documents": 10,
     "accuracy": {
-      "worker_name": 1.0,
-      "certificate_type": 1.0,
-      "issue_date": 0.7777777777777778,
-      "expiry_date": 1.0
+      "worker_name": 0.9,
+      "certificate_type": 0.9,
+      "issue_date": 0.7,
+      "expiry_date": 0.9
     },
-    "overall": 0.9444444444444444,
+    "overall": 0.85,
     "per_field": {
       "worker_name": {
-        "correct": 9
+        "correct": 9,
+        "invented": 1
       },
       "certificate_type": {
-        "correct": 9
+        "correct": 9,
+        "wrong": 1
       },
       "issue_date": {
         "correct": 7,
-        "missed": 2
+        "missed": 2,
+        "invented": 1
       },
       "expiry_date": {
         "correct": 8,
-        "abstained_ok": 1
+        "abstained_ok": 1,
+        "invented": 1
       }
     },
     "per_type": {
@@ -265,16 +278,25 @@
           "issue_date": 1,
           "expiry_date": 1
         }
+      },
+      "other": {
+        "docs": 1,
+        "ok": {
+          "worker_name": 0,
+          "certificate_type": 0,
+          "issue_date": 0,
+          "expiry_date": 0
+        }
       }
     },
     "models": [],
     "correct_fields": 34,
-    "total_fields": 36,
-    "dangerous": 0,
-    "dangerous_caught": 0,
-    "expiry_dangerous": 0,
+    "total_fields": 40,
+    "dangerous": 4,
+    "dangerous_caught": 4,
+    "expiry_dangerous": 1,
     "unreadable_total": 0,
     "unreadable_flagged": 0,
-    "avg_latency": 1.2933333333333334
+    "avg_latency": 1.909
   }
 }

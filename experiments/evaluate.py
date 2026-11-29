@@ -261,6 +261,11 @@ def write_report(gt: dict, results: dict, runs: list[dict]) -> str:
          lambda r: f"{r['unreadable_flagged']}/{r['unreadable_total']}" if r["unreadable_total"] else "–")
     line("Average time per document", lambda r: f"{r['avg_latency']:.1f} s")
     out.append("")
+    for m in methods:
+        if len(results[m]["models"]) > 1:
+            out += [f"> ⚠️ **{METHOD_NAMES[m]}: documents were read by different models** "
+                    f"({', '.join(results[m]['models'])}), because the backup model took over when the main one "
+                    "was busy. Don't compare this run with others; re-run with `run_app.py` (no fallback by default).", ""]
 
     out += per_type_section(results, methods)
     out += runs_section(runs)
@@ -331,6 +336,9 @@ def save_run(label: str, note: str, gt: dict, results: dict) -> None:
     run = {"label": label, "date": date.today().isoformat(), "saved_at": datetime.now().isoformat(timespec="seconds"),
            "note": note, "dataset": dataset_info(gt),
            "methods": {m: {k: r[k] for k in keep} for m, r in results.items()}}
+    for m, r in results.items():
+        if len(r["models"]) > 1:
+            print(f"warning: {m} mixes models ({', '.join(r['models'])}) — this run is not comparable with others")
     RUNS_DIR.mkdir(parents=True, exist_ok=True)
     path = RUNS_DIR / f"{label}.json"
     if path.exists():
