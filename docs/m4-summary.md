@@ -10,7 +10,7 @@
 
 | M3 feedback | What we did | Status |
 |---|---|---|
-| All test documents were invented | Added the first real document (redacted). |
+| All test documents were invented | Added the first real document (redacted) and two official forklift licence forms (BG ETEM), filled in by hand | Started: 1 real, 2 official forms; real training certificates still to come |
 | No accuracy results | The experiment now runs the app's own extraction, reports fields correct per document type, and saves runs for before/after comparison (`experiments/RESULTS.md`) | Done; to re-run on real set |
 | No business numbers | [price, cost per document, hosting] | [to do] |
 | Gemini free tier and personal data | Data protection plan below | Draft |
@@ -37,6 +37,7 @@ To keep runs comparable:
 | ID | Type | Source | Real? | Notes |
 |---|---|---|---|---|
 | real_stm_appointment_letter_FR_DE | STM appointment letter (not a certificate) | Real, employer and signatory blacked out | Trap document: two dates, no fit/unfit, no expiry |
+| form_bgetem_A, form_bgetem_B | Forklift licence (DE) | Official blank form BG ETEM S271 (07/23), filled in by hand by the team | Real form, invented content | Handwritten (iPad, PDF export). No expiry field. B has six dates: birth date, training period, training date, extra training, two instructions |
 | specimen-1 … specimen-4 | Medical fitness (FR, EN, DE, FR) | Made by the team | Invented | Birth date / signing date as distractors; one without expiry |
 | specimen_05 … specimen_09 | First aid, working at height, scaffolding, crane, electrical (EN/FR/DE) | Made by the team | Invented | |
 
@@ -85,6 +86,27 @@ documents that changed are repeated 5 times. Answers are not always identical be
 **What these results do not show.** 9 of the 10 documents are invented and clean; 100% on them says little about
 real scans and phone photos.
 
+### Handwritten forklift licences (official form)
+
+To get closer to real documents without personal data, we downloaded the official blank German forklift licence
+form (BG ETEM, order no. S271, version 07/23) and filled in two copies by hand with pseudonyms:
+- **A:** training only (date `04.03.2025`, which reads as 3 April if read month first).
+- **B:** training plus extra training and two instruction dates: six dates on one page, only one of them the
+  issue date (the training date, 12.06.2024).
+
+The correct expiry is **empty**: the form has no expiry field.
+
+| | App (`prompt-v2`) | Tesseract |
+|---|---|---|
+| Form A | 4/4 | 2/4 (name and date missed) |
+| Form B | 4/4 | 1/4: issue date read as **2014**-10-09, and the training date taken as an expiry date |
+| Repeated 5 times | Same answer 5/5 on both | – |
+
+Run `prompt-v2-forms-pdf` (12 documents: 1 real, 2 official forms, 9 invented): app **48/48**, Tesseract 37/48
+with 2 invented expiry dates, both flagged by validation.
+
+Limits: these are clean PDF exports with neat handwriting. Photos of the printed forms are still to be tested.
+
 ## Other findings
 
 - **The backup model is less accurate on distractor dates.** When `gemini-3.5-flash-lite` was overloaded, the app
@@ -93,7 +115,11 @@ real scans and phone photos.
 - **Medical fitness certificates are health data** As of now we haven't managed to get hands on real medical certificates,
   so all results are based on specimens. 
 - **Tesseract (M2 comparison)** on the same set: 34/40, with one invented expiry date (it took the STM appointment
-  date). This confirms the M2 choice of Gemini.
+  date). On the handwritten forms it fell to 3/8. This confirms the M2 choice of Gemini.
+- **A valid forklift licence can never turn green.** German forklift licences have no expiry date; the driver stays
+  authorised as long as they receive regular instruction ("Unterweisung").  CertiKeep needs an expiry date to show *valid*, so both forms correctly end up in *needs review* with
+  "no expiry date found", but a company can't mark them valid either. This is a design gap, not an extraction error.
+  Possible fix: certificate types whose validity is "last instruction within N months" instead of an expiry date.
 
 ## Business numbers
 
@@ -127,11 +153,12 @@ How we handled test data: names replaced by pseudonyms, real files kept locally 
 
 ## Known bugs and limitations
 
-1. **Small, mostly invented test set** (1 real of 10). 
+1. **Small, mostly invented test set** (1 real, 2 official forms with invented content, 9 invented; 12 in total).
 2. **Non-certificates** are now recognised in our test, but only one such document was tested.
 3. **Backup model** reads distractor dates less reliably (see above).
 4. **No login**: the reviewer types their name (unchanged since M3).
-5. **Certificates without a printed expiry date** stay *needs review* (unchanged since M3).
+5. **Certificates without a printed expiry date** stay *needs review* (unchanged since M3). The official German forklift
+   licence has no expiry field at all, so this affects a whole certificate type (see Other findings).
 6. **One certificate per file** (unchanged since M3).
 7. **No email reminders** yet (unchanged since M3).
 8. **Free-tier Gemini** in the current version: only for consented or redacted documents.
