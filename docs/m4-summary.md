@@ -3,7 +3,7 @@
 
 **Team:** Sacha Stankoski · Luc Muller · Mattéo Nere
 **Repository:** https://github.com/Stankoski-Sacha/CertiKeep_repo — tagged version **`m4`**: https://github.com/Stankoski-Sacha/CertiKeep_repo/tree/m4
-**Demo video (narrated, unlisted):** [link]
+**Demo video (narrated, unlisted):** [https://youtu.be/KNHEKr04hKQ]
 **Run it:** README, 5 steps (unchanged since M3).
 
 ## What changed since M3
@@ -241,5 +241,5 @@ How we handled test data: names replaced by pseudonyms, real files kept locally 
 | Person | Contribution (files, features, decisions) |
 |---|---|
 | Sacha | Gemini cost per document: first estimate (28 Nov), then updated with the token counts measured on our test documents and the price of the app's model (`gemini-3.5-flash-lite`) (Costs and data protection, operational costs) |
-| Luc | Pricing: price proposal, cost per customer and margin, based on the time saved from interview A (Costs and data protection, price); new narrated demo video [link] |
+| Luc | Pricing: price proposal, cost per customer and margin, based on the time saved from interview A (Costs and data protection, price); new narrated demo video [https://youtu.be/KNHEKr04hKQ] |
 | Matteo | Accuracy tests with documents: `experiments/run_app.py` (runs the app's own extraction), per-type results and saved before/after runs in `evaluate.py`; test set with the real redacted STM letter, the official BG ETEM forklift forms (iPad PDFs and phone photos); prompt fix `prompt-v2` (non-certificates, day-first dates) and its 5× repeat checks |
