@@ -2,7 +2,7 @@
 
 
 **Team:** Sacha Stankoski · Luc Muller · Mattéo Nere
-**Repository:** https://github.com/Stankoski-Sacha/CertiKeep_repo — tagged version **`m4`**: [link after tagging]
+**Repository:** https://github.com/Stankoski-Sacha/CertiKeep_repo — tagged version **`m4`**: https://github.com/Stankoski-Sacha/CertiKeep_repo/tree/m4
 **Demo video (narrated, unlisted):** [link]
 **Run it:** README, 5 steps (unchanged since M3).
 
@@ -12,10 +12,10 @@
 |---|---|---|
 | All test documents were invented | Added the first real document (redacted) and two official forklift licence forms (BG ETEM), filled in by hand | Started: 1 real, 2 official forms; real training certificates still to come |
 | No accuracy results | The experiment now runs the app's own extraction, reports fields correct per document type, and saves runs for before/after comparison (`experiments/RESULTS.md`) | Done; to re-run on real set |
-| No business numbers | [price, cost per document, hosting] | [to do] |
-| Gemini free tier and personal data | Data protection plan below | Draft |
-| Thin team descriptions | Rewritten below | [each person] |
-| Video had no narration | [re-recorded with voice] | [to do] |
+| No business numbers | Measured cost per document, hosting estimate, price proposal (Costs and data protection) | Cost done; price and hosting to confirm |
+| Gemini free tier and personal data | Plan with cited Google terms: paid tier, EU endpoint (Vertex AI), DPA, retention | Plan; not implemented |
+| Thin team descriptions | Rewritten below with concrete files, features and decisions per person | Done |
+| Video had no narration | Re-recorded with voice, following a scene-by-scene script (`docs/m4-video-script.md`) | In progress (Luc) |
 
 ## Accuracy: how we measure it
 
@@ -38,6 +38,7 @@ To keep runs comparable:
 |---|---|---|---|---|
 | real_stm_appointment_letter_FR_DE | STM appointment letter (not a certificate) | Real, employer and signatory blacked out | Trap document: two dates, no fit/unfit, no expiry |
 | form_bgetem_A, form_bgetem_B | Forklift licence (DE) | Official blank form BG ETEM S271 (07/23), filled in by hand by the team | Real form, invented content | Handwritten (iPad, PDF export). No expiry field. B has six dates: birth date, training period, training date, extra training, two instructions |
+| photo_bgetem_A_1 … A_3, photo_bgetem_B | Forklift licence (DE) | Same two forms, printed, filled in by hand on paper, photographed with a phone | Real form, invented content | A: three photos (rotated, folded open, skewed). B: upside down, crumpled, slightly blurred |
 | specimen-1 … specimen-4 | Medical fitness (FR, EN, DE, FR) | Made by the team | Invented | Birth date / signing date as distractors; one without expiry |
 | specimen_05 … specimen_09 | First aid, working at height, scaffolding, crane, electrical (EN/FR/DE) | Made by the team | Invented | |
 
@@ -105,13 +106,33 @@ The correct expiry is **empty**: the form has no expiry field.
 Run `prompt-v2-forms-pdf` (12 documents: 1 real, 2 official forms, 9 invented): app **48/48**, Tesseract 37/48
 with 2 invented expiry dates, both flagged by validation.
 
-Limits: these are clean PDF exports with neat handwriting. Photos of the printed forms are still to be tested.
+**Phone photos of the printed forms (30 Nov).** We printed the form, filled it in by pen and took four phone
+photos: three of form A (rotated, folded open, skewed) and one of form B (upside down, crumpled, slightly blurred).
+
+| Photo | App (`prompt-v2`) | Repeated 5 times | Tesseract |
+|---|---|---|---|
+| A, photo 1 (rotated, flat) | 3/4: issue date **2025-03-09** instead of 2025-03-04 | Same wrong date 5/5, confidence "high" | 0/3 read (all empty) |
+| A, photo 2 (folded open) | 3/4: issue date **2025-03-09** | Same wrong date 5/5, confidence "high" | 0/3 read |
+| A, photo 3 (skewed) | 4/4 | Correct 5/5 | 0/3 read |
+| B (upside down, crumpled) | 4/4: found the training date among six dates | Correct 5/5 | marked unreadable |
+
+Run `prompt-v2-photos` (16 documents: 1 real, 6 forklift forms, 9 invented): app **62/64 (97%)**, Tesseract 41/64 (64%).
+
+**What this shows.** The first real error on a phone photo: the handwritten "04" was read as "09". It is a
+wrong issue date with *high* confidence, every time, so neither a confidence threshold nor running the AI twice
+would catch it. Validation did not catch it either: 9 March 2025 is a plausible date. Here the document still went
+to *needs review*, but only because the form has no expiry date. On a certificate with an expiry date, the
+reviewer comparing the field with the scan is the only safeguard. The same form as a clean iPad PDF was read
+correctly 5/5, so photo quality matters more than handwriting alone.
+
+Limits: one person's handwriting, one phone, one pen; four photos of two forms.
 
 ## Other findings
 
 - **The backup model is less accurate on distractor dates.** When `gemini-3.5-flash-lite` was overloaded, the app
   fell back to `gemini-3.6-flash`, which took the signing date instead of the exam date on two specimens. On busy
-  days accuracy can drop without anyone noticing. [Decision: keep fallback / show which model read the document / …]
+  days accuracy can drop. The fallback stays, so uploads still work when the main model is busy, but it is not
+  silent: the review page says which model read the document ("Suggested by …") and the audit trail records it.
 - **Medical fitness certificates are health data** As of now we haven't managed to get hands on real medical certificates,
   so all results are based on specimens. 
 - **Tesseract (M2 comparison)** on the same set: 34/40, with one invented expiry date (it took the STM appointment
@@ -121,51 +142,91 @@ Limits: these are clean PDF exports with neat handwriting. Photos of the printed
   "no expiry date found", but a company can't mark them valid either. This is a design gap, not an extraction error.
   Possible fix: certificate types whose validity is "last instruction within N months" instead of an expiry date.
 
-## Business numbers
+## Costs and data protection
 
-| Item | Value | Source / how measured |
+### Operational costs
+
+| Item | Cost | Source / how measured |
 |---|---|---|
-| Gemini cost per document | [€ …] | [tokens measured per call × price for `gemini-3.5-flash-lite`, link, date checked] |
-| Documents per company per month | [N] | [from interviews] |
-| Gemini cost per company per month | [€ …] | |
-| Hosting (server, database, storage, backups) | [€ … / month] | [provider, plan] |
-| **Price** | [€ … per company per month] | [reasoning: time saved from interviews, competitors] |
-| Margin | [ … ] | |
+| Gemini extraction (`gemini-3.5-flash-lite`) | **≈ $0.00075 per document** (max $0.00086) | **Measured** on our 12 test documents: on average 1,310 input + 142 output tokens per document (max 1,783 in total). Price: $0.30 per 1M input tokens and $2.50 per 1M output tokens, paid standard tier ([Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), checked 30 Nov 2026) |
+| Hosting (app + database + file storage) | **≈ €7 per month** excl. VAT for one small server in Germany, with backups | **Proposal:** Hetzner CX23 (2 vCPU, 4 GB RAM, 40 GB disk): €5.49/month + €0.50 IPv4 since 15 June 2026 ([price tracker](https://trackvps.com/hetzner-cloud-pricing), [2026 price changes](https://agentdeals.dev/hetzner-pricing-2026), checked 30 Nov 2026), plus automatic backups (+20% of the server price ≈ €1.10). The CX23 is reported as sometimes sold out; the next plan up costs more. Prices have risen twice in 2026, so we budget €10/month |
+Documents are sent as images or PDFs, so they are billed as image tokens. Our test documents are clean scans and
+PDFs. Phone photos and multi-page documents may use more tokens; the 2-page STM letter used 1,752.
 
-Note: the cost estimate on `main` (Sacha, 28 Nov) uses Gemini 3.6 Flash and estimated tokens. The app's main
-model is `gemini-3.5-flash-lite`, so it has to be redone with measured tokens and that model's price.
+**Example (assumption, to confirm in interviews):** a construction company with 100 workers tracks about 300
+certificates. Most are valid for 2 to 5 years, so it uploads roughly 60–150 documents a year. Even budgeting
+$0.001 per document, including re-runs, that is **$0.06–0.15 a year** in AI costs. AI cost is negligible; hosting
+and support are the real costs.
 
-## Data protection for real customers
+### Price (proposal, to validate in interviews)
 
-Worker certificates are personal data; medical fitness certificates are health data. For real customers we would:
-- **Use the paid Gemini API**, not the free tier. [Check and cite Google's current terms: on the paid tier, prompts
-  and responses are not used to improve Google's products. Link + date checked.]
-- **Sign a data processing agreement** with each customer company (CertiKeep processes data on their behalf), and
-  accept Google's data processing terms as our sub-processor. [EU data location: check what Google offers.]
-- **Store only what is needed.** For medical fitness: fit / not fit and valid until, never medical details.
-- **Retention:** [delete scans after confirmation / after N months; keep the confirmed record and audit trail].
-- **Access:** login per user (today there is none, see limitations), so only the company's reviewers see its
-  workers' documents.
-- **Inform workers** that their certificates are processed and by whom.
+| | |
+|---|---|
+| **Price** | €39/month for 10–49 workers, €79/month for 50–249. Based on interview A: 3.5 h/month of HR time ≈ €190 at Luxembourg labour cost, so the customer saves roughly 4–5× the price. To validate in the next interviews. |
+| Cost per company per month | AI: < €0.02. Hosting: one server can serve many small customers, so with 10 customers ≈ €0.70–1.00 each |
+| Margin | Almost all of the price, before support, development and sales time |
+| Why customers would pay | One interviewed company (36 employees) spends about 10 minutes a day checking certificates and sending reminders by hand: about **3.5 hours a month** (10 min × 21 working days) |
+
+### Personal data and GDPR
+
+Worker certificates are personal data (name, date of birth, qualifications, dates). Medical fitness certificates
+are **health data** (GDPR Art. 9), which has stricter rules.
+
+**Roles.** The customer company is the **controller** of its workers' data. CertiKeep is the **processor** and
+signs a data processing agreement with each customer. Google is our **sub-processor**, under Google's data
+processing terms.
+
+**Today (prototype).** The app uses the free Gemini tier. Google's terms say content sent to unpaid services is
+used to improve Google's products, and human reviewers may read inputs and outputs
+([Gemini API terms](https://ai.google.dev/gemini-api/terms), [pricing page](https://ai.google.dev/gemini-api/docs/pricing),
+checked 30 Nov 2026). So we only use our own, consented or redacted documents, never real customer data. There is
+no login yet: the reviewer types their name, so the audit trail records a name, not a verified identity.
+
+**For production we would:**
+- **use a paid account.** On the paid tier Google does not use prompts, files or responses to improve its
+  products. They are still logged for a limited time for abuse detection
+  ([Gemini API terms](https://ai.google.dev/gemini-api/terms), [data logging policy](https://ai.google.dev/gemini-api/docs/logs-policy));
+- **process in the EU.** The standard Gemini API routes requests globally, with no data-residency guarantee.
+  Google Cloud's Vertex AI offers an EU endpoint that keeps processing inside the EU
+  ([data residency](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/data-residency)). Google's
+  data-residency page lists Gemini 3.5 Flash-Lite for the EU multi-region endpoint (`aiplatform.eu.rep.googleapis.com`;
+  not single regions such as `europe-west4`), so we would switch to it without changing model. The EU multi-region
+  does not include the UK or Switzerland;
+- for medical fitness, store only **fit / not fit and valid until**, never medical details;
+- **retention (proposal):** keep a scan while the certificate is valid plus 12 months, so it can be shown in an
+  inspection, then delete it and keep only the confirmed record and the audit trail;
+- add **login and roles**, so only the company's reviewers see its workers' documents and the audit trail records
+  verified users;
+- encrypt files in transit (HTTPS) and at rest;
+- inform workers that their certificates are processed, by whom, and how long they are kept.
 
 How we handled test data: names replaced by pseudonyms, real files kept locally and not committed.
 
+### What already exists
+
+- Nothing turns green on the AI's word alone: a person checks every field next to the scan and confirms it.
+- Every upload, AI answer, correction and confirmation is in the audit trail (time and name typed, CSV export).
+- Impossible dates (expiry before issue, out of range) are flagged in code, and failed AI reads go to *needs review*
+  with empty fields. A plausible wrong date is not caught in code (see the phone photos above).
 
 ## Known bugs and limitations
 
-1. **Small, mostly invented test set** (1 real, 2 official forms with invented content, 9 invented; 12 in total).
-2. **Non-certificates** are now recognised in our test, but only one such document was tested.
-3. **Backup model** reads distractor dates less reliably (see above).
-4. **No login**: the reviewer types their name (unchanged since M3).
-5. **Certificates without a printed expiry date** stay *needs review* (unchanged since M3). The official German forklift
+1. **Small, mostly invented test set** (1 real, 2 official forms with invented content as PDF and as 4 phone
+   photos, 9 invented; 16 in total).
+2. **Handwritten dates on phone photos can be misread with high confidence** (04 → 09 on two of four photos,
+   5/5 times). Validation cannot catch a plausible wrong date; only the human check against the scan does.
+3. **Non-certificates** are now recognised in our test, but only one such document was tested.
+4. **Backup model** reads distractor dates less reliably (see above).
+5. **No login**: the reviewer types their name (unchanged since M3).
+6. **Certificates without a printed expiry date** stay *needs review* (unchanged since M3). The official German forklift
    licence has no expiry field at all, so this affects a whole certificate type (see Other findings).
-6. **One certificate per file** (unchanged since M3).
-7. **No email reminders** yet (unchanged since M3).
-8. **Free-tier Gemini** in the current version: only for consented or redacted documents.
+7. **One certificate per file** (unchanged since M3).
+8. **No email reminders** yet (unchanged since M3).
+9. **Free-tier Gemini** in the current version: only for consented or redacted documents.
 
 ## Who did what since M3
 | Person | Contribution (files, features, decisions) |
 |---|---|
-| Sacha | |
-| Luc |  |
-| Mattéo |  |
+| Sacha | Gemini cost per document: first estimate (28 Nov), then updated with the token counts measured on our test documents and the price of the app's model (`gemini-3.5-flash-lite`) (Costs and data protection, operational costs) |
+| Luc | Pricing: price proposal, cost per customer and margin, based on the time saved from interview A (Costs and data protection, price); new narrated demo video [link] |
+| Matteo | Accuracy tests with documents: `experiments/run_app.py` (runs the app's own extraction), per-type results and saved before/after runs in `evaluate.py`; test set with the real redacted STM letter, the official BG ETEM forklift forms (iPad PDFs and phone photos); prompt fix `prompt-v2` (non-certificates, day-first dates) and its 5× repeat checks |
