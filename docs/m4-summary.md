@@ -109,21 +109,33 @@ with 2 invented expiry dates, both flagged by validation.
 **Phone photos of the printed forms (30 Nov).** We printed the form, filled it in by pen and took four phone
 photos: three of form A (rotated, folded open, skewed) and one of form B (upside down, crumpled, slightly blurred).
 
-| Photo | App (`prompt-v2`) | Repeated 5 times | Tesseract |
+| Photo | App, `prompt-v2` (5 reads) | App, M3 prompt (5 reads) | Tesseract |
 |---|---|---|---|
-| A, photo 1 (rotated, flat) | 3/4: issue date **2025-03-09** instead of 2025-03-04 | Same wrong date 5/5, confidence "high" | 0/3 read (all empty) |
-| A, photo 2 (folded open) | 3/4: issue date **2025-03-09** | Same wrong date 5/5, confidence "high" | 0/3 read |
-| A, photo 3 (skewed) | 4/4 | Correct 5/5 | 0/3 read |
-| B (upside down, crumpled) | 4/4: found the training date among six dates | Correct 5/5 | marked unreadable |
+| A, photo 1 (rotated, flat) | 3/4: issue date **2025-03-09** instead of 2025-03-04, 5/5 times, confidence "high" | Issue date correct 5/5 | 0/3 read (all empty) |
+| A, photo 2 (folded open) | 3/4: issue date **2025-03-09**, 5/5 times, confidence "high" | Issue date correct 5/5 | 0/3 read |
+| A, photo 3 (skewed) | 4/4, 5/5 times | not tested | 0/3 read |
+| B (upside down, crumpled) | 4/4, 5/5 times: found the training date among six dates | not tested | marked unreadable |
 
 Run `prompt-v2-photos` (16 documents: 1 real, 6 forklift forms, 9 invented): app **62/64 (97%)**, Tesseract 41/64 (64%).
 
-**What this shows.** The first real error on a phone photo: the handwritten "04" was read as "09". It is a
-wrong issue date with *high* confidence, every time, so neither a confidence threshold nor running the AI twice
-would catch it. Validation did not catch it either: 9 March 2025 is a plausible date. Here the document still went
-to *needs review*, but only because the form has no expiry date. On a certificate with an expiry date, the
-reviewer comparing the field with the scan is the only safeguard. The same form as a clean iPad PDF was read
-correctly 5/5, so photo quality matters more than handwriting alone.
+**What this shows: `prompt-v2` caused a regression.** On two photos the handwritten "04" was read as "09". We
+first assumed photo quality was the cause. Re-running the same two photos with the M3 prompt gave the correct date
+10/10 times, while `prompt-v2` gave the wrong date 10/10 times. So the prompt change that fixed the STM letter broke
+these photos, most likely through the new date rule (its example date, `05.09.2026`, contains "09"; not yet proven).
+
+| | STM letter (real) | Photos A1 + A2 |
+|---|---|---|
+| M3 prompt | read as medical certificate, letter date as issue date | correct |
+| `prompt-v2` | `other`, no dates | issue date 2025-03-09 |
+
+Neither prompt is right on both yet. Finding a prompt that is (re-run on the whole set, 5× on these three
+documents) is the next step. We found the regression only because the photos were added to the set and every
+change is re-run; the overall score (97%) hides it.
+
+Why this error is dangerous: it is a wrong issue date with *high* confidence, every time, so neither a confidence
+threshold nor running the AI twice would catch it. Validation did not catch it either: 9 March 2025 is a plausible
+date. Here the document still went to *needs review*, but only because the form has no expiry date. On a
+certificate with an expiry date, the reviewer comparing the field with the scan is the only safeguard.
 
 Limits: one person's handwriting, one phone, one pen; four photos of two forms.
 
@@ -213,8 +225,9 @@ How we handled test data: names replaced by pseudonyms, real files kept locally 
 
 1. **Small, mostly invented test set** (1 real, 2 official forms with invented content as PDF and as 4 phone
    photos, 9 invented; 16 in total).
-2. **Handwritten dates on phone photos can be misread with high confidence** (04 → 09 on two of four photos,
-   5/5 times). Validation cannot catch a plausible wrong date; only the human check against the scan does.
+2. **The current prompt (`prompt-v2`) misreads a handwritten date on two phone photos** (04 → 09, 5/5 times,
+   high confidence); the M3 prompt read them correctly but fails on the STM letter. Not fixed yet. Validation
+   cannot catch a plausible wrong date; only the human check against the scan does.
 3. **Non-certificates** are now recognised in our test, but only one such document was tested.
 4. **Backup model** reads distractor dates less reliably (see above).
 5. **No login**: the reviewer types their name (unchanged since M3).
