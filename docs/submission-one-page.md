@@ -36,22 +36,32 @@
 
 **What the experiment does not show.** [N] documents is a small sample; one document can change the result. We tested only the layouts we had access to.
 
-## Cost estimate — [date]
+## Cost estimate — 30 Nov 2026
 Experiment: €0 (Gemini free tier, Tesseract is open source, Apache-2.0: https://github.com/tesseract-ocr/tesseract/blob/main/LICENSE).
 
-On average for a single document, Gemini uses around 1700 input tokens and 700 output tokens (including a marging of error).
+**Per document (measured).** We measured the tokens Gemini reports for every call on our 12 test documents, with
+the app's model `gemini-3.5-flash-lite` and the app's prompt: on average **1,310 input and 142 output tokens** per
+document (max 1,783 in total; the 2-page letter used 1,752). At the paid-tier price of $0.30 per 1M input and
+$2.50 per 1M output tokens ([Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), checked 30 Nov 2026):
 
-If a company sends in approximately 200 certificates per month, their cost would total to :
-- (1700 * 200) * 12 = 4080000 of input tokens per year of Gemini 3.6 Flash
-- (700 * 200) * 12 = 1680000 of output tokens per year of Gemini 3.6 Flash
+- 1,310 × $0.30 / 1M = $0.00039 input + 142 × $2.50 / 1M = $0.00036 output → **≈ $0.00075 per document** (max $0.00086)
 
-Which equates to around :
+**Per company per year.** A company with 100 workers tracks about 300 certificates; most are valid 2–5 years,
+so it uploads roughly 60–150 documents a year (assumption, to confirm in interviews). The last row is a heavy case
+(200 documents a month).
 
-| Token type | Usage | Price / 1M tokens | Cost |
+| Documents | Input tokens | Output tokens | Cost per year |
 |---|---:|---:|---:|
-| Input | 4M | $0.75 | $3.00 |
-| Output | 1.6M | $3.75 | $6.00 |
-| **Total** | **5.6M** | | **$9.00** |
+| 60 / year | 78,600 | 8,520 | $0.05 |
+| 150 / year | 196,500 | 21,300 | $0.11 |
+| 2,400 / year (200 / month) | 3,144,000 | 340,800 | $1.80 |
+
+AI cost is negligible. Hosting (≈ €7/month for one small server with backups, shared by many customers) and support
+are the real costs. Full costs, price and data protection: [`docs/m4-summary.md`](m4-summary.md).
+
+Earlier version (28 Nov): 1,700 input / 700 output tokens were estimated, with the price of Gemini 3.6 Flash (the
+app's backup model). Measured output is 5× smaller and the main model is cheaper, so the cost per document dropped
+about 5×; the conclusion (AI cost is negligible) is unchanged.
 
 ## Architecture
 
