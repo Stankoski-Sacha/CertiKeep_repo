@@ -28,7 +28,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
-from common import FIELDS, RESULTS_DIR, SCANS_DIR, list_scans, load_workers, mime_type, save_record  # noqa: E402
+from common import RESULTS_DIR, SCANS_DIR, list_scans, load_workers, mime_type, save_record  # noqa: E402
 
 
 def main() -> None:
@@ -40,6 +40,8 @@ def main() -> None:
     ap.add_argument("--with-fallback", action="store_true",
                     help="allow the app's backup model when the main one is busy, as in the product. Off by default "
                          "so every document in a run is read by the same model and runs stay comparable")
+    ap.add_argument("--track-usage", action="store_true",
+                    help="also save Gemini's token counts (usage_metadata) in each result")
     args = ap.parse_args()
 
     try:
@@ -52,6 +54,8 @@ def main() -> None:
         os.environ["GEMINI_MODEL"] = args.model
     if not args.with_fallback:
         os.environ["GEMINI_FALLBACK_MODEL"] = ""
+    if args.track_usage:
+        os.environ["GEMINI_TRACK_USAGE"] = "1"
     from certikeep.extraction import ExtractionError, extract, model_chain
     chain = model_chain()
     print(f"[app] models: {' -> '.join(chain)}" + ("" if args.with_fallback else " (no fallback)"))
@@ -85,12 +89,14 @@ def main() -> None:
             continue
         record = {
             "file": f.name, "method": "app", "model": ex.model, "readable": ex.readable,
-            "fields": {k: {"value": ex.fields[k], "confidence": ex.confidences[k]} for k in FIELDS},
-            "latency_s": ex.latency_s, "raw": ex.raw,
+            "document_kind": ex.document_kind,
+            "fields": {k: {"value": v, "confidence": ex.confidences[k]} for k, v in ex.fields.items()},
+            "latency_s": ex.latency_s, "usage": ex.usage, "raw": ex.raw,
         }
         save_record(record, "app")
         summary = ", ".join(f"{k}={v['value']}" for k, v in record["fields"].items())
-        print(f"[app] {f.name} ({ex.model}, {ex.latency_s}s): readable={ex.readable} | {summary}")
+        tokens = f" | tokens={ex.usage}" if ex.usage else ""
+        print(f"[app] {f.name} ({ex.model}, {ex.latency_s}s): readable={ex.readable} | {summary}{tokens}")
         if i < len(files) - 1:
             time.sleep(args.pause)
     if failed:

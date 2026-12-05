@@ -104,3 +104,4 @@ We would switch approach if, on a larger set (≥ 30 documents), the other appro
 | Workers × certificates status table + reminders (M3) | [owner] | [date] |
 | Audit export with confirmed_by / confirmed_at (M3) | [owner] | [date] |
 | Made costs approximations for regular company usage | Sacha | |
+| Made the ID scans with 100 ids from the MIDV-2020 dataset | Sacha | |
