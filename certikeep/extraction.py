@@ -7,41 +7,69 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 from dataclasses import dataclass, field
 
 from .domain import CERT_TYPES, canonical_cert_type, parse_date
 
-FIELDS = ["worker_name", "certificate_type", "issue_date", "expiry_date"]
+FIELDS = ["worker_name", "certificate_type", "issue_date", "expiry_date"]   # asked for every document
+ID_FIELDS = ["id_type", "id_number", "issuing_country", "issuing_country_code",
+             "date_of_birth", "sex", "address"]                             # identity documents only
+ALL_FIELDS = FIELDS + ID_FIELDS
+DATE_FIELDS = {"issue_date", "expiry_date", "date_of_birth"}
+DOCUMENT_KINDS = ["certificate", "identity_document", "other"]
+ID_TYPES = ["id_card", "passport", "residence_permit", "driving_licence", "other"]
 
-PROMPT = """You are reading ONE worker certificate (training certificate, licence, or
-medical fitness-for-work certificate) uploaded by a company.
+PROMPT = """You are reading ONE document that a company uploaded about one of its workers: either a
+certificate (training certificate, licence, medical fitness-for-work certificate) or an identity
+document (ID card, passport, residence permit, driving licence).
 
-Extract exactly these fields:
-- worker_name: full name of the person the certificate is about (not the doctor, trainer or company).
-- certificate_type: one of {types}. Use "other" if none fits.
+Step 1 - set document_kind:
+- "certificate": the document itself proves that a training was passed, a licence was granted, or a
+  person was found fit for work.
+- "identity_document": an ID card, passport, residence permit or driving licence.
+- "other": everything else. Letters ABOUT a certificate or an exam are NOT certificates: appointment
+  letters / convocations, exam requests, reminders, invoices, registration confirmations, cover letters.
+
+Step 2 - extract these fields for EVERY document:
+- worker_name: full name of the person the document is about (not the doctor, trainer, issuing
+  authority or company). On identity documents write the given names first, then the surname.
+- certificate_type: one of {types}. Use "other" if none fits, and always "other" for identity
+  documents and for document_kind "other".
 - issue_date: date of issue / exam / training, as YYYY-MM-DD.
-- expiry_date: date the certificate stops being valid (expiry, "valid until", next exam due), as YYYY-MM-DD.
-Dates on these documents are usually European (day first): 03/04/2027 is 3 April 2027.
+- expiry_date: date the document stops being valid (expiry, "valid until", next exam due), as YYYY-MM-DD.
+
+Step 3 - ONLY for document_kind "identity_document", also extract these (leave them out otherwise):
+- id_type: id_card, passport, residence_permit, driving_licence or other.
+- id_number: the document number, copied character by character. Letters and digits are easy to mix up
+  (O/0, I/1, S/5, B/8). If the number is printed twice (in its field and in the machine-readable zone,
+  the lines of "<" characters at the bottom) and the two disagree, give the printed field with confidence "low".
+- issuing_country: English name of the country that issued the document.
+- issuing_country_code: ISO 3166-1 alpha-3 code of that country (FIN, ESP, GRC...). Use the code printed
+  on the document when there is one.
+- date_of_birth: as YYYY-MM-DD.
+- sex: M, F or X. If the document prints another letter or a word (in any language), map it to the
+  matching one of the three.
+- address: place of residence as printed, on one line. The place of BIRTH is not an address.
+  Passports usually have no address: return null.
 
 Rules:
 - Only report what is printed on the document. NEVER guess or compute a value.
   If a field is not visible or you are unsure, return null for it.
 - Do not calculate an expiry date from the issue date and a validity period.
+- Use the full dates printed in the visible part of the document. The machine-readable zone only has
+  two-digit years: use it to double-check a value, not as the only source of a date.
+- If a name or an address is printed in several scripts, use the Latin-script version.
 - For each field give confidence "high", "medium" or "low".
-- Set readable=false if the image is too blurry, cut off, or not a certificate.
-
-First decide whether the document IS a certificate: a document that itself proves a training was
-passed, a licence was granted, or a person was found fit for work. Letters ABOUT a certificate or an
-exam are NOT certificates: appointment letters / convocations, exam requests, reminders, invoices,
-registration confirmations, cover letters. For those:
-- certificate_type: "other"
-- issue_date and expiry_date: null (a letter date or appointment date is never an issue or expiry date)
-- worker_name: null unless the name is clearly printed
-- notes: say what kind of document it is.
+- Set readable=false if the image is too blurry, cut off, or not a document of the kinds above.
+- For document_kind "other": issue_date and expiry_date are null (a letter date or appointment date is
+  never an issue or expiry date), worker_name is null unless the name is clearly printed, and notes says
+  what kind of document it is.
 
 Date format: every date on these documents is written DAY first, whatever the separator
 (05.09.2026, 05/09/2026, 05-09-2026 all mean 5 September 2026 -> "2026-09-05"). Never read a date month first.
+Month names or abbreviations (05 SEP 2026) are read as printed.
 {workers}"""
 
 _FIELD_SCHEMA = {
@@ -52,21 +80,32 @@ _FIELD_SCHEMA = {
 }
 RESPONSE_SCHEMA = {
     "type": "OBJECT",
-    "properties": {"readable": {"type": "BOOLEAN"}, **{f: _FIELD_SCHEMA for f in FIELDS},
-                   "notes": {"type": "STRING", "nullable": True}},
-    "required": ["readable", *FIELDS],
+    "properties": {
+        "readable": {"type": "BOOLEAN"},
+        "document_kind": {"type": "STRING", "enum": DOCUMENT_KINDS},   # decided before the fields
+        **{f: _FIELD_SCHEMA for f in ALL_FIELDS},
+        "notes": {"type": "STRING", "nullable": True},
+    },
+    # ID fields are optional: a certificate scan does not have to return seven empty objects.
+    "required": ["readable", "document_kind", *FIELDS],
 }
 
 
 @dataclass
 class Extraction:
-    fields: dict = field(default_factory=lambda: {f: None for f in FIELDS})
-    confidences: dict = field(default_factory=lambda: {f: "low" for f in FIELDS})
+    fields: dict = field(default_factory=lambda: {f: None for f in ALL_FIELDS})
+    confidences: dict = field(default_factory=lambda: {f: "low" for f in ALL_FIELDS})
+    document_kind: str = "other"       # "certificate" | "identity_document" | "other"
     readable: bool = False
     model: str = ""
     raw: str = ""
     error: str | None = None
     latency_s: float = 0.0
+    usage: dict | None = None        # token counts, only filled when GEMINI_TRACK_USAGE is on
+
+    @property
+    def is_identity(self) -> bool:
+        return self.document_kind == "identity_document"
 
 
 class ExtractionError(RuntimeError):
@@ -81,29 +120,62 @@ def build_prompt(known_workers: list[str]) -> str:
     return PROMPT.format(types=", ".join(CERT_TYPES), workers=hint)
 
 
+_SEX = {"M": "M", "MALE": "M", "F": "F", "FEMALE": "F", "X": "X"}
+_EMPTY = {"", "null", "none", "n/a", "unknown"}
+
+
+def _clean_value(f: str, value: str) -> str | None:
+    """Tidy one value the model returned, per field. None means 'not usable' (never a guess)."""
+    value = value.strip()
+    if f == "certificate_type":
+        return canonical_cert_type(value)
+    if f in DATE_FIELDS:
+        d = parse_date(value)
+        return d.isoformat() if d else None
+    if f == "sex":
+        return _SEX.get(value.upper())
+    if f == "id_type":
+        value = value.lower().replace(" ", "_")
+        return value if value in ID_TYPES else "other"
+    if f == "id_number":
+        return re.sub(r"\s+", "", value).upper() or None
+    if f == "issuing_country_code":
+        value = value.upper()
+        return value if re.fullmatch(r"[A-Z]{3}", value) else None
+    return value or None
+
+
 def parse_response(raw: str) -> Extraction:
     """Turn the model's JSON into an Extraction. Anything unparseable -> unreadable, all None."""
     ex = Extraction(raw=raw)
     try:
         data = json.loads(raw)
-    except (TypeError, json.JSONDecodeError):
+        if not isinstance(data, dict):
+            raise ValueError("not an object")
+    except (TypeError, ValueError):             # JSONDecodeError is a ValueError
         ex.error = "The AI returned an answer we could not read."
         return ex
     ex.readable = bool(data.get("readable", False))
-    for f in FIELDS:
-        item = data.get(f) or {}
-        value = item.get("value") if isinstance(item, dict) else None
-        if isinstance(value, str) and value.strip().lower() in {"", "null", "none", "n/a", "unknown"}:
-            value = None
-        if value is not None and f.endswith("_date"):
-            d = parse_date(value)
-            value = d.isoformat() if d else None   # unparseable date -> None, never a guess
-        if value is not None and f == "certificate_type":
-            value = canonical_cert_type(value)
+    kind = data.get("document_kind")
+    ex.document_kind = kind if kind in DOCUMENT_KINDS else "other"
+    for f in ALL_FIELDS:
+        item = data.get(f)
+        item = item if isinstance(item, dict) else {}
+        value = item.get("value")
+        if value is not None:
+            value = str(value)
+            value = None if value.strip().lower() in _EMPTY else _clean_value(f, value)
         ex.fields[f] = value
-        conf = item.get("confidence") if isinstance(item, dict) else None
+        conf = item.get("confidence")
         ex.confidences[f] = conf if conf in {"high", "medium", "low"} else "low"
+    # Whatever the model returned, fields that do not belong to this kind of document are dropped.
+    if ex.is_identity:
+        ex.fields["certificate_type"] = "other"
+    else:
+        for f in ID_FIELDS:
+            ex.fields[f], ex.confidences[f] = None, "low"
     return ex
+
 
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_FALLBACK_MODEL = "gemini-3.6-flash"   # tried when the main model is overloaded, slow or retired
@@ -121,8 +193,26 @@ def model_chain() -> list[str]:
     return list(dict.fromkeys([primary, *(m.strip() for m in fallbacks if m.strip())]))
 
 
+def usage_tracking_enabled() -> bool:
+    """Opt-in: GEMINI_TRACK_USAGE=1 also returns the token counts for each API call."""
+    return os.environ.get("GEMINI_TRACK_USAGE", "").strip().lower() in {"1", "true", "yes", "on"}
+
+
+_USAGE_KEYS = ("prompt_token_count", "candidates_token_count", "total_token_count",
+               "cached_content_token_count", "thoughts_token_count", "tool_use_prompt_token_count")
+
+
+def _usage_metadata(response) -> dict | None:
+    """Pull the token counts out of a Gemini SDK response; None when the SDK did not report any."""
+    meta = getattr(response, "usage_metadata", None)
+    if meta is None:
+        return None
+    usage = {k: v for k in _USAGE_KEYS if (v := getattr(meta, k, None)) is not None}
+    return usage or None
+
+
 def _gemini_caller(api_key: str, file_bytes: bytes, mime_type: str, prompt: str):
-    """Return generate(model, timeout_s) -> raw JSON text, backed by the real Gemini API."""
+    """Return generate(model, timeout_s) -> raw JSON text (plus token usage when tracking is on)."""
     from google import genai          # imported here so the rest of the app runs without the SDK
     from google.genai import types
 
@@ -130,10 +220,13 @@ def _gemini_caller(api_key: str, file_bytes: bytes, mime_type: str, prompt: str)
                                          response_schema=RESPONSE_SCHEMA)
     contents = [types.Part.from_bytes(data=file_bytes, mime_type=mime_type), prompt]
 
-    def generate(model: str, timeout_s: float) -> str:
+    def generate(model: str, timeout_s: float):
         # Without a timeout the SDK waits as long as Google does (minutes when the model is overloaded).
         client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=int(timeout_s * 1000)))
-        return client.models.generate_content(model=model, contents=contents, config=config).text
+        response = client.models.generate_content(model=model, contents=contents, config=config)
+        if usage_tracking_enabled():
+            return response.text, _usage_metadata(response)
+        return response.text
 
     return generate
 
@@ -164,7 +257,9 @@ def extract(file_bytes: bytes, mime_type: str, known_workers: list[str], generat
             if left < 5:
                 break
             try:
-                raw = generate(model, min(ATTEMPT_TIMEOUT_S, left))
+                result = generate(model, min(ATTEMPT_TIMEOUT_S, left))
+                # The real caller returns (text, usage) when GEMINI_TRACK_USAGE is on; tests return text.
+                raw, usage = result if isinstance(result, tuple) else (result, None)
             except Exception as exc:  # noqa: BLE001 - the SDK raises several error types
                 kind = _kind(exc)
                 failures.append((kind, str(exc)))
@@ -176,7 +271,7 @@ def extract(file_bytes: bytes, mime_type: str, known_workers: list[str], generat
                 continue
             _busy_until.pop(model, None)
             ex = parse_response(raw)
-            ex.model, ex.latency_s = model, round(elapsed(), 2)
+            ex.model, ex.latency_s, ex.usage = model, round(elapsed(), 2), usage
             return ex
         # One more round only for overload/timeouts, which are often gone a few seconds later.
         if not busy or round_no or TOTAL_BUDGET_S - elapsed() < 10:
