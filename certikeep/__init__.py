@@ -144,8 +144,12 @@ def create_app(test_config: dict | None = None) -> Flask:
         if ex.error:
             log(doc_id, "system", "ai_failed", ex.error)
         else:
+            # Only the certificate fields go into the audit trail. Identity-document fields (ID number,
+            # date of birth, address...) are personal data the app does not use, so they are never logged.
             log(doc_id, f"AI ({ex.model})", "ai_extracted",
-                {"readable": ex.readable, **ex.fields, "confidence": ex.confidences, "seconds": ex.latency_s})
+                {"readable": ex.readable, "document_kind": ex.document_kind,
+                 **{f: ex.fields.get(f) for f in FIELDS},
+                 "confidence": {f: ex.confidences.get(f) for f in FIELDS}, "seconds": ex.latency_s})
         db.commit()
 
     def start_ai(doc_id: int) -> None:
