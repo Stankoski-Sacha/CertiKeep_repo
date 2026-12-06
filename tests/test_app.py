@@ -89,6 +89,17 @@ class AppFlow(unittest.TestCase):
         self.assertIn("confirmed", audit)
         self.assertIn("Mattéo", audit)
 
+    def test_identity_fields_never_reach_the_audit_trail(self):
+        doc = self.upload(fake({"worker_name": "Jane Doe", "certificate_type": "other",
+                                "issue_date": "2020-01-01", "expiry_date": FUTURE,
+                                "id_number": "011946553", "date_of_birth": "1990-05-05",
+                                "address": "1 Main Street"}))
+        audit = self.c.get("/audit.csv").get_data(as_text=True)
+        self.assertIn("ai_extracted", audit)
+        for leaked in ("011946553", "1990-05-05", "1 Main Street", "id_number", "date_of_birth", "address"):
+            self.assertNotIn(leaked, audit)
+        self.assertNotIn("id type", self.c.get(f"/documents/{doc}").get_data(as_text=True))
+
     def test_unreadable_document_needs_values_by_hand(self):
         doc = self.upload(fake({}, readable=False, conf="low"))
         page = self.c.get(f"/documents/{doc}").get_data(as_text=True)

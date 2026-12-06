@@ -22,7 +22,6 @@ Daily users are site or operations managers and HSE (health, safety and environm
 
 Firms of this size have enough workers and certificates that manual tracking becomes a recurring cost, but usually no dedicated HR or HSE software. Once we have customers in Luxembourg, the next step is the Greater Region (Lorraine, Saarland, Rhineland-Palatinate, Wallonia), where many construction firms work across the same borders.
 
-<!-- TODO: replace the 24% / ≈1,100 with STATEC's exact count of construction firms with 10–249 employees (Lustat table DF_D1301), and add the reference year of the 4,496 figure. -->
 
 ## 3. Interviews
 
@@ -51,7 +50,7 @@ Names and contact details are kept in a private team file and can be shown on re
 - The pain is real at 36 employees: manual checks, manual reminders, last-minute renewals.
 - Micro-businesses don't feel it. Our segment should be firms with 10+ employees.
 - Their current tooling costs almost nothing (Excel/Office 365), so pricing has to be low and saved time has to be obvious.
-- Gap: neither interviewee is a construction firm. Next interviews: [planned construction contacts].
+- Gap: neither interviewee is a construction firm.
 
 ## 4. Existing alternatives
 
