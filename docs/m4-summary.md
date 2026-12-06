@@ -1,4 +1,4 @@
-# CertiKeep — M4 summary (DRAFT)
+# CertiKeep — M4 summary 
 
 
 **Team:** Sacha Stankoski · Luc Muller · Mattéo Nere

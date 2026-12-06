@@ -36,7 +36,9 @@ Step 2 - extract these fields for EVERY document:
 - worker_name: full name of the person the document is about (not the doctor, trainer, issuing
   authority or company). On identity documents write the given names first, then the surname.
 - certificate_type: one of {types}. Use "other" if none fits, and always "other" for identity
-  documents and for document_kind "other".
+  documents and for document_kind "other". The type is what the document itself certifies, NOT the
+  person's job: a medical fitness certificate that names the job (e.g. crane operator, scaffolder) is
+  "medical_fitness".
 - issue_date: date of issue / exam / training, as YYYY-MM-DD.
 - expiry_date: date the document stops being valid (expiry, "valid until", next exam due), as YYYY-MM-DD.
 
@@ -82,7 +84,7 @@ RESPONSE_SCHEMA = {
     "type": "OBJECT",
     "properties": {
         "readable": {"type": "BOOLEAN"},
-        "document_kind": {"type": "STRING", "enum": DOCUMENT_KINDS},   # decided before the fields
+        "document_kind": {"type": "STRING", "enum": DOCUMENT_KINDS},
         **{f: _FIELD_SCHEMA for f in ALL_FIELDS},
         "notes": {"type": "STRING", "nullable": True},
     },
@@ -95,7 +97,7 @@ RESPONSE_SCHEMA = {
 class Extraction:
     fields: dict = field(default_factory=lambda: {f: None for f in ALL_FIELDS})
     confidences: dict = field(default_factory=lambda: {f: "low" for f in ALL_FIELDS})
-    document_kind: str = "other"       # "certificate" | "identity_document" | "other"
+    document_kind: str = "other"       # one of DOCUMENT_KINDS
     readable: bool = False
     model: str = ""
     raw: str = ""
