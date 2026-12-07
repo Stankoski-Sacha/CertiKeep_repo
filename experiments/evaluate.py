@@ -22,7 +22,8 @@ from datetime import date
 
 from common import (EXPERIMENT_DIR, FIELDS, RESULTS_DIR, canonical_cert_type, load_ground_truth,
                     load_records, load_workers, name_key, normalize_date)
-from validation import check_record
+
+from certikeep.domain import validate  # noqa: E402
 
 # "app" = the CertiKeep app's own extraction (run_app.py); the other two are the M2 comparison.
 METHODS = ["app", "gemini", "tesseract"]
@@ -59,13 +60,21 @@ def classify(field: str, truth, pred) -> str:
     return "correct" if same(field, truth, pred) else "wrong"
 
 
+def validation_issues(rec: dict, workers: list[str]) -> list[str]:
+    """Run the app's own validation (domain.validate) on an experiment record, as the review page does."""
+    fields = {f: rec["fields"][f]["value"] for f in FIELDS}
+    confidences = {f: rec["fields"][f].get("confidence") for f in FIELDS}
+    issues = validate(fields, workers, confidences=confidences, readable=rec.get("readable", False))
+    return [i["msg"].split(". ")[0].rstrip(".") for i in issues]   # first sentence keeps RESULTS.md readable
+
+
 def evaluate(gt: dict, records: dict, workers: list[str]) -> dict:
     rows, per_field = [], {f: {} for f in FIELDS}
     per_type: dict[str, dict] = {}      # document type -> {"docs": n, "ok": {field: n}}
     unreadable_total = unreadable_flagged = 0
     dangerous_total = dangerous_caught = 0
     latencies = []
-    models = set()
+    models, prompts = set(), set()
     for file, truth in gt.items():
         rec = records.get(file)
         if rec is None:
@@ -73,6 +82,7 @@ def evaluate(gt: dict, records: dict, workers: list[str]) -> dict:
         latencies.append(rec.get("latency_s", 0))
         if rec.get("model"):
             models.add(rec["model"])
+        prompts.add(rec.get("prompt") or "not recorded")
         truly_unreadable = truth.get("readable", "yes").lower() in {"no", "n", "false", "0"}
         doc_type = UNREADABLE if truly_unreadable else (canonical_cert_type(truth.get("certificate_type")) or "other")
         bucket = per_type.setdefault(doc_type, {"docs": 0, "ok": {f: 0 for f in FIELDS}})
@@ -81,7 +91,7 @@ def evaluate(gt: dict, records: dict, workers: list[str]) -> dict:
             unreadable_total += 1
             nothing = all(v["value"] is None for v in rec["fields"].values())
             unreadable_flagged += int(not rec["readable"] or nothing)
-        issues = check_record(rec, workers, today=date.today())
+        issues = validation_issues(rec, workers)
         doc_dangerous = False
         for f in FIELDS:
             t = None if truly_unreadable else truth_value(f, truth.get(f, ""))
@@ -104,7 +114,7 @@ def evaluate(gt: dict, records: dict, workers: list[str]) -> dict:
     overall = sum(sum(per_field[f].get(o, 0) for o in OK) for f in FIELDS) / (n * len(FIELDS)) if n else 0
     return {
         "documents": n, "accuracy": acc, "overall": overall, "per_field": per_field, "rows": rows,
-        "per_type": per_type, "models": sorted(models),
+        "per_type": per_type, "models": sorted(models), "prompts": sorted(prompts),
         "correct_fields": sum(sum(per_field[f].get(o, 0) for o in OK) for f in FIELDS),
         "total_fields": n * len(FIELDS),
         "dangerous": dangerous_total, "dangerous_caught": dangerous_caught,
@@ -266,6 +276,10 @@ def write_report(gt: dict, results: dict, runs: list[dict]) -> str:
             out += [f"> ⚠️ **{METHOD_NAMES[m]}: documents were read by different models** "
                     f"({', '.join(results[m]['models'])}), because the backup model took over when the main one "
                     "was busy. Don't compare this run with others; re-run with `run_app.py` (no fallback by default).", ""]
+        if len(results[m]["prompts"]) > 1:
+            out += [f"> ⚠️ **{METHOD_NAMES[m]}: documents were read with different prompts** "
+                    f"({', '.join(results[m]['prompts'])}), usually because a run stopped at the daily limit. "
+                    "Finish it with `run_app.py --resume` before comparing.", ""]
 
     out += per_type_section(results, methods)
     out += runs_section(runs)
@@ -303,7 +317,7 @@ def write_report(gt: dict, results: dict, runs: list[dict]) -> str:
     out.append("")
 
     out += ["## Validation flags per document", "",
-            "Issues found by `validation.py` (any issue → status *needs review*).", "",
+            "Issues found by the app's validation (`certikeep/domain.py`; any issue → status *needs review*).", "",
             "| File | " + " | ".join(METHOD_NAMES[m] for m in methods) + " |",
             "|---|" + "---|" * len(methods)]
     for file in gt:
@@ -329,7 +343,7 @@ def save_run(label: str, note: str, gt: dict, results: dict) -> None:
     """Store this run's scores (no names, no raw text) so later runs can be compared with it."""
     if not re.fullmatch(r"[A-Za-z0-9._-]+", label):
         raise SystemExit("--save-run label may only contain letters, digits, '.', '_' and '-'")
-    keep = ("documents", "models", "accuracy", "overall", "correct_fields", "total_fields", "per_type",
+    keep = ("documents", "models", "prompts", "accuracy", "overall", "correct_fields", "total_fields", "per_type",
             "expiry_dangerous", "dangerous", "dangerous_caught", "unreadable_total", "unreadable_flagged",
             "avg_latency")
     from datetime import datetime
@@ -339,6 +353,8 @@ def save_run(label: str, note: str, gt: dict, results: dict) -> None:
     for m, r in results.items():
         if len(r["models"]) > 1:
             print(f"warning: {m} mixes models ({', '.join(r['models'])}) — this run is not comparable with others")
+        if len(r["prompts"]) > 1:
+            print(f"warning: {m} mixes prompts ({', '.join(r['prompts'])}) — finish the run with run_app.py --resume")
     RUNS_DIR.mkdir(parents=True, exist_ok=True)
     path = RUNS_DIR / f"{label}.json"
     if path.exists():

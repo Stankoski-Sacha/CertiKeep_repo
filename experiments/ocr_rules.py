@@ -11,7 +11,25 @@ from __future__ import annotations
 import difflib
 import re
 
-from common import CERT_TYPES, empty_fields, find_dates, name_key, norm, strip_accents
+from common import empty_fields, find_dates, name_key, norm, strip_accents
+
+# Keywords (EN / FR / DE, lower-case, accents removed) that point to a certificate type in OCR text.
+# Only the OCR pipeline uses them; the app maps the model's answers with domain.canonical_cert_type.
+OCR_KEYWORDS: dict[str, list[str]] = {
+    "medical_fitness": ["medical fitness", "fit for work", "aptitude", "apte", "medecine du travail",
+                        "sante au travail", "examen medical", "visite medicale", "arbeitsmedizin",
+                        "tauglichkeit", "medical certificate", "certificat medical", "stm"],
+    "first_aid": ["first aid", "premiers secours", "secourisme", "erste hilfe", "sauveteur"],
+    "working_at_height": ["working at height", "work at height", "travail en hauteur",
+                          "hohenarbeit", "arbeiten in der hohe", "harnais", "fall protection"],
+    "forklift": ["forklift", "chariot elevateur", "caces", "gabelstapler", "fork lift"],
+    "electrical": ["electrical", "habilitation electrique", "elektro", "electricite"],
+    "scaffolding": ["scaffold", "echafaudage", "gerust"],
+    "crane": ["crane", "grue", "kran"],
+    "asbestos": ["asbestos", "amiante", "asbest"],
+    "safety_training": ["vca", "scc", "safety passport", "safety training", "formation securite",
+                        "sicherheitsschulung", "site induction"],
+}
 
 EXPIRY_LABELS = [
     "expir", "valid until", "valid to", "valid thru", "valid through", "renewal", "renew by",
@@ -69,13 +87,13 @@ def extract_dates(text: str) -> tuple[dict, dict]:
 
 def extract_cert_type(text: str) -> dict:
     t = norm(text)
-    scores = {k: sum(t.count(w) for w in words) for k, words in CERT_TYPES.items() if words}
+    scores = {k: sum(t.count(w) for w in words) for k, words in OCR_KEYWORDS.items()}
     best = max(scores, key=scores.get) if scores else None
     if not best or scores[best] == 0:
         return {"value": None, "confidence": "low"}
     # Title-ish match in the first lines is more trustworthy than a mention in small print.
     head = norm(" ".join(text.splitlines()[:6]))
-    conf = "high" if any(w in head for w in CERT_TYPES[best]) else "medium"
+    conf = "high" if any(w in head for w in OCR_KEYWORDS[best]) else "medium"
     return {"value": best, "confidence": conf}
 
 

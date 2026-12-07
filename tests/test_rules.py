@@ -1,23 +1,27 @@
-"""Unit tests for date parsing, OCR rules and validation.  Run:  python -m unittest discover tests"""
+"""Unit tests for OCR date parsing and rules, and the app's validation rules.  Run:  python -m unittest discover tests"""
 import sys
 import unittest
 from datetime import date
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "experiments"))
 
-from common import canonical_cert_type, find_dates, name_key, normalize_date  # noqa: E402
+from certikeep.domain import canonical_cert_type, has_errors, name_key, status, validate  # noqa: E402
+from common import find_dates, normalize_date  # noqa: E402
 from ocr_rules import extract_fields  # noqa: E402
-from validation import check_record, status  # noqa: E402
 
 TODAY = date(2026, 11, 10)
 WORKERS = ["Mattéo Néré", "Jane Doe"]
 
 
-def record(name="Jane Doe", ctype="first_aid", issue="2025-01-01", expiry="2027-01-01", conf="high", readable=True):
-    f = lambda v: {"value": v, "confidence": conf}  # noqa: E731
-    return {"readable": readable, "fields": {"worker_name": f(name), "certificate_type": f(ctype),
-                                             "issue_date": f(issue), "expiry_date": f(expiry)}}
+def fields(name="Jane Doe", ctype="first_aid", issue="2025-01-01", expiry="2027-01-01"):
+    return {"worker_name": name, "certificate_type": ctype, "issue_date": issue, "expiry_date": expiry}
+
+
+def messages(issues):
+    return " | ".join(i["msg"] for i in issues)
 
 
 class DateParsing(unittest.TestCase):
@@ -70,34 +74,46 @@ class OcrRules(unittest.TestCase):
 
 
 class Validation(unittest.TestCase):
+    """The rules the review page applies (certikeep/domain.py); the experiment uses the same ones."""
+
     def test_clean_record_passes(self):
-        self.assertEqual(check_record(record(), WORKERS, TODAY), [])
+        self.assertEqual(validate(fields(), WORKERS, TODAY), [])
 
-    def test_expiry_before_issue(self):
-        self.assertIn("expiry date is not after issue date",
-                      check_record(record(issue="2027-01-01", expiry="2025-01-01"), WORKERS, TODAY))
+    def test_expiry_before_issue_is_an_error(self):
+        issues = validate(fields(issue="2026-01-01", expiry="2025-01-01"), WORKERS, TODAY)
+        self.assertTrue(has_errors(issues))
+        self.assertIn("Expiry date must be after the issue date", messages(issues))
 
-    def test_unknown_worker(self):
-        self.assertIn("name does not match a known worker", check_record(record(name="Bob"), WORKERS, TODAY))
+    def test_unknown_worker_is_an_error(self):
+        issues = validate(fields(name="Bob"), WORKERS, TODAY)
+        self.assertTrue(has_errors(issues))
+        self.assertIn("not in the worker list", messages(issues))
 
-    def test_name_order_does_not_matter(self):
+    def test_name_order_and_accents_do_not_matter(self):
         self.assertEqual(name_key("NÉRÉ Mattéo"), name_key("Mattéo Néré"))
+        self.assertEqual(validate(fields(name="NERE Matteo"), WORKERS, TODAY), [])
 
-    def test_low_confidence_flagged(self):
-        self.assertTrue(any("low confidence" in i for i in check_record(record(conf="low"), WORKERS, TODAY)))
+    def test_eszett_matches_capital_ss(self):
+        # German names printed in capitals write ß as SS.
+        self.assertEqual(name_key("Brita SPIESS"), name_key("Brita Spieß"))
+
+    def test_type_other_is_a_warning_not_an_error(self):
+        issues = validate(fields(ctype="other"), WORKERS, TODAY)
+        self.assertTrue(issues)
+        self.assertFalse(has_errors(issues))
+
+    def test_unreadable_is_flagged(self):
+        issues = validate(fields(), WORKERS, TODAY, readable=False)
+        self.assertIn("could not read", messages(issues))
 
     def test_never_green_without_confirmation(self):
-        r = record(expiry="2028-01-01")
-        self.assertEqual(status(r, [], confirmed_by=None, today=TODAY), "needs_review")
-        self.assertEqual(status(r, [], confirmed_by="site manager", today=TODAY), "valid")
+        self.assertEqual(status(False, "2028-01-01", TODAY), "needs_review")
+        self.assertEqual(status(True, "2028-01-01", TODAY), "valid")
 
     def test_expiring_windows(self):
-        self.assertEqual(status(record(expiry="2026-12-01"), [], "x", TODAY), "expiring_30")
-        self.assertEqual(status(record(expiry="2026-12-31"), [], "x", TODAY), "expiring_60")
-        self.assertEqual(status(record(expiry="2026-11-01"), [], "x", TODAY), "expired")
-
-    def test_unreadable(self):
-        self.assertEqual(check_record(record(readable=False), WORKERS, TODAY), ["document unreadable"])
+        self.assertEqual(status(True, "2026-12-01", TODAY), "expiring_30")
+        self.assertEqual(status(True, "2026-12-31", TODAY), "expiring_60")
+        self.assertEqual(status(True, "2026-11-01", TODAY), "expired")
 
     def test_cert_type_mapping(self):
         self.assertEqual(canonical_cert_type("Certificat d'aptitude médicale"), "medical_fitness")

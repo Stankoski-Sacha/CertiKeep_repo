@@ -1,84 +1,88 @@
 {
   "app": {
-    "documents": 16,
+    "documents": 376,
     "accuracy": {
-      "worker_name": 1.0,
+      "worker_name": 0.9946808510638298,
       "certificate_type": 1.0,
-      "issue_date": 0.9375,
-      "expiry_date": 1.0
+      "issue_date": 0.9893617021276596,
+      "expiry_date": 0.9787234042553191
     },
-    "overall": 0.984375,
+    "overall": 0.9906914893617021,
     "per_field": {
       "worker_name": {
-        "correct": 15,
-        "abstained_ok": 1
+        "correct": 373,
+        "abstained_ok": 1,
+        "wrong": 2
       },
       "certificate_type": {
-        "correct": 16
+        "correct": 376
       },
       "issue_date": {
-        "correct": 14,
+        "correct": 371,
         "abstained_ok": 1,
-        "wrong": 1
+        "wrong": 3,
+        "missed": 1
       },
       "expiry_date": {
-        "correct": 8,
-        "abstained_ok": 8
+        "correct": 234,
+        "abstained_ok": 134,
+        "wrong": 7,
+        "missed": 1
       }
     },
     "per_type": {
       "medical_fitness": {
-        "docs": 4,
+        "docs": 58,
         "ok": {
-          "worker_name": 4,
-          "certificate_type": 4,
-          "issue_date": 4,
-          "expiry_date": 4
+          "worker_name": 58,
+          "certificate_type": 58,
+          "issue_date": 57,
+          "expiry_date": 56
         }
       },
       "first_aid": {
-        "docs": 1,
+        "docs": 43,
         "ok": {
-          "worker_name": 1,
-          "certificate_type": 1,
-          "issue_date": 1,
-          "expiry_date": 1
+          "worker_name": 42,
+          "certificate_type": 43,
+          "issue_date": 43,
+          "expiry_date": 42
         }
       },
       "working_at_height": {
-        "docs": 1,
+        "docs": 25,
         "ok": {
-          "worker_name": 1,
-          "certificate_type": 1,
-          "issue_date": 1,
-          "expiry_date": 1
+          "worker_name": 25,
+          "certificate_type": 25,
+          "issue_date": 24,
+          "expiry_date": 24
         }
       },
       "scaffolding": {
-        "docs": 1,
+        "docs": 46,
         "ok": {
-          "worker_name": 1,
-          "certificate_type": 1,
-          "issue_date": 1,
-          "expiry_date": 1
+          "worker_name": 46,
+          "certificate_type": 46,
+          "issue_date": 46,
+          "expiry_date": 45
         }
       },
       "crane": {
-        "docs": 1,
+        "docs": 64,
         "ok": {
-          "worker_name": 1,
-          "certificate_type": 1,
-          "issue_date": 1,
-          "expiry_date": 1
+          "worker_name": 63,
+          "certificate_type": 64,
+          "issue_date": 64,
+          "expiry_date": 61
         }
       },
       "electrical": {
-        "docs": 1,
+        "docs": 40,
         "ok": {
-          "worker_name": 1,
-          "certificate_type": 1,
-          "issue_date": 1,
-          "expiry_date": 1
+          "worker_name": 40,
+          "certificate_type": 40,
+          "issue_date": 40,
+          "expiry_date": 40
         }
       },
       "other": {
@@ -91,26 +95,29 @@
         }
       },
       "forklift": {
-        "docs": 6,
+        "docs": 99,
         "ok": {
-          "worker_name": 6,
-          "certificate_type": 6,
-          "issue_date": 5,
-          "expiry_date": 6
+          "worker_name": 99,
+          "certificate_type": 99,
+          "issue_date": 97,
+          "expiry_date": 99
         }
       }
     },
     "models": [
       "gemini-3.5-flash-lite"
     ],
-    "correct_fields": 63,
-    "total_fields": 64,
-    "dangerous": 1,
-    "dangerous_caught": 1,
-    "expiry_dangerous": 0,
+    "prompts": [
+      "e91ba1d343"
+    ],
+    "correct_fields": 1490,
+    "total_fields": 1504,
+    "dangerous": 12,
+    "dangerous_caught": 6,
+    "expiry_dangerous": 7,
     "unreadable_total": 0,
     "unreadable_flagged": 0,
-    "avg_latency": 1.5275
+    "avg_latency": 2.525505319148936
   },
   "gemini": {
     "documents": 9,
@@ -196,6 +203,9 @@
     "models": [
       "gemini-3.6-flash"
     ],
+    "prompts": [
+      "not recorded"
+    ],
     "correct_fields": 35,
     "total_fields": 36,
     "dangerous": 1,
@@ -206,90 +216,93 @@
     "avg_latency": 53.66333333333333
   },
   "tesseract": {
-    "documents": 16,
+    "documents": 376,
     "accuracy": {
-      "worker_name": 0.5625,
-      "certificate_type": 0.6875,
-      "issue_date": 0.4375,
-      "expiry_date": 0.875
+      "worker_name": 0.7526595744680851,
+      "certificate_type": 0.8218085106382979,
+      "issue_date": 0.15159574468085107,
+      "expiry_date": 0.6914893617021277
     },
-    "overall": 0.640625,
+    "overall": 0.6043882978723404,
     "per_field": {
       "worker_name": {
-        "correct": 9,
+        "correct": 283,
         "invented": 1,
-        "missed": 6
+        "missed": 79,
+        "wrong": 13
       },
       "certificate_type": {
-        "correct": 11,
-        "wrong": 1,
-        "missed": 4
+        "correct": 309,
+        "wrong": 29,
+        "missed": 38
       },
       "issue_date": {
-        "correct": 7,
-        "missed": 7,
+        "correct": 57,
+        "missed": 251,
         "invented": 1,
-        "wrong": 1
+        "wrong": 67
       },
       "expiry_date": {
-        "correct": 8,
-        "abstained_ok": 6,
-        "invented": 2
+        "correct": 161,
+        "abstained_ok": 99,
+        "invented": 35,
+        "missed": 56,
+        "wrong": 25
       }
     },
     "per_type": {
       "medical_fitness": {
-        "docs": 4,
+        "docs": 58,
         "ok": {
-          "worker_name": 4,
-          "certificate_type": 4,
-          "issue_date": 3,
-          "expiry_date": 4
+          "worker_name": 54,
+          "certificate_type": 58,
+          "issue_date": 24,
+          "expiry_date": 25
         }
       },
       "first_aid": {
-        "docs": 1,
+        "docs": 43,
         "ok": {
-          "worker_name": 1,
-          "certificate_type": 1,
-          "issue_date": 1,
-          "expiry_date": 1
+          "worker_name": 38,
+          "certificate_type": 22,
+          "issue_date": 6,
+          "expiry_date": 30
         }
       },
       "working_at_height": {
-        "docs": 1,
+        "docs": 25,
         "ok": {
-          "worker_name": 1,
-          "certificate_type": 1,
-          "issue_date": 1,
-          "expiry_date": 1
+          "worker_name": 20,
+          "certificate_type": 22,
+          "issue_date": 4,
+          "expiry_date": 16
         }
       },
       "scaffolding": {
-        "docs": 1,
+        "docs": 46,
         "ok": {
-          "worker_name": 1,
-          "certificate_type": 1,
-          "issue_date": 0,
-          "expiry_date": 1
+          "worker_name": 38,
+          "certificate_type": 41,
+          "issue_date": 6,
+          "expiry_date": 37
         }
       },
       "crane": {
-        "docs": 1,
+        "docs": 64,
         "ok": {
-          "worker_name": 1,
-          "certificate_type": 1,
-          "issue_date": 1,
-          "expiry_date": 1
+          "worker_name": 49,
+          "certificate_type": 59,
+          "issue_date": 8,
+          "expiry_date": 46
         }
       },
       "electrical": {
-        "docs": 1,
+        "docs": 40,
         "ok": {
-          "worker_name": 1,
-          "certificate_type": 1,
-          "issue_date": 1,
-          "expiry_date": 1
+          "worker_name": 34,
+          "certificate_type": 34,
+          "issue_date": 5,
+          "expiry_date": 26
         }
       },
       "other": {
@@ -302,23 +315,26 @@
         }
       },
       "forklift": {
-        "docs": 6,
+        "docs": 99,
         "ok": {
-          "worker_name": 0,
-          "certificate_type": 2,
-          "issue_date": 0,
-          "expiry_date": 5
+          "worker_name": 50,
+          "certificate_type": 73,
+          "issue_date": 4,
+          "expiry_date": 80
         }
       }
     },
     "models": [],
-    "correct_fields": 41,
-    "total_fields": 64,
-    "dangerous": 6,
-    "dangerous_caught": 6,
-    "expiry_dangerous": 2,
+    "prompts": [
+      "not recorded"
+    ],
+    "correct_fields": 909,
+    "total_fields": 1504,
+    "dangerous": 171,
+    "dangerous_caught": 144,
+    "expiry_dangerous": 60,
     "unreadable_total": 0,
     "unreadable_flagged": 0,
-    "avg_latency": 1.791875
+    "avg_latency": 1.2091223404255318
   }
 }

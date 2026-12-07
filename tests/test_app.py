@@ -299,6 +299,11 @@ class Domain(unittest.TestCase):
         self.assertEqual(ex.fields["issue_date"], "2025-03-14")
         self.assertIsNone(ex.fields["expiry_date"])   # garbage date -> None, never a guess
 
+    def test_html_entities_are_decoded(self):
+        raw = json.dumps({"readable": True,
+                          "worker_name": {"value": "Th&#233;r&egrave;se Perrin", "confidence": "high"}})
+        self.assertEqual(parse_response(raw).fields["worker_name"], "Thérèse Perrin")
+
     def test_garbage_response_is_unreadable(self):
         ex = parse_response("sorry, I cannot help")
         self.assertFalse(ex.readable)
