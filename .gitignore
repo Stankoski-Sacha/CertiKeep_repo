@@ -21,3 +21,6 @@ experiments/results/tesseract/
 
 # Real (redacted) documents: never committed. Name them real_*.
 experiments/scans/real_*
+
+# Synthetic test set: re-create with experiments/synthetic/generate.py + add_defects.py (same seed, same files)
+experiments/scans/synth_*

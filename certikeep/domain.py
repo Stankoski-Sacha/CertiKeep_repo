@@ -54,8 +54,8 @@ def strip_accents(text: str) -> str:
 
 
 def name_key(name: str | None) -> str:
-    """Order- and accent-insensitive key: 'NÉRÉ Mattéo' == 'Mattéo Néré'."""
-    tokens = re.findall(r"[a-z]+", strip_accents(name or "").lower())
+    """Order- and accent-insensitive key: 'NÉRÉ Mattéo' == 'Mattéo Néré', 'SPIESS' == 'Spieß'."""
+    tokens = re.findall(r"[a-z]+", strip_accents(name or "").casefold())
     return " ".join(sorted(tokens))
 
 

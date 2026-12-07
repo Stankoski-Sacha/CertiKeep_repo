@@ -81,7 +81,7 @@ flowchart TD
     DB --> X[Reminders + audit export]
 ```
 
-Rules implemented in `experiments/validation.py`: a certificate never turns green on the model's word alone; it needs no validation issues **and** a person's confirmation, which is recorded with name and time.
+Rules implemented in `certikeep/domain.py` (the experiment uses the same code): a certificate never turns green on the model's word alone; it needs no validation issues **and** a person's confirmation, which is recorded with name and time.
 
 ## Limitations and when we would switch
 1. Small sample of real documents; layouts from other training providers may behave differently.

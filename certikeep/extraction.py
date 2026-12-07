@@ -5,6 +5,8 @@ a person must confirm them before a certificate can turn green.
 """
 from __future__ import annotations
 
+import hashlib
+import html
 import json
 import os
 import re
@@ -41,6 +43,10 @@ Step 2 - extract these fields for EVERY document:
   "medical_fitness".
 - issue_date: date of issue / exam / training, as YYYY-MM-DD.
 - expiry_date: date the document stops being valid (expiry, "valid until", next exam due), as YYYY-MM-DD.
+  It must be a full date printed on the document. A validity PERIOD is not an expiry date: if the
+  document only says how long it is valid ("Validity: 3 years", "valable 5 ans", "Gültigkeit: 2 Jahre",
+  "valid for 12 months"), expiry_date is null, even though you could work it out. Dates of birth, signing
+  dates and dates of later refresher trainings or instructions ("Unterweisung am") are never the expiry date.
 
 Step 3 - ONLY for document_kind "identity_document", also extract these (leave them out otherwise):
 - id_type: id_card, passport, residence_permit, driving_licence or other.
@@ -59,7 +65,8 @@ Step 3 - ONLY for document_kind "identity_document", also extract these (leave t
 Rules:
 - Only report what is printed on the document. NEVER guess or compute a value.
   If a field is not visible or you are unsure, return null for it.
-- Do not calculate an expiry date from the issue date and a validity period.
+- Do not calculate an expiry date from the issue date and a validity period. A missing expiry date
+  is safe (a person adds it by hand); a calculated one is not.
 - Use the full dates printed in the visible part of the document. The machine-readable zone only has
   two-digit years: use it to double-check a value, not as the only source of a date.
 - If a name or an address is printed in several scripts, use the Latin-script version.
@@ -73,6 +80,9 @@ Date format: every date on these documents is written DAY first, whatever the se
 (05.09.2026, 05/09/2026, 05-09-2026 all mean 5 September 2026 -> "2026-09-05"). Never read a date month first.
 Month names or abbreviations (05 SEP 2026) are read as printed.
 {workers}"""
+
+# Changes whenever the prompt text changes; saved with each experiment result so runs never mix prompts.
+PROMPT_VERSION = hashlib.sha256(PROMPT.encode()).hexdigest()[:10]
 
 _FIELD_SCHEMA = {
     "type": "OBJECT",
@@ -128,7 +138,7 @@ _EMPTY = {"", "null", "none", "n/a", "unknown"}
 
 def _clean_value(f: str, value: str) -> str | None:
     """Tidy one value the model returned, per field. None means 'not usable' (never a guess)."""
-    value = value.strip()
+    value = html.unescape(value).strip()     # the model sometimes writes "Th&#233;r&#232;se" for "Thérèse"
     if f == "certificate_type":
         return canonical_cert_type(value)
     if f in DATE_FIELDS:

@@ -24,10 +24,18 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
-import unicodedata
 from datetime import date
 from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+
+# Certificate types and name matching come from the app itself (certikeep/domain.py), so the
+# experiment uses the same rules as the product.
+from certikeep.domain import CERT_TYPES, canonical_cert_type, name_key, strip_accents  # noqa: E402,F401
 
 EXPERIMENT_DIR = Path(__file__).resolve().parent
 SCANS_DIR = EXPERIMENT_DIR / "scans"
@@ -37,26 +45,6 @@ WORKERS = EXPERIMENT_DIR / "workers.csv"
 
 FIELDS = ["worker_name", "certificate_type", "issue_date", "expiry_date"]
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp", ".webp", ".pdf"}
-
-# Canonical certificate types. Keys are what we store; values are keywords
-# (EN / FR / DE, lower-case, accents removed) used by the OCR rules and to map
-# free-text answers onto a category.
-CERT_TYPES: dict[str, list[str]] = {
-    "medical_fitness": ["medical fitness", "fit for work", "aptitude", "apte", "medecine du travail",
-                        "sante au travail", "examen medical", "visite medicale", "arbeitsmedizin",
-                        "tauglichkeit", "medical certificate", "certificat medical", "stm"],
-    "first_aid": ["first aid", "premiers secours", "secourisme", "erste hilfe", "sauveteur"],
-    "working_at_height": ["working at height", "work at height", "travail en hauteur",
-                          "hohenarbeit", "arbeiten in der hohe", "harnais", "fall protection"],
-    "forklift": ["forklift", "chariot elevateur", "caces", "gabelstapler", "fork lift"],
-    "electrical": ["electrical", "habilitation electrique", "elektro", "electricite"],
-    "scaffolding": ["scaffold", "echafaudage", "gerust"],
-    "crane": ["crane", "grue", "kran"],
-    "asbestos": ["asbestos", "amiante", "asbest"],
-    "safety_training": ["vca", "scc", "safety passport", "safety training", "formation securite",
-                        "sicherheitsschulung", "site induction"],
-    "other": [],
-}
 
 MONTHS = {
     # English
@@ -74,34 +62,11 @@ MONTHS = {
 
 
 # --------------------------------------------------------------------------- text
-def strip_accents(text: str) -> str:
-    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
-
-
 def norm(text: str | None) -> str:
     """Lower-case, accent-free, single-spaced."""
     if not text:
         return ""
     return re.sub(r"\s+", " ", strip_accents(text).lower()).strip()
-
-
-def name_key(name: str | None) -> str:
-    """Order-insensitive key so 'DOE Jane' == 'Jane Doe'."""
-    tokens = re.findall(r"[a-z]+", norm(name))
-    return " ".join(sorted(tokens))
-
-
-def canonical_cert_type(text: str | None) -> str | None:
-    """Map free text ('Certificat d'aptitude médicale') to a CERT_TYPES key."""
-    if not text:
-        return None
-    t = norm(text)
-    if t in CERT_TYPES:
-        return t
-    for key, words in CERT_TYPES.items():
-        if any(w in t for w in words):
-            return key
-    return "other"
 
 
 # --------------------------------------------------------------------------- dates
