@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_009.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 74.5,
+  "ocr_word_count": 130,
+  "latency_s": 2.24,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\n2\n8\nS i om Reuter\nSs Frau/Herr. Fahrzeug:\nI ist als Gabelstaplerfahrer(in) nach den Vorgaben des DGUV\n& Grundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer\nFA von Flurförderzeugen mit Fahrersitz und Fahrerstand“ ausgebildet Anbaugerät/Anhänger: ams\na und mit der bestimmungsgemäßen Bedienung des Gabelstaplers Datum Stempel und Unterschrift\na\nBetriebsbereich:\nN Hersteller: Hyst er Typ: H 3 OF]\nge\n2\nz= Hersteller: — Typ: m m m\n8 Datum Ausbilder Am\nvertraut gemacht worden. Datum Stempel und Unterschrift\n.\nOrt: Wiltz\nFahrzeug:\n_____ Tom Reuter msmangur 2 1 age dr\nVor- und Zuname (Tage bzw“ Datum) Anbaugerät/Anhänger: Datum Stempel und Unterschrift\n3] a | 2.1 ? 7 8 Betriebsbereich:\nGeburtsdatum\nT. Reuter 17/03/2024 P. Thill am:\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempel und Unterschrift\n"
+}

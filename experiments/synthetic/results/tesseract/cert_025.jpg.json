@@ -1,0 +1,27 @@
+{
+  "file": "cert_025.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Luca Horvat",
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "electrical",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2020-09-22",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2025-09-04",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 91.9,
+  "ocr_word_count": 37,
+  "latency_s": 0.97,
+  "raw": "Atlas Work Safety Ltd\nElectrical Safety Clearance\nName | Luca Horvat\nBorn on 24 February 1997\n| Training | Electrical Safety Clearance\nDate of training | 14.09.2020\nValid until | (4-09-2025\nIssued in Luxembourg, 22 September 2020\n"
+}

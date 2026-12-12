@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_046.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 55.3,
+  "ocr_word_count": 340,
+  "latency_s": 3.59,
+  "raw": "2 D\n3\nBi 8 so\nà. Fa £\n: = £ 5\na g Si\n& Ey Em)\n5 E 286\n> 3 3\nA S =\n; >\n8 D\na =)\nBestell-Nr.S271 2-3-3-Stand: 07/23\n\" sor\n5 2 4 8 à = 386223\nà 5 a g 6S 5 S\nEN & 5 4 Fri\n3 = es 2 2 sEsor\nSs = & © 5 arses\n7 = aN =\n\\ a + La\nu“ ° TOYS\na > Feek\nS 8 RRBs\nA = 2260\nlag 5 2 3828\n1 z 252$\n3 23%3\nINS} De > . Gees\na SEES >\nS 5 Lo +  B3E, 5\nN 3 eas 8 =\nER 45s =\nON 9 ease =\nœ\n8 gs =» 3533 5\nEat PR Fags “\n5 =\nz=328\nINS ages\n2485\na5E2\n9a a\n> ao\n> epee\nvan\nEIN wage\n28 LES\n= 228\na aes\nST “8\n=\n© © oa > = © œ > zu\nFi Fi\nARS 2 Fa; 2 : g =\n5 Ey g s 3 = = à\nI & = a a 2\nFa 2 a Fa & a\n7 a: 8 a:\n8, = 8, zZ\n5 5 S 5\n3 ES 3 a\n© 3\n& &\na a\n8 3 i\n5\noo\n>\na\n5\ne\n&\nEA\n=\n=\n=\nva\n> >\nE E\n4 3\nEn En\na a\n2 2\n2 > > >\n=] =] oO oO\nx x 2 2\nE E E E\n3 3 3 3\nmn\n5\no\n=\n=\n=\nva\ngi\n[=\n=\noO\ng\n2 2 2 2 *\n3 5 5 5 2,\n3 3 3 3 a\n3 3 3 3\n®, 2 3 2. 1\n£ £ 3 € oq\n5 5 5 5\n= a a 2\n= = = e\ng ¢ 5 g\n5 5 5 5\nfr my fr GB\ns 4 S .\n5 4 5 =\n"
+}

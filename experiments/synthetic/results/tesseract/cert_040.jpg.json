@@ -1,0 +1,27 @@
+{
+  "file": "cert_040.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "crane",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2024-07-19",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2029-07-18",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 92.6,
+  "ocr_word_count": 30,
+  "latency_s": 0.94,
+  "raw": "Bildungszentrum Saar-West\nHiermit wird bescheinigt, dass\nNoah Weber\ngeboren am 22.08.1965\ndie Schulung erfolgreich abgeschlossen hat\n“Kranführerschein”\nSchulungsdatum: 18.07.2024\nGültig bis: 18-07-2029\nAusgestellt in Saarbrücken, am 19/07/2024 Ja K\nAusbilder\n"
+}

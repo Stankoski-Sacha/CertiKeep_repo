@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_038.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 41.5,
+  "ocr_word_count": 394,
+  "latency_s": 8.37,
+  "raw": "ie En gene nn se ann ee od ri Br: Be os ¥ She = en PRE oo ge SAT ee > eee oe Tene Oe : ER. wa\nSaou ln SS irra cite ROC OR Ba né CE So ER - a ig ik ee SED LE LEE ce OS ES RAID EN EEE AN RI LO Sener “a Pens\nFATS RES PE me erden en ER salgausbildung Le managen weFackbild ung/Ünlerweisung HE\noy Ss Frau/Herr. LIND Cie Fahrzeug: FA Las\nEr * = istals Gabelstaplerfahrer(in) nach deagegaben desDGUV > = + Pi Fe\n\\ a 3 Grundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer 2 SE\nEn © i nn 22 ss > on Flurförderzeugen mitfährersitz undkahrers and\" ausgebildét\"\"Ahbaugerat / Anhänger m re in ie ee\n. at C2 4 und mit der bestimmungsgemäßen diébung des Gabelstapläts _ er A u . , - = Stémpelund Unkkischuft Li\nRe a CS de ae re une se EME ae\n+ _ Fe À ~ —_— — nn wy, Betriebsbereich: &— — — ut: — zu mg u ee\n. ® Hersteller: ON — | ae # Re >\n# a Hersteller: Typs“ * hi ER, x\n& g SE Datum * Ausbilder am: ee\nvertrautgemachtworden. = = es K $ Datum Stempel und Unbérsehrift\n—— À SE sir — Re Br 7 nam FOUN LOU ee mp LT a ssh Us Bae ae\n_ E_ CL .. BE = aM ri ae se se mer cer Re\n7 f > , ARBRE an = ~ ~ . ESS:\n77 Pedro Vremer Ausbildungsdauer: AQ u “ RR *\n_ am en ~~ ——s m Pan — ti ätlAnhänger: =~ sm | ee D — A.\n, Vor und Zuname (Tageb: REN = Anbaugerät/Anhängen in Datum Stempel und UNE, ft\n— ere ug. oF nie se RE & nn os a a Some ré hs Dee À\nTs Bla Be ae Betriebsbereich: ~ 0 8 RK\nGeburtédatum ee * Fo\n_ 00.20 EN CCE: $ am: ee ,\nUnterschriff@es Inhabers Datum Ss ae Ausbilder Datum 5 Ausbilder Datum Stempelund inns rift\n= ae # = 4 ar se 24% war os ir eo Fosse Be on $ mms ~ mn & FA\nx ag 4” * SR: *\nSynthetic test document - CertiKeep experiment - not a real certificate Be à > à ® + SRB:\n"
+}

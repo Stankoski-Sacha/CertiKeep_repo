@@ -1,0 +1,61 @@
+{
+  "file": "bgetem_018.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "certificate",
+  "handwritten": null,
+  "fields": {
+    "worker_name": {
+      "value": "Mehmet Santos",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2019-01-23",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "id_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_number": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country_code": {
+      "value": null,
+      "confidence": "low"
+    },
+    "date_of_birth": {
+      "value": null,
+      "confidence": "low"
+    },
+    "sex": {
+      "value": null,
+      "confidence": "low"
+    },
+    "address": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "latency_s": 2.87,
+  "usage": {
+    "prompt_token_count": 2117,
+    "candidates_token_count": 329,
+    "total_token_count": 2446
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"certificate\",\n  \"worker_name\": {\n    \"value\": \"Mehmet Santos\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"forklift\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2019-01-23\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

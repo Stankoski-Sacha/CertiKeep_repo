@@ -1,0 +1,27 @@
+{
+  "file": "cert_011.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "asbestos",
+      "confidence": "medium"
+    },
+    "issue_date": {
+      "value": "2024-04-05",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2027-04-05",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 94.2,
+  "ocr_word_count": 29,
+  "latency_s": 1.09,
+  "raw": "Bildungszentrum Saar-West\nHiermit wird bescheinigt, dass\nMehmet Hoffmann\ngeboren am 31. Juli 2003\ndie Schulung erfolgreich abgeschlossen hat\n\n“Asbest-Sachkunde”\n\nSchulungsdatum: 05/04/2024\n\nGültig bis: 05/04/2027\n\nAusgestellt in Luxembourg, am 05-04-2024\n"
+}

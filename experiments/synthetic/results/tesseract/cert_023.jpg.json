@@ -1,0 +1,27 @@
+{
+  "file": "cert_023.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 53.9,
+  "ocr_word_count": 137,
+  "latency_s": 2.52,
+  "raw": "LE : . Formapro Sid a À\n@ t . à * |\nTRAVAIL EN HAUTEUR  #\n=. \" - Nous €ertifions jue LS .\na * n° = il\n= : Noah Ferreira 3\nes *, q = i\n= à né(e) #11 août 2003 = |\n= * re rr ee E\nM # a suivi avec succes Imation : ‘\nes. * « Travditfen Hautéur » ge\na, * * * 4\nDate degormation: 21 juillet 2020 =\neS : ® * = ,\n7 4 ns = 7\nss Er * +} #\nnes ;# % = :\nM à : zz\nFait à Etteleck, le23 juillet 2020 ° 5. cas Klein =\na . # Formateur Se ,\nSynthetic test document - CertiKeep a a real care as = Be. a +\n"
+}

@@ -1,0 +1,27 @@
+{
+  "file": "cert_021.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "asbestos",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2025-03-24",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2028-03-24",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 93.4,
+  "ocr_word_count": 41,
+  "latency_s": 0.96,
+  "raw": "Formapro Sud\nSENSIBILISATION AMIANTE\nNous certifions que\nNoah Kremer\nné(e) le 7 juillet 1973\na suivi avec succès la formation\n« Sensibilisation Amiante »\nDate de formation: 24.03.2025\nValable jusqu'au: 24 mars 2028\nFait à Thionville, le 13-04-2025 D ubois\nFormateur\n"
+}

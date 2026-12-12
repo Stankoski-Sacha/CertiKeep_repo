@@ -1,0 +1,27 @@
+{
+  "file": "cert_052.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "scaffolding",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2022-10-31",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2027-10-31",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 93.8,
+  "ocr_word_count": 24,
+  "latency_s": 0.84,
+  "raw": "Centre de Formation Alzette\nMontage d'Échafaudages\nHUGO COSTA\nné(e) le 2 novembre 1987\nDate de formation: 31 octobre 2022\nValable jusqu'au: 31/10/2027\nN° 871455\n"
+}

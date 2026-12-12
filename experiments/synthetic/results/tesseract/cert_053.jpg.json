@@ -1,0 +1,27 @@
+{
+  "file": "cert_053.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "working_at_height",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2025-05-15",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2028-05-15",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 94.2,
+  "ocr_word_count": 23,
+  "latency_s": 0.79,
+  "raw": "Institut Sécurité Moselle\nTravail en Hauteur\nOLGA PETIT\nné(e) le 24/07/1968\nDate de formation: 15.05.2025\n| Valable jusqu'au: 15 mai 2028\nN° 833705\n"
+}

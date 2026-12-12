@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_021.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 77.4,
+  "ocr_word_count": 128,
+  "latency_s": 2.04,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\n2\nS\nI\nSs Frau/Herr. Fahrzeug: | £ esk PS ap EN\nI ist als Gabelstaplerfahrer(in) nach den Vorgaben des DGUV\n& Grundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer\nFA von Flurförderzeugen mit Fahrersitz und Fahrerstand“ ausgebildet Anbaugerät/Anhänger: ams\na und mit der bestimmungsgemäßen Bedienung des Gabelstaplers Datum Stempel und Unterschrift\na\nBetriebsbereich:\nN Hersteller: Typ: DET F |\nge\n2 / | 201\nz= Hersteller: Typ: i\n8 Datum Ausbilder Am\nvertraut gemacht worden. Datum Stempel und Unterschrift\nOrt: Met 7 a\nFahrzeug:\nhugh Ether Ausbildungsdauer: 2 ane am:\nr- und Zuname (Tage bzw. Datum) Anbaugerät/Anhänger: Datum Stempelund Unterschrift\n) | g Betriebsbereich:\nGeburtsdatum\nA 2 Ney LQ- 7 ) V Becken am:\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempel und Unterschrift\n"
+}

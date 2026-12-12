@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_045.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 55.7,
+  "ocr_word_count": 57,
+  "latency_s": 1.5,
+  "raw": "[ 1 Ambädeng Tesatravsbldung Hertbildung [Unterweineng\n5 Ne Clara Petit tee\n: EE\" ee um 12.41.2021 ==\n5 m Jungheinrich we EFG 216 —\n.\n| iA mr , = = 03/0/2022 ___\non Differdange\nciare Petit mp 2 Tage _ on = _ 26110/2023 _\n17.05.1963 ten\nC. Petit „30-11-2020 P, Thill = — 05.10.2024 a\n"
+}

@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_051.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Muller  A Roth",
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "medium"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 81.2,
+  "ocr_word_count": 124,
+  "latency_s": 2.1,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\n\nag\n\nSI\n\n> Frau/Herr Max Muller Fahrzeug:\n\n= ist als Gabelstaplerfahrer(in) nach den Vorgaben des DGUV\n\n& Grundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer\n\ni von Flurférderzeugen mit Fahrersitz und Fahrerstand“ ausgebildet Anbaugerät/Anhänger:\n\nrs id mit der bestimmungsgemäßen Bedienung des Gabelstaplers am: On\n\nge Datum Stempel und Unterschrift\nÀ Betriebsbereich:\nersteller: ¢ till Typ: k X 2 [e)\n\n-\n\nz\n\nz Hersteller: Typ:\n\n8 Datum Ausbilder Am\nvertraut gemacht worden. Datum Stempel und Unterschrift\non Metz.\n\nFahrzeug:\nAusbildungsdauer: 5 1 ag e — SENSE am:\n(Tage bzw. Datum) Anbaugerät/Anhänger: Datum StempelundUnterschrift\nBetriebsbereich:\nGeburtsdatum\nM. Muller 10/11/2017 A. Roth >\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempel und Unterschrift\nSynthetic test document - CertiKeep experiment - not a real certificate\n"
+}

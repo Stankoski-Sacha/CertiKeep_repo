@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_022.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 52.0,
+  "ocr_word_count": 81,
+  "latency_s": 3.12,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung / Unterweisung\nR :\n5 mie Ernma Pereita tama\n1 ist als Gabeistapiertahner(in) nach den Vorgaben des OGUY\nRS AR 24-08-2024\n2 und mit der destimmungsgemätten Bedienung des Gabeistapiers u ins\n5 mee Crown we FC S200\ni 0\na Datum Ausbäter RO\n„Et fé N _\nEmma Pereira Mil\nma Pet ro own 2, 22-08-2008\n24/08 En\nCoburtsdanem D\nEE, Pereira 46/0/2020 KK Becker … 18.08.2024\nUmterschrit des Inhabers Datum Aunbäder Datum aider Date Skemp nd Uterscneit\n"
+}

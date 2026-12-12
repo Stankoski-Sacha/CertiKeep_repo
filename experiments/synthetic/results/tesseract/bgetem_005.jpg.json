@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_005.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 34.4,
+  "ocr_word_count": 309,
+  "latency_s": 8.74,
+  "raw": "RER nn 0 BZ RRS RÉ PR ER, BE ES EEE\nTRE = a ae = en a SE ase PRS ee it 7 gr ES Sd OS ee\nSEN: 7 ee a 8 + RES usatzausbildung BE: “phottbildung/Untegweisung ar.\nBE: . ee CR OR FR Ta NS OR. # VER. RR LES 0\nee Wi Br a a ‘ la, Nh Lie ie ee Pu; 2 oe pe\nee 5 ravine ClAr A Vak + Se Sey See ee ER\na Setar moat asian € istalgGabelstapletfhrer(in) nach den Vorgaben desDGUV m A BE ae LR oe jee. ee\npe be ; & Grundaätzes 308-001 „Ausbildung und Beauftragung der Fahrer 4: - Re eee PERS: po ee\nSige = es a Von AB tderzeugf mit Fahrersitz und Fahrerstand“ ausgebildet | Aitiibatigerat/ Anhanger: 22. Eos ea CR © Det ee\nESSENER ES ae un rider bestinfiingsgemäßen Bedienung des Gabelstaplers, 2, - ae ETES am: HR ou ae me\na ES SSS TEN <p Ree D, a ge ee SR NOES Ss LARS ee 8 a 3 os sense alum, SR ski FR stémpelupdUn ders ents = ze\nRB £ E MS: HO RM bsbereich: Fa SS CRS Bat ae >.\noe = 5 u Vo ww PF BEIS nv no. SR Se\nVER. | Vorsapgizuname * DT Gs (Tage bzw. Datüm) =, > Anbaugerät/Amhänger: 222 Ne ANS UT pers ae N\nRat n Re \"RE SB Eu ag GR SR 7 Datum Re LEE pel und Untersähäßft\nMe «2889-1770 ae © os Rh u: ee ns\na CMNovak 00722019 IM. Schuler gx: de = . à Le a\nSRG: AREAS Inhabers TT a PRES == Ausbilder... Dal; u; eee LEA der “Datum RR — ER Stempel und Une de —\nER ERRSEUDER Earl note rear. Se eee. Peer TPMT En EEE a. A TEE eh ss wes: SR a REN\n"
+}

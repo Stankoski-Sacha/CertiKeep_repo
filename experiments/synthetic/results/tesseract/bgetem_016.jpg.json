@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_016.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 82.8,
+  "ocr_word_count": 146,
+  "latency_s": 2.14,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\n2\n8\nS Noah Moreau Teleskopstapler\nSs Frau/Herr. Fahrzeug:\nI ist als Gabelstaplerfahrer(in) nach den Vorgaben des DGUV\n& Grundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer\nFA von Flurförderzeugen mit Fahrersitz und Fahrerstand“ ausgebildet Anbaugerät/Anhänger: ams 06 0] 20 ) 3\na und mit der bestimmungsgemäßen Bedienung des Gabelstaplers Datum Stempel und Unterschrift\na\nN Betriebsbereich:\n5S Hersteller: S1 ill Typ: R X 2 0\na\n: 31/07/2023\nz= Hersteller: Typ:\n8 Datum Ausbilder am:\nvertrautgemachtworden. Datum Stempel und Unterschrift\n.\nOrt: ”\na. Fahrz 2\n____Noah Moreau ssnumseauer … 08.01.2025\nVor- undZuname (Tage bzw. D: Ge Anbaugerät /Anhänger: Datum Stempel und Unterschrift\n2 | / 0 9/ | q 7 3 RÜR etriebsbereich:\nGeburtsdatum T\nN. Moreau 21/12/2021 12/12/2025\nam:\nUnterschrift des Inhabers Datum ilder Datum Ausbilder Datum Stempel und Unterschrift\nSynthetic test document - CertiKeep experiment - not a real certificate\n"
+}

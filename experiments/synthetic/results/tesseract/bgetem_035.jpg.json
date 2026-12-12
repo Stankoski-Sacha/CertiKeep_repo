@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_035.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "medium"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 80.7,
+  "ocr_word_count": 145,
+  "latency_s": 2.24,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\n2\nS «\nSs Frau/Herr. Fahrzeug: Seitenstapler\nI ist als Gabelst#plerfahrer(in) nach den Vorgaben des DGUV\n& Grundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer\nFA von Flurförderzeugen mit Fahrersitz und Fahrerstand“ ausgebildet Anbaugerät/Anhänger: ams 2 S 0) 20 ) 3\na und mit der bestimmungsgemäßen Bedienung des Gabelstaplers Datum Stempel und Unterschrift\na\nBetriebsbereich:\nIS Hersteller: Jungheinrich Typ: EF G 216\nge\n2\nz= Hersteller; 2\" Typi 2 -11-2022\n8 Datum Ausbilder am: _19/01/2029\nvertraut gemacht worden. Datum Stempel und Unterschrift\nOrt: Bet tembourg\nFahrzeug:\nlg or x lor eau Ausbildungsdauer: 10-02-2022 - 11-02-2022 ch ER am: 2 3.12.202 G\nVor- und Zuname (Tage bzw. Datum) nbaugerät/Anhänger: _ 2 Datum Stempel und Unterschrift\n0 7 a | | J 7 2 Betriebsbereich:\nGeburtsdatum\n____ 1, Moreau 11.02.202 P. Thill m 03.01.2026\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempel und Unterschrift\n"
+}

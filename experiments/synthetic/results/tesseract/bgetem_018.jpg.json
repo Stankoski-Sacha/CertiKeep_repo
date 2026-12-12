@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_018.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Santos  P Thill PM",
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2019-01-23",
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": "2021-02-23",
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 81.3,
+  "ocr_word_count": 139,
+  "latency_s": 2.06,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\n2\n8\nS\nI ist als Gabelstaplerfahrer(in) nach den Vorgaben des DGUV\n& Grundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer\n! von Flurförderzeugen mit Fahrersitz und Fahrerstand“ ausgebildet Anbaugerät/Anhänger:\n2 d mit der bestimmungsgemäßen Bedienung des Gabelstaplers am:\nLa um Datum Stempel und Unterschrift\na\n. Betriebsbereich:\n5S Hersteller: l inde Typ: H 2 5\na\n: 2/0\nz= Hersteller: Typ:\n8 Datum Ausbilder am: 23-02-2021  _-\nvertrautgemachtworden. Datum Stempel und Unterschrift\n.\nOrt: Wilt 2 pt\nFahrzeug: ge”\nI Mehmet Santos Ausbildungsdauer: N am:\nVor- und Zuname m Anbaugerät/ Anljägs ) Datum Stempel und Unterschrift\nLa\n2 0 -| 2-] ; 1 0 Betriebsbereic! ()\nGeburtsdatum NO\nM. Santos 23/01/2019 P. Thill PM\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempel und Unterschrift\nSynthetic test document - CertiKeep experiment - not a real certificate\n"
+}

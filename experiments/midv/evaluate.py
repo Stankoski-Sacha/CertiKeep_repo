@@ -39,6 +39,7 @@ SUMMARY = HERE / "summary.json"
 RUNS = {  # folder -> (label, ground-truth set)
     "app-v2": ("App before (prompt-v2, 26cdbe4)", "sample"),
     "app-v3": ("App after (prompt-v3-ids, 2982dc6)", "sample"),
+    "app-v4": ("App with fixes (handwriting rule, renewal date)", "sample"),
     "tesseract": ("Tesseract (no AI)", "sample"),
     "srb100-v3": ("App, first ID run (prompt-v3-ids)", "srb100"),
 }

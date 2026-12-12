@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_001.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "medium"
+    },
+    "issue_date": {
+      "value": "1989-02-22",
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": "2023-10-14",
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 74.5,
+  "ocr_word_count": 113,
+  "latency_s": 3.19,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\n\nag\n\nSs Frau/Herr. Emma Dubois Fahrzeug:\n\nI ist als Gabelstaplerfahrer(in) nach den Vorgaben des DGUV\n\n& Grundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer\n\nam RAT ER havnt ie us al Anbaugerät/Anhänger: ams 14.10.2023\n\na und mit der bestimmungsgemäßen Bedienung des Gabelstaplers me Stempel und Unterschrift\n\na\n\nBetriebsbereich:\n\nN Hersteller: Tungkeinrich Typ: Zi G Z/G\n\nge\n\n2\n\nz= Hersteller: Typ:\n\n8 Datum Ausbilder Am\nvertraut gemacht worden. Datum Stempel und Unterschrift\non Saarbrücken\n\nFahrzeug:\nEmde Dubois num 5 TAGE 7\nVor- und Zuname (Tage bzw. Datum) Anbaugerät/Anhänger: Datum Stempelund Unterschrift\n22-02-1989 Betriebsbereich:\nGeburtsdatum\nE. Dubois /6l0941 2022 K Becker am\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempel und Unterschrift\n"
+}

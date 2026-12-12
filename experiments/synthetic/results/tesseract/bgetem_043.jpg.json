@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_043.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Kremer -- A Roth",
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2025-12-27",
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": "2029-06-21",
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 81.9,
+  "ocr_word_count": 124,
+  "latency_s": 1.85,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\n2\n8\nI\nI ist als Gabelstaplerfahrer(in) nach den Vorgaben des DGUV\n& Grundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer\nFA von Flurförderzeugen mit Fahrersitz und Fahrerstand“ ausgebildet Anbaugerät/Anhänger: ams\na und mit der bestimmungsgemäßen Bedienung des Gabelstaplers Datum Stempel und Unterschrift\na\n. Betriebsbereich:\nN Hersteller: Typ: H 2 6\nge\n27.12.2025\nz= Hersteller: Typ: «\n8 Datum Ausbilder Am\nvertraut gemacht worden. Datum Stempel und Unterschrift\nOrt: l 1 e t2\nFahrzeug:\n__ MenMei Kremer _ lehm t Kr m r Ausbildungsdauer: am:\nVor-undZuname (Tage bzw. ge Anbaugerät/Anhänger: Datum Stempelund Unterschrift\n2 3 m 0 S -| } 6 Q Betriebsbereich:\nGeburtsdatum\nM. Kremer 21-06-2029 A. Roth ”\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempel und Unterschrift\n"
+}

@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_058.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 36.6,
+  "ocr_word_count": 98,
+  "latency_s": 3.96,
+  "raw": "kerbisung Tusatreesblldung Fortbildung Unterweisung\në mi PAUL Klein EE\ner Catiatage tatonon) nach den Vingebes des DEN\nH m\nà tee nen ES FER RE GE ge _ 25-01-2024\n- ne gg Baden Ser Lebeikiaptenn. — tennis\n~ ri bee\n5 ee Linde 1e H2S\nj nn TG = 12,042092\nnm Sa -~\neee cm nn\n= Bettembourg ___\n: ge\n— _ _ Paul Klein msn stan/aoe 12/02/2020\nwm Cage tm Gt ER ——————————n © OS api\n28-01-13 us\ncrises\n__ P, Klein 42/09/2020 Becker a\nmet den nähen Den stade ven nn nn a ond Unter\n"
+}

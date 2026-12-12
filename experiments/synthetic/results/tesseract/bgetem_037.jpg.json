@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_037.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": "1987-10-07",
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": "2023-06-26",
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 66.6,
+  "ocr_word_count": 19,
+  "latency_s": 1.14,
+  "raw": "Ausbildung Zusatzausbildung\n} ist ais re L\n: |\n| 14\nFelix Yilmaz mu\n07-10-1987\nF. Yilmaz 26.06.2023 Ke\n"
+}

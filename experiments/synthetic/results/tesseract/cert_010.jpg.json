@@ -1,0 +1,27 @@
+{
+  "file": "cert_010.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "medical_fitness",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 64.1,
+  "ocr_word_count": 45,
+  "latency_s": 1.33,
+  "raw": "Atlas Work Safety Lid\nMEDICAL FITNESS FOR WORK\nThis bs 10 cevtily that\nLukas Santos\noda ome 401.9077\ntus bere exermined amd found fit for work as Crane operator\nDate of train tou ao\nNext examination ou soft\nremand u Mote om 23-04-2048 Hor wat\n"
+}

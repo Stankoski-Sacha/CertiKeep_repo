@@ -1,0 +1,27 @@
+{
+  "file": "cert_048.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 45.8,
+  "ocr_word_count": 152,
+  "latency_s": 4.03,
+  "raw": "| |\na In u EEE a m nee.\nHiermit wird bescheinigt, dass\ngeboren am 1. März 1994\nSe FRS qe ScHulting erfolgreich abgesthidssen hat? “+7 * 2 es .-\n* ae ae ee ee oe oe oe 2 u EEE ER te fra . ws ae ee ir + N fe pee RN Dr ae ee hr we Re we\n“Elektrotechnisch unterwiesene Person”\n\n“el A ce a SRI SER RES RE ERIS. Sap | wen. Fe ae re rar each wir\n\nGültig bis: 20.06.2025 |\n\nAusgestellt in Mersch, am 24-06-2022 ~ nn ” . ~ R os! . u\n“4 | pres a Ba me a wie RU ae i Pas eam ‘| in\nRR L DUR ES TUE RES Zn. LS VRERERS D ES RS Ne ANSE SE FRE RENAN. SLA SES EE SL RT DOREY \"CRIE! OS fase\n\nSynthetic test document - CertiKeep experiment - not a real certificate\n"
+}

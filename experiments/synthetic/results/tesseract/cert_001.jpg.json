@@ -1,0 +1,27 @@
+{
+  "file": "cert_001.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 60.6,
+  "ocr_word_count": 115,
+  "latency_s": 1.81,
+  "raw": "®\n=\n2\n_\n3\nog de m\n® | à N\n= ” N oO\n® E | + © © N\n© TD = | © g\n= Q & Fr = N\nARE SS KR\nA = 3 © vo ©\n= > : A\n= r Er 68 A 8\n> © c . a\na w a\n© © > A OO A)o 2\n> ©\n” ®\n© N\n=\nw ®\n2 > .\n= ~ Q >\n0 = s|2/ 3\n= — 2 = od ©\n3 c = ® É à = x\na © D> 5 o rs I\n2 Ô s 2:3 3%\n"
+}

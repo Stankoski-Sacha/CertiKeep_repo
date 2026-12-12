@@ -11,13 +11,14 @@ import re
 import time
 from dataclasses import dataclass, field
 
-from .domain import CERT_TYPES, canonical_cert_type, parse_date
+from .domain import CERT_TYPES, canonical_cert_type, parse_mrz, parse_printed_date
 
 FIELDS = ["worker_name", "certificate_type", "issue_date", "expiry_date"]   # asked for every document
+EXTRA_FIELDS = ["renewal_date"]           # certificates with a refresher section (not stored as a column)
 ID_FIELDS = ["id_type", "id_number", "issuing_country", "issuing_country_code",
              "date_of_birth", "sex", "address"]                             # identity documents only
-ALL_FIELDS = FIELDS + ID_FIELDS
-DATE_FIELDS = {"issue_date", "expiry_date", "date_of_birth"}
+ALL_FIELDS = FIELDS + EXTRA_FIELDS + ID_FIELDS
+DATE_FIELDS = {"issue_date", "expiry_date", "renewal_date", "date_of_birth"}
 DOCUMENT_KINDS = ["certificate", "identity_document", "other"]
 ID_TYPES = ["id_card", "passport", "residence_permit", "driving_licence", "other"]
 
@@ -39,8 +40,12 @@ Step 2 - extract these fields for EVERY document:
   documents and for document_kind "other". The type is what the document itself certifies, NOT the
   person's job: a medical fitness certificate that names the job (e.g. crane operator, scaffolder) is
   "medical_fitness".
-- issue_date: date of issue / exam / training, as YYYY-MM-DD.
-- expiry_date: date the document stops being valid (expiry, "valid until", next exam due), as YYYY-MM-DD.
+- issue_date: date of issue / exam / training.
+- expiry_date: date the document stops being valid (expiry, "valid until", next exam due).
+- renewal_date: ONLY for certificates with a refresher / re-instruction section ("Fortbildung/Unterweisung",
+  "recyclage", "refresher"): the latest date filled in there. null if that section is empty
+  or absent. This is never the issue date.
+- handwritten: true if any of the dates you extracted is handwritten, false if all are printed or typed.
 
 Step 3 - ONLY for document_kind "identity_document", also extract these (leave them out otherwise):
 - id_type: id_card, passport, residence_permit, driving_licence or other.
@@ -50,7 +55,9 @@ Step 3 - ONLY for document_kind "identity_document", also extract these (leave t
 - issuing_country: English name of the country that issued the document.
 - issuing_country_code: ISO 3166-1 alpha-3 code of that country (FIN, ESP, GRC...). Use the code printed
   on the document when there is one.
-- date_of_birth: as YYYY-MM-DD.
+- date_of_birth: the holder's date of birth.
+- mrz: the machine-readable lines (lines of capital letters, digits and "<" at the bottom), copied character
+  by character, one line per line separated by a newline. null if there are none or they are not visible.
 - sex: M, F or X. If the document prints another letter or a word (in any language), map it to the
   matching one of the three.
 - address: place of residence as printed, on one line. The place of BIRTH is not an address.
@@ -64,14 +71,16 @@ Rules:
   two-digit years: use it to double-check a value, not as the only source of a date.
 - If a name or an address is printed in several scripts, use the Latin-script version.
 - For each field give confidence "high", "medium" or "low".
+- Handwritten digits are easy to confuse: 4/9, 1/7, 3/8, 5/6, 0/6, 2/7. Compare each handwritten digit
+  with the same digit elsewhere on the document in the same handwriting (e.g. the birth date). If a
+  digit of a handwritten date could be read two ways, give that date confidence "low".
 - Set readable=false if the image is too blurry, cut off, or not a document of the kinds above.
 - For document_kind "other": issue_date and expiry_date are null (a letter date or appointment date is
   never an issue or expiry date), worker_name is null unless the name is clearly printed, and notes says
   what kind of document it is.
 
-Date format: every date on these documents is written DAY first, whatever the separator
-(05.09.2026, 05/09/2026, 05-09-2026 all mean 5 September 2026 -> "2026-09-05"). Never read a date month first.
-Month names or abbreviations (05 SEP 2026) are read as printed.
+Dates: copy every date EXACTLY as printed, characters and separators included ("11.03.2023", "31 01 1971",
+"5 septembre 2026", "17 Mar 23"). Do NOT convert, reorder or complete dates: the system converts them.
 {workers}"""
 
 _FIELD_SCHEMA = {
@@ -85,6 +94,8 @@ RESPONSE_SCHEMA = {
     "properties": {
         "readable": {"type": "BOOLEAN"},
         "document_kind": {"type": "STRING", "enum": DOCUMENT_KINDS},
+        "handwritten": {"type": "BOOLEAN"},
+        "mrz": {"type": "STRING", "nullable": True},
         **{f: _FIELD_SCHEMA for f in ALL_FIELDS},
         "notes": {"type": "STRING", "nullable": True},
     },
@@ -99,6 +110,8 @@ class Extraction:
     confidences: dict = field(default_factory=lambda: {f: "low" for f in ALL_FIELDS})
     document_kind: str = "other"       # one of DOCUMENT_KINDS
     readable: bool = False
+    handwritten: bool = False          # some extracted date is handwritten -> dates need a human check
+    mrz_checks: dict = field(default_factory=dict)   # field -> "match" / "corrected" (ID documents with MRZ)
     model: str = ""
     raw: str = ""
     error: str | None = None
@@ -132,7 +145,8 @@ def _clean_value(f: str, value: str) -> str | None:
     if f == "certificate_type":
         return canonical_cert_type(value)
     if f in DATE_FIELDS:
-        d = parse_date(value)
+        # Copied as printed by the model, converted here: day first, never month first.
+        d = parse_printed_date(value, birth=(f == "date_of_birth"))
         return d.isoformat() if d else None
     if f == "sex":
         return _SEX.get(value.upper())
@@ -170,13 +184,38 @@ def parse_response(raw: str) -> Extraction:
         ex.fields[f] = value
         conf = item.get("confidence")
         ex.confidences[f] = conf if conf in {"high", "medium", "low"} else "low"
+    ex.handwritten = data.get("handwritten") is True
+    # Handwritten digits (4/9, 1/7...) are where the model is confidently wrong, so a handwritten date is
+    # never "high": low confidence makes validation show "compare with the scan" on the review screen.
+    if ex.handwritten:
+        for f in DATE_FIELDS:
+            if ex.fields.get(f):
+                ex.confidences[f] = "low"
     # Whatever the model returned, fields that do not belong to this kind of document are dropped.
     if ex.is_identity:
         ex.fields["certificate_type"] = "other"
+        ex.fields["renewal_date"], ex.confidences["renewal_date"] = None, "low"
+        _check_mrz(ex, data.get("mrz"))
     else:
         for f in ID_FIELDS:
             ex.fields[f], ex.confidences[f] = None, "low"
     return ex
+
+
+def _check_mrz(ex: Extraction, mrz_text) -> None:
+    """Compare the printed fields with the machine-readable lines. Only MRZ values whose ICAO check digit is
+    correct are used. If one disagrees with the printed field (glare, a misread digit), the verified MRZ value
+    replaces it and the field is marked low confidence, so the review screen asks a person to check it."""
+    if not isinstance(mrz_text, str):
+        return
+    for f, verified in parse_mrz(mrz_text).items():
+        current = ex.fields.get(f)
+        same = (current or "").replace(" ", "").upper() == verified.upper() if f == "id_number" else current == verified
+        if same:
+            ex.mrz_checks[f] = "match"
+        else:
+            ex.mrz_checks[f] = "corrected" if current else "filled"
+            ex.fields[f], ex.confidences[f] = verified, "low"
 
 
 DEFAULT_MODEL = "gemini-3.5-flash-lite"

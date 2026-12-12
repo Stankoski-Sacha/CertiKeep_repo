@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_011.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 67.7,
+  "ocr_word_count": 139,
+  "latency_s": 3.49,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisun\n8\n2\n8\n5 Frau/Herr. Jakub ler e; ra Fahrzeug:\nz istals Gabelstaplerfahrer(in) nach den Vorgaben des DGUV\n& Grundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer\na von Flurförderzeugen mit Fahrersitz und Fahrerstand*ausgebildet  Anbaugerät/Anhänger: — ame 22.02.2021]\na und mit der bestimmungsgemäßen Bedienung des Gabelstaplers Datum Stempel und Unterschrift\na\nBetriebsbereich: _ u\ng Hersteller L/ OWN yp: HC 5200.\na\n2\n3 Hersteller: —e Nimm nn Dome nn\nä Datum Ausbider am 24022022 oO\nvertrautgemachtworden. Datum Stempel und Unterschrift\nFahrzeug: = ees\n_ Jakub Pereira ausbiidungsdauer: / AA am: 09.03.2023\nVor- und Zuname (Tage bzw. Datum) Anbaugerät/Anhänger: _ U | Datum Stempel und Unterschrift\n19-09-1962 Betriebsbereich; \"7\nGeburtsdatum\nJ. Pereira 25/02/2020 K Becker am: 22-02-2024\nWa VENU UE ET CEL Ts een EE eee\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempel und Unterschrift\n"
+}

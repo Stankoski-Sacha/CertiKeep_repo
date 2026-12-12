@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_036.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 53.2,
+  "ocr_word_count": 231,
+  "latency_s": 3.96,
+  "raw": "+ & : |\nee is ei. Ausbildung ® Zusatzausbildung Fortbildung /Unterweisung*\nTe Rn NASA. pt\nA Ss Frau/Her_ VORM: INNOWQ k BR Fahrzeug: X\nRe « 3 istals Gabelst ape Hain) nach den Vorgaben des DGUV EE $\nRS & Grundsatzes 303001 gm isbildung und Beauftragung der Fal hrer\n= à von Flurförderzeggetpmgt Fahrersitz und Fahrerstand“ ausgeßiglet Anbaugerät/Anhänger: an .\n= a und mit der Der semasen Bedionung des bel AQRS # Datum Stempel und Unterschrift\n2 Re ARE Betriebsbereich: = *\npee R Hersteller: Lap Vp Typ: FF ZS By à\na Zz Hersteller: _ X Typ: B54 Py s\nBe 8 Ge: Se: a Has Datum = Ausbilder Bl nn Sn\noe, vertraut gemachi worden. age ee Datum * Stempel und Unterschrift\nie ort: _ D tte NOC SE. i a\nRon Bee 28 saa Fahrzeug: 4 ÿ\nbs Noah Nowak ee: 3 :\net Ausbildungsesle rg 0 e BE \" am: : # à\nFes Vor und Zuname Ge os baypatum) es Anbaugerdt/Anhanger =— — Datum Stempel und Unterschrift\n29/12/1979 N mn AVE Me Betriebsbereich: “ à\nGeburtsdatum a Wee a + 2\nee GO STF) 1 pee ig.\noN. Nowak 29/02/2091 M. Schuler à m ; .\nné , Unterschrift des Inhabers Datum + AusBitder Datum L Ausbilder Datum Stempel und Unterschrift\nSynthetic test document - CertiKeep experiment - not a real certificate 5 ae Li\n"
+}

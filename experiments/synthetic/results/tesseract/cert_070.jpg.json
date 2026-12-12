@@ -1,0 +1,27 @@
+{
+  "file": "cert_070.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Jakub Nowak",
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "safety_training",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2022-11-20",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 94.1,
+  "ocr_word_count": 32,
+  "latency_s": 0.84,
+  "raw": "Institut Sécurité Moselle\nVCA Sécurité de Base\nNom Jakub Nowak\nNé(e) le 06.05.1992\nFormation VCA Sécurité de Base\nDate de formation 20 novembre 2022\nFait à Differdange, 23 novembre 2022\nKeuter\nFormateur\n"
+}

@@ -21,8 +21,8 @@ from flask import (Flask, Response, abort, flash, redirect, render_template, req
 
 from . import db as dbm
 from .db import get_db, log, now
-from .domain import (CERT_TYPES, STATUS_LABELS, has_errors, name_key, parse_date, status,
-                     validate)
+from .domain import (CERT_TYPES, RULE_CONFIDENCE, STATUS_LABELS, has_errors, name_key, parse_date, status,
+                     suggested_expiry, validate)
 from .extraction import FIELDS, TOTAL_BUDGET_S, ExtractionError, extract
 from .icons import icon
 
@@ -132,6 +132,16 @@ def create_app(test_config: dict | None = None) -> Flask:
             if name and name_key(w["name"]) == name_key(name):
                 worker_id, name = w["id"], w["name"]
                 break
+        # No expiry printed but the type must be renewed by rule (forklift: yearly instruction):
+        # suggest the date from the rule, marked as such; the review screen says it was calculated.
+        if not ex.error and not ex.fields.get("expiry_date"):
+            rule_expiry = suggested_expiry(ex.fields.get("certificate_type"), ex.fields.get("issue_date"),
+                                           ex.fields.get("renewal_date"))
+            if rule_expiry:
+                ex.fields["expiry_date"], ex.confidences["expiry_date"] = rule_expiry.isoformat(), RULE_CONFIDENCE
+                log(doc_id, "system", "expiry_from_rule",
+                    {"expiry_date": rule_expiry.isoformat(), "certificate_type": ex.fields.get("certificate_type"),
+                     "issue_date": ex.fields.get("issue_date"), "renewal_date": ex.fields.get("renewal_date")})
         # The AI's answer is always stored for the record ...
         db.execute("""UPDATE documents SET ai_json = ?, ai_model = ?, ai_readable = ?, ai_error = ?, ai_latency_s = ?,
                       ai_status = 'done' WHERE id = ?""",

@@ -1,0 +1,66 @@
+{
+  "file": "cert_003.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "certificate",
+  "handwritten": false,
+  "mrz_checks": {},
+  "fields": {
+    "worker_name": {
+      "value": "SOPHIE WAGNER",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "working_at_height",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2019-01-08",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2022-01-08",
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "id_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_number": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country_code": {
+      "value": null,
+      "confidence": "low"
+    },
+    "date_of_birth": {
+      "value": null,
+      "confidence": "low"
+    },
+    "sex": {
+      "value": null,
+      "confidence": "low"
+    },
+    "address": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "latency_s": 6.02,
+  "usage": {
+    "prompt_token_count": 2288,
+    "candidates_token_count": 230,
+    "total_token_count": 2518
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"certificate\",\n  \"handwritten\": false,\n  \"mrz\": null,\n  \"worker_name\": {\n    \"value\": \"SOPHIE WAGNER\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"working_at_height\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"8 January 2019\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"08/01/2022\",\n    \"confidence\": \"high\"\n  },\n  \"renewal_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"15 December 1997\",\n    \"confidence\": \"high\"\n  }\n}"
+}

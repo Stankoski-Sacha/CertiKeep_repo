@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_028.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Nowak  M Schuler am",
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 82.8,
+  "ocr_word_count": 150,
+  "latency_s": 2.17,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\n2\n8\nI | N } ] )\nSs Frau/Herr. Fahrzeug:\nI ist als Gabelstaplerfahrer(in) nach den Vorgaben des DGUV\n& Grundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer\nFA von Flurförderzeugen mit Fahrersitz und Fahrerstand“ ausgebildet Anbaugerät/Anhänger: ams 29 /0 2 / 20 ) 0\na und mit der bestimmungsgemäßen Bedienung des Gabelstaplers Datum Stempel und Unterschrift\na\n. Betriebsbereich:\n5S Hersteller: _ St ill Typ: R X 2 0\nge\n2\nz= Hersteller: Typ:\n8 Datum Ausbilder am: __12/02/2021 7\nvertraut gemacht worden. Datum Stempel und Unterschrift\n.\nOrt: Dit 1 el aange\nFahrzeug:\nI {ax Nowak Ausbildungsdauer: 5 1 age am: 16-03-2022\nVor-undZuname (Tage bzw. Datum) Anbaugerät/ Anhängen: Datum Stempel und Unterschrift\n05.12.2 002 Betriebsbereich:\nGeburtsdatum\nM. Nowak 17/03/2019 __M. Schuler am 28/03/2023\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempel und Unterschrift\nSynthetic test document - CertiKeep experiment - not a real certificate\n"
+}

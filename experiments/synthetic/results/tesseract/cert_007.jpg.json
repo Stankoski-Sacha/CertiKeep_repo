@@ -1,0 +1,27 @@
+{
+  "file": "cert_007.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": "2026-09-22",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2028-09-10",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 62.2,
+  "ocr_word_count": 76,
+  "latency_s": 1.97,
+  "raw": "Arbeitsschutz Akademie Trier\n\na. x A + À\n\nErste-Hilfe-Bescheinigung 33\nee À :\nSchulung Erste-Hilfe-Bescheini Jo a je 3\nSchulungsdatum ‘| 70.07.2026 54 en\nGültig bis 10-09-2028 DO « |\nAusgestellt in Betfembourg, 22. September 2026 H .\n\nANSE … À\n\nAısbilder ER #\n= # :\n= $ $ 3\n2 oe |\n\nN SO * *\nSynthetic test document - CertiKeep experiment - not a real certificate x : > 3 = ® »\n"
+}

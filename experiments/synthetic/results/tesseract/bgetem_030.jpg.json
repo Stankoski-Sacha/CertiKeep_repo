@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_030.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 45.0,
+  "ocr_word_count": 341,
+  "latency_s": 7.53,
+  "raw": "Per _ i Ausbildung SE Zusatzausbildung Fortbildun &/ Unterweisung\nBE RER TS ee RSR SE FREE Fer L24 VI FETFCIF Qs = ranreus SCHOMOSESTOPIErE= = a. TE beine FE\nER ir = ee ae AR ee icy als GabeIstapléMEMTENN) nach ten Vorgaben des DGUV a — er rl Fan Fr u u ic we Det eng er\nae ml + - a | & Grundsatzes 308-001 „Ausbildung und Beauftragungäer Fahrer ” RE Se\nSt . = u * ay von Flurforderzeugen mit Fahrersitz und pe mn Anbaugerät/Anhänger: ; à am: FRE. Pa\n2 N. & u un * on 2e und mitsder bestinifäungsgemäßen Bedienung des @&belstaplers am À m u 4 Datum — N; EN Stempel und Unterschrift\nny = * “ à & Betriebsbereich: Fa RE\na % & SN ~ Hersteller: _( Cy own Typ: z ” ” | sus\ne x: 3 5 € + Je =\ner Fr + % 5 = Hörsteller: Typ: m = 0 = 0 i EIN. x\nae: Se z & 3 x = Datum = Ausbilder = am:\nie # + vertraut gemachtworden. SE & +: Datum ES Stempel undUnterschrift\nye 2 p++, # ; ; Sr. :\nSES EOS Se SPP ERED OE\n= 2 DY CTY Fa BEd OO: m ae ee ee ee ae RE a RE ee SR | gen\neee ee MRS gS Uap SORE et REO LES TA ER ee ae en en ru\ncs er or- und Zuna - - 7 (Tage bzw. Datum) a augen a US ES Datum RE Stempel und Unterschrift\na. » ¢ a 4 es # .\nid Ras 02/ 0 G/ 2 000 = mo. ee = Betriebsbereich: 4 = vores ae x we OT\"\n5 # Gebustsdatum . = En “RE x\n2 D. ‘Férreira” 23-02-2028. Till ~ ~ ~~ . 5 Sn 7 -\nShi rg cUntersetfdes Inhabers EEE a eier TEE Ausbilder EDEL EEE NEM\n5 Yntheüc test doc - CertiKeep.experiment - not Areal gérificate _ = = ath = = Fa — RE He\n"
+}

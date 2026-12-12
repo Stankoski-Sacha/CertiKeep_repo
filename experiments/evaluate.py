@@ -19,14 +19,17 @@ import argparse
 import json
 import re
 from datetime import date
+from pathlib import Path
 
 from common import (EXPERIMENT_DIR, FIELDS, RESULTS_DIR, canonical_cert_type, load_ground_truth,
                     load_records, load_workers, name_key, normalize_date)
 from validation import check_record
 
 # "app" = the CertiKeep app's own extraction (run_app.py); the other two are the M2 comparison.
-METHODS = ["app", "gemini", "tesseract"]
-METHOD_NAMES = {"app": "App (CertiKeep)", "gemini": "Gemini (M2 script)", "tesseract": "Tesseract"}
+# "app-before" = the app before a change, run from a git worktree into results/app-before/ (before/after).
+METHODS = ["app-before", "app", "gemini", "tesseract"]
+METHOD_NAMES = {"app-before": "App before fixes", "app": "App (CertiKeep)", "gemini": "Gemini (M2 script)",
+                "tesseract": "Tesseract"}
 RUNS_DIR = EXPERIMENT_DIR / "runs"
 UNREADABLE = "unreadable"
 DANGEROUS = {"wrong", "invented"}
@@ -234,6 +237,37 @@ def runs_section(runs: list[dict]) -> list[str]:
     return out
 
 
+GROUP_COLUMNS = {"kind": "Kind of document", "defects": "Defect", "handwritten_dates": "Handwritten dates",
+                 "language": "Language"}
+
+
+def group_sections(gt: dict, results: dict, methods: list[str]) -> list[str]:
+    """Accuracy per value of extra ground-truth columns (synthetic set: defect, kind, handwriting...).
+    A document with several defects counts once in each of its defects' rows."""
+    out = []
+    for col, title in GROUP_COLUMNS.items():
+        if not any(row.get(col) for row in gt.values()):
+            continue
+        groups: dict[str, set] = {}
+        for file, row in gt.items():
+            for v in (row.get(col) or "–").split():
+                groups.setdefault(v, set()).add(file)
+        out += [f"## Accuracy per {title.lower()}", "",
+                "| " + title + " | Docs | " + " | ".join(f"{METHOD_NAMES[m]}: fields correct | {METHOD_NAMES[m]}: wrong/invented"
+                                                     for m in methods) + " |",
+                "|---|---|" + "---|---|" * len(methods)]
+        for v in sorted(groups):
+            cells = []
+            for m in methods:
+                rows = [r for r in results[m]["rows"] if r["file"] in groups[v]]
+                ok = sum(r["outcome"] in OK for r in rows)
+                bad = sum(r["outcome"] in DANGEROUS for r in rows)
+                cells += [frac(ok, len(rows)), str(bad)]
+            out.append(f"| {v} | {len(groups[v])} | " + " | ".join(cells) + " |")
+        out.append("")
+    return out
+
+
 def usage_section(results: dict, methods: list[str]) -> list[str]:
     with_usage = [m for m in methods if results[m].get("usage")]
     if not with_usage:
@@ -307,6 +341,7 @@ def write_report(gt: dict, results: dict, runs: list[dict]) -> str:
                     "was busy. Don't compare this run with others; re-run with `run_app.py` (no fallback by default).", ""]
 
     out += per_type_section(results, methods)
+    out += group_sections(gt, results, methods)
     out += runs_section(runs)
     out += usage_section(results, methods)
 
@@ -384,7 +419,7 @@ def save_run(label: str, note: str, gt: dict, results: dict) -> None:
     if path.exists():
         print(f"(overwriting existing run {path.name})")
     path.write_text(json.dumps(run, indent=2), encoding="utf-8")
-    print(f"Saved run '{label}' to experiments/runs/{path.name}")
+    print(f"Saved run '{label}' to {path}")
 
 
 def main() -> None:
@@ -392,11 +427,25 @@ def main() -> None:
     ap.add_argument("--save-run", metavar="LABEL",
                     help="save this run's scores in experiments/runs/LABEL.json for before/after comparison")
     ap.add_argument("--note", default="", help="short note stored with --save-run (what changed)")
+    ap.add_argument("--dataset", metavar="DIR",
+                    help="evaluate another document set laid out as DIR/ground_truth.csv, DIR/out/ (documents), "
+                         "DIR/results/<method>/, DIR/runs/ -> DIR/RESULTS.md (e.g. experiments/synthetic)")
+    ap.add_argument("--common", action="store_true",
+                    help="score only documents that every method has a result for (fair before/after when a run "
+                         "was cut short, e.g. by the daily API limit)")
     args = ap.parse_args()
+    global RUNS_DIR, RESULTS_DIR
+    report_path = EXPERIMENT_DIR / "RESULTS.md"
+    if args.dataset:
+        import common
+        base = Path(args.dataset).resolve()
+        common.GROUND_TRUTH, common.SCANS_DIR = base / "ground_truth.csv", base / "out"
+        common.RESULTS_DIR = RESULTS_DIR = base / "results"
+        RUNS_DIR, report_path = base / "runs", base / "RESULTS.md"
     from common import GROUND_TRUTH
     if not GROUND_TRUTH.exists():
         raise SystemExit("Create experiments/ground_truth.csv first (copy ground_truth.example.csv)")
-    gt = load_ground_truth()
+    gt = load_ground_truth(GROUND_TRUTH)
     if not gt:
         raise SystemExit("ground_truth.csv has no rows (rows starting with # are ignored). Add one row per scan.")
     from common import SCANS_DIR
@@ -405,6 +454,13 @@ def main() -> None:
         print(f"warning: no scan file for {', '.join(absent)} — left out of the evaluation")
         gt = {f: row for f, row in gt.items() if f not in absent}
     workers = load_workers()
+    if args.common:
+        have = [set(load_records(m)) for m in METHODS if load_records(m)]
+        keep = set.intersection(*have) if have else set()
+        dropped = [f for f in gt if f not in keep]
+        if dropped:
+            print(f"--common: {len(dropped)} document(s) left out because a method has no result for them")
+        gt = {f: row for f, row in gt.items() if f in keep}
     results = {}
     for m in METHODS:
         records = load_records(m)
@@ -414,7 +470,8 @@ def main() -> None:
             print(f"warning: {m} failed (API/network error) on {', '.join(errored)} — left out; re-run that file")
             records = {f: rec for f, rec in records.items() if f not in errored}
         if not records:
-            print(f"(no results for {m} — run run_{m}.py first)")
+            if m != "app-before":
+                print(f"(no results for {m} — run run_{m}.py first)")
             continue
         missing = [f for f in gt if f not in records]
         if missing:
@@ -434,11 +491,11 @@ def main() -> None:
     if args.save_run:
         save_run(args.save_run, args.note, gt, results)
     report = write_report(gt, results, load_runs())
-    (EXPERIMENT_DIR / "RESULTS.md").write_text(report, encoding="utf-8")
+    report_path.write_text(report, encoding="utf-8")
     summary = {m: {k: v for k, v in r.items() if k not in {"rows", "records"}} for m, r in results.items()}
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     (RESULTS_DIR / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    print("Wrote experiments/RESULTS.md and experiments/results/summary.json")
+    print(f"Wrote {report_path} and {RESULTS_DIR / 'summary.json'}")
 
 
 if __name__ == "__main__":

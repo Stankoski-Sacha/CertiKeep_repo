@@ -1,0 +1,27 @@
+{
+  "file": "cert_032.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "asbestos",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 88.5,
+  "ocr_word_count": 20,
+  "latency_s": 0.88,
+  "raw": "Institut Sécurité Moselle\n\n| Sensibilisation Amiante\nMAX HOFFMANN\nné(e) le 27.11.1969\nDate de formation: 01-10-2.022\nValable jusqu'au: O1I0.2.024\nN° 275922\n"
+}
