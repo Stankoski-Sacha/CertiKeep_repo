@@ -1,0 +1,26 @@
+{
+  "file": "photo_aze_passport_24.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "latency_s": 1.58,
+  "raw": "{\n  \"readable\": false,\n  \"worker_name\": {\n    \"value\": null,\n    \"confidence\": \"low\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": null,\n    \"confidence\": \"low\"\n  },\n  \"expiry_date\": {\n    \"value\": null,\n    \"confidence\": \"low\"\n  },\n  \"notes\": \"The document is an identity card (passport), not a worker training or fitness certificate.\"\n}"
+}

@@ -1,0 +1,27 @@
+{
+  "file": "scan_esp_id_50.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 39.1,
+  "ocr_word_count": 36,
+  "latency_s": 4.1,
+  "raw": "PP eme LL sl\n: EES\n‘ : ee\nen = 2 ee — — = rn eS. =\nee 5 s a D) =\na — Ei, oe\nnn - eh 5 © on\ner\n"
+}

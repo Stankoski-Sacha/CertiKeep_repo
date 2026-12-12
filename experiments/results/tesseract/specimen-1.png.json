@@ -1,0 +1,27 @@
+{
+  "file": "specimen-1.png",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Marc Weber",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "medical_fitness",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2025-03-14",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2027-03-14",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 92.8,
+  "ocr_word_count": 113,
+  "latency_s": 1.35,
+  "raw": "Centre Exemple de Santé au Travail\n12, rue Fictive, L-0000 Exempleville\nTél. +352 00 00 00 00\nFICHE D'EXAMEN MÉDICAL\nAPTITUDE AU POSTE\nNom et prénom : WEBER Marc\nDate de naissance : 22/07/1988\nEmployeur : Bâtiments Exemple S.à r.l.\nPoste de travail : Maçon - travail sur chantier\nType d'examen : Examen d'embauche\nDate de l'examen : 14/03/2025\nCONCLUSION DU MÉDECIN DU TRAVAIL\nApte au poste de travail.\nValidité de l'aptitude : jusqu'au 14/03/2027\nProchain examen périodique avant cette date.\nFait à Exempleville, le 17/03/2025\nDr A. Exemple\nMédecin du travail - men | en\nSPÉCIMEN - document fictif créé pour tester le projet CertiKeep - sans aucune valeur légale ou médicale\n"
+}

@@ -1,0 +1,61 @@
+{
+  "file": "srb100_20.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "fields": {
+    "worker_name": {
+      "value": "PAVLE JOCIĆ",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2018-07-31",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2028-07-31",
+      "confidence": "high"
+    },
+    "id_type": {
+      "value": "passport",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "294272908",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Serbia",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "SRB",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "2002-01-15",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 6.14,
+  "usage": {
+    "prompt_token_count": 2080,
+    "candidates_token_count": 366,
+    "total_token_count": 2446
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"worker_name\": {\n    \"value\": \"PAVLE JOCIĆ\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2018-07-31\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2028-07-31\",\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"passport\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"294272908\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Serbia\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"SRB\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"2002-01-15\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}",
+  "source_file": "instance/ids/20.jpg"
+}

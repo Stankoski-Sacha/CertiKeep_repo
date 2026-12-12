@@ -42,7 +42,9 @@ def main() -> None:
                          "so every document in a run is read by the same model and runs stay comparable")
     ap.add_argument("--track-usage", action="store_true",
                     help="also save Gemini's token counts (usage_metadata) in each result")
+    ap.add_argument("--out", help="folder for the results (default: experiments/results/app)")
     args = ap.parse_args()
+    out_dir = Path(args.out) if args.out else RESULTS_DIR / "app"
 
     try:
         from dotenv import load_dotenv
@@ -83,17 +85,17 @@ def main() -> None:
         if ex.error:
             # Do not save: an API failure is not an extraction result and would distort accuracy.
             # Remove an older result too, so evaluate.py never mixes in a stale run.
-            (RESULTS_DIR / "app" / f"{f.name}.json").unlink(missing_ok=True)
+            (out_dir / f"{f.name}.json").unlink(missing_ok=True)
             print(f"[app] {f.name}: FAILED, not saved ({ex.error})")
             failed.append(f.name)
             continue
         record = {
             "file": f.name, "method": "app", "model": ex.model, "readable": ex.readable,
-            "document_kind": ex.document_kind,
+            "document_kind": ex.document_kind, "handwritten": getattr(ex, "handwritten", None),
             "fields": {k: {"value": v, "confidence": ex.confidences[k]} for k, v in ex.fields.items()},
             "latency_s": ex.latency_s, "usage": ex.usage, "raw": ex.raw,
         }
-        save_record(record, "app")
+        save_record(record, "app", out_dir)
         summary = ", ".join(f"{k}={v['value']}" for k, v in record["fields"].items())
         tokens = f" | tokens={ex.usage}" if ex.usage else ""
         print(f"[app] {f.name} ({ex.model}, {ex.latency_s}s): readable={ex.readable} | {summary}{tokens}")

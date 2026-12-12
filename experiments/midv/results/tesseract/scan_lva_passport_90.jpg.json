@@ -1,0 +1,27 @@
+{
+  "file": "scan_lva_passport_90.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 42.5,
+  "ocr_word_count": 57,
+  "latency_s": 3.26,
+  "raw": "tas\nPASSPORT Tosctype?type Van hou Cie os Sete Code pays. Pines /Pasiport No / en 4 Fe\nPASSEPORT P LVA LV8079914 42 =\nPEUT assis CHR © 4 So\n@ “a à Pilvoniba? Nationality is 4 Acuemarhieighe Tale: 5 Onimums/Sex/Seue = ya Sn\na a LATVIJAS 191 V/M AU |.\n7 FEET) 24.04.2004.  240404-27655 x.\nP<LVALICIS<<OLIVJE<<<<<<<<<<<e<<<eecégeere<e<\nLV80799148LVA0404240M2902120240404<27655<<36\n"
+}

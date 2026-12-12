@@ -1,0 +1,60 @@
+{
+  "file": "photo_lva_passport_03.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "fields": {
+    "worker_name": {
+      "value": "ALBERTS AUNINŠ",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2017-02-06",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2027-02-06",
+      "confidence": "high"
+    },
+    "id_type": {
+      "value": "passport",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "LV1846697",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Latvia",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "LVA",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "1993-12-20",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 3.54,
+  "usage": {
+    "prompt_token_count": 2125,
+    "candidates_token_count": 368,
+    "total_token_count": 2493
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"worker_name\": {\n    \"value\": \"ALBERTS AUNINŠ\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2017-02-06\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2027-02-06\",\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"passport\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"LV1846697\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Latvia\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"LVA\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"1993-12-20\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

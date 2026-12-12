@@ -1,0 +1,60 @@
+{
+  "file": "photo_svk_id_46.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "fields": {
+    "worker_name": {
+      "value": "Danica Mueller",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2015-06-05",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2025-06-05",
+      "confidence": "high"
+    },
+    "id_type": {
+      "value": "id_card",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "AY906264",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Slovakia",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "SVK",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "1979-08-02",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "F",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 3.09,
+  "usage": {
+    "prompt_token_count": 2125,
+    "candidates_token_count": 359,
+    "total_token_count": 2484
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"worker_name\": {\n    \"value\": \"Danica Mueller\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2015-06-05\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2025-06-05\",\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"id_card\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"AY906264\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Slovakia\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"SVK\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"1979-08-02\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"F\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  }\n}"
+}

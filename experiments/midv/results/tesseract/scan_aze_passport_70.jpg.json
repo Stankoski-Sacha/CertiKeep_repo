@@ -1,0 +1,27 @@
+{
+  "file": "scan_aze_passport_70.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 53.2,
+  "ocr_word_count": 78,
+  "latency_s": 3.38,
+  "raw": "AZORBAYCAN RESPUBLIKASI : REPUBLIC OF AZERBAHJAN\ner PASPORT Tori: Olkanır koda Lade of State Fasportun nömrası Passport No\n, PASSPORT PC AZE C82964469\n\nSoyad/Surname :\nELARIZ Me Se\natandagh nationality\nAZORBAYCAN/AZERBAIAN\nDoguiduge tarix Date of birt Ferdi wdentieasiya nömran Personal No Cinsi/$es |\n28.01.1996 1VQYA40 K/M © |\nDoduldubu ver/Place of Din es |\nAZORBAYCAN/AZE a |\nVars tante of sue Eibarhg muédati/Date of expiry Pasport sabibins aol square |\n07082011 06.08.2021 pee\n\nPCAZEERIX<<ELARIL<<<<<ccececccecceccceeeceecc< |\n\nC829644690AZE9601 282M21080691VQYA40<<<<<<<80 |\n"
+}

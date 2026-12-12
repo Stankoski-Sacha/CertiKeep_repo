@@ -1,0 +1,27 @@
+{
+  "file": "scan_est_id_70.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 30.1,
+  "ocr_word_count": 36,
+  "latency_s": 4.88,
+  "raw": "Ci. ae ‘\nma un ete he seer\nCa on à OF : TY on a\noa à N = |,\nan Fi a :\nut nn _ 2 ee\nee | - ee Oe\nei,\n"
+}

@@ -1,0 +1,26 @@
+{
+  "file": "scan_alb_id_10.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Alban Aliu",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2017-07-17",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2027-07-17",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.39,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"Alban Aliu\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2017-07-17\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2027-07-17\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The document is an Albanian national ID card, not a worker training or fitness certificate.\"\n}"
+}

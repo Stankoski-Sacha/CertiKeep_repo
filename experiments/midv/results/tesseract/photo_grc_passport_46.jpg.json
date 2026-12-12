@@ -1,0 +1,27 @@
+{
+  "file": "photo_grc_passport_46.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 39.0,
+  "ocr_word_count": 430,
+  "latency_s": 10.34,
+  "raw": "iw pee TE 473\nF4 er Im ug\nBro 7\nif Fr\n:\nMHOTOOYHKUYgy,\nANbk 5 ‘i.\nOMOPA Ne 2010\na4\nYcTaHOBNEHA B Pamxax UOTE à : x Ta À\nPete, : a N\nOnopa We. netaan a à N \\\ntnt: nn RE N\nni + |\n2 5\nBi “17\nOo ne À\nHe ao ee à = Tumoc/Type Xwpa/Country Ap. Ata u/Passpot No\nà ee er P ELL/GRC an A\n: Fi PASSPORT 1. ET&vupo/Surname =\nA. re SE XATZHIQANNOY x\naoe CHATZIIOANNOU =\na FEB dés 2. Dvoua/Name Rie |\nà | 184 03 NOOHTH nn,\nae: 0 POTHITI a NES\nLe dm + Baytvoo/Nationaliy: EAAHNIKH { HELLENIC à\nn ET : or0/Sex F en) -\n4 a + 5. Hu. yéwynang/Date of birth: 23 Feb 72\n; 7 m © x 6. Törrog Y&vvnong: OEZZAAONIKH GRC Ne\nae Ty Place of birth: XALANDPI al\nle — on 7H. éxdoonciiss. date; ge Dea 16 Ti ”\n‘ Se 1 8. Hu. Anñënç/Date of expiry: + 22 Dec 21\nN ; ! 9 EKd. Apxiiiss office: A.E.A./A A - N.P.C. 10. Ywoc/Height 1,92 ‘ +\n4 RORCCHATZIIOANNOU<<POTHITI<<<cecccccecccree i\nda | 1P06655256GRC7202238F21 1 2220<<<<<<<<<<<<<<08 .\nHE le. ag 7\nVouk A MO ae lie Nr k Ae PE x 0}\n# # iJ 4 ro AES ih Die Rs = AN a AQU ae .\n\\ Re VA DER CHAT HL oe U9 5 EU y\n“ 4 7 4 Bata . N iy met ff WE TER, in À k\n| ton force ab wu Ra un en N 4 /\nee (l'en et A AA NEA BR Net SRE Write\n: ge Lire AA KR RUES NL bee aa ad ahh ‘ ‘\n) PIE LAS PTS TAN LORS TES ARE A\nQT PME RR LE, CN és ie i es *\nPC PP A EG an tata Cec a VOS er\n14000 (5 UV. LA A ACTE CAT PART Le EU \\ , ee.\nle No pa VA Ls MR x Vie $5 VENEN ARTEN beset C1 ; Es\neS c.g a | CRE A it venient Bt i ae ete RAT t te à f ar\nnu eA). og ae\nN NL ANSE VRR tee ite & | 2 À\nAUT ERLERNEN FRONT RN t RER tas EA RT A A RE ee ia ; Es |\nN SE Es Son 2, aed ER, Be\nMR PP ay PN BRC a NL ODA CRE RED POR M RARE A À\nBet faker) I. i a per tf ae ays COOL EAP doth) ra F7\n"
+}

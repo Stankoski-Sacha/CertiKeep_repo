@@ -1,0 +1,27 @@
+{
+  "file": "photo_lva_passport_46.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 39.3,
+  "ocr_word_count": 163,
+  "latency_s": 5.6,
+  "raw": "ns,\nEi wo ae 7\n\\ à . “~~ ed > a\nw; = << > FREE ‘= |\n54 rt Mn en\nVee Ses ee\nwy i & ( Mr Z rh DS 7 Li \" ir u Im u.\nPASE LATVIA: LATVIA *\nSe PASSES P LVA er\nÀ AR SKUJINS d; \\ 4\nNER ELITA À Le\nP LATVIJAS 185 CR nae. | 2\n= 26.01.1974. 260174-16153 8 À Pk: 4 ‘\n\\ TB RIGAS fus Aa, - :\n| ns TO NODALA RIGA mess\" N: =. :\non Se 27.09.2011. EN IE à\n+\nCap Reese\n: ; . ER <ee<c<<<<<<\nAR 3260174<16153<<8\ne a7 Or 2608210907 8\n> 196598898\"\n# : ss à Nr a ~*~ ju + À\nwy i PUR Ke\" tre\n| re 7 Are te ™\n“Se et es hie dns er à\nTs >] en Me\nLf pe \\ 4 N ‚ es \\ ;\n, SE mou\net > ety = *\n"
+}

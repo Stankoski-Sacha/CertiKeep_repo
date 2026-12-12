@@ -1,0 +1,27 @@
+{
+  "file": "scan_lva_passport_10.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 53.3,
+  "ocr_word_count": 79,
+  "latency_s": 4.31,
+  "raw": "| PASE LATVIJA - LATVIA - LETTONIE et |\nPASSEPORT P LVA LV6381114 722\n| i ALEKSANDRAS SE |\n7~ LATVIJAS 163 v/M “Zee |\nem ee 27.03.1996.  270396-14903 ? |\nni NODALA JÜRMALA Sen\nà ne Lt ia Hottes signature Signature du tinulaive: HA A |\nWA | 03.06.2016. SCH PRE |\nmeer VL À j ig |\n- — } 4 a 03.06.2026. Sn 7 - ns re aig a el\nme: ea Bee a_i\nP<LVAPRIEDITIS<<ALEKSANDRAS<<<<<<<<<<dece<c<\nLV63811146LVA9603275M2606037270396<14903<<26\n"
+}

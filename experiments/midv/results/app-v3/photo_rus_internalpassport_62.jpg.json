@@ -1,0 +1,60 @@
+{
+  "file": "photo_rus_internalpassport_62.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": "id_card",
+      "confidence": "medium"
+    },
+    "id_number": {
+      "value": "2002881577",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Russia",
+      "confidence": "medium"
+    },
+    "issuing_country_code": {
+      "value": "RUS",
+      "confidence": "medium"
+    },
+    "date_of_birth": {
+      "value": "1982-08-21",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "latency_s": 3.46,
+  "usage": {
+    "prompt_token_count": 2125,
+    "candidates_token_count": 337,
+    "total_token_count": 2462
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"worker_name\": {\n    \"value\": null,\n    \"confidence\": \"low\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": null,\n    \"confidence\": \"low\"\n  },\n  \"expiry_date\": {\n    \"value\": null,\n    \"confidence\": \"low\"\n  },\n  \"id_type\": {\n    \"value\": \"id_card\",\n    \"confidence\": \"medium\"\n  },\n  \"id_number\": {\n    \"value\": \"2002881577\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Russia\",\n    \"confidence\": \"medium\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"RUS\",\n    \"confidence\": \"medium\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"1982-08-21\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"low\"\n  }\n}"
+}

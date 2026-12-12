@@ -1,0 +1,27 @@
+{
+  "file": "photo_esp_id_81.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 58.3,
+  "ocr_word_count": 35,
+  "latency_s": 3.54,
+  "raw": "ESF, GARCIA\n| n ESP pa\n— m rca DE NACHMIENTO Pr ah à,\nAPV185157 À =\nVALIOO HASTA { 4\n28 11 2029 I’ u tee\n281179 | - ,\neS\n46797893V un Ag\n"
+}

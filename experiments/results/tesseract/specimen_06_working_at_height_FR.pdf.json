@@ -1,0 +1,27 @@
+{
+  "file": "specimen_06_working_at_height_FR.pdf",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Jane Doe",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "working_at_height",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2024-01-10",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2027-01-10",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 94.1,
+  "ocr_word_count": 90,
+  "latency_s": 2.14,
+  "raw": "Institut Exemple de Formation BTP\n3, place Imaginaire, L-0000 Exempleville\nTél. +352 00 00 00 03\nATTESTATION DE FORMATION\nTRAVAIL EN HAUTEUR\nStagiaire : DOE Jane\nEntreprise : Example Construction S.A.\nFormation : Travail en hauteur et port du harnais\nDurée : 7 heures\nDate de formation : 10/01/2024\nRÉSULTAT\nFormation suivie avec succès.\nValable jusqu'au : 10/01/2027\nRecyclage obligatoire avant cette date.\nFait à Exempleville, le 12/01/2024\nF. Formateur\nFormateur - signature\nSPÉCIMEN - document fictif créé pour tester le projet CertiKeep - sans aucune valeur légale ou médicale\n"
+}

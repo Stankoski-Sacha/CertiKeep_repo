@@ -1,0 +1,27 @@
+{
+  "file": "photo_srb_passport_03.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 44.3,
+  "ocr_word_count": 82,
+  "latency_s": 3.19,
+  "raw": "4 a ZR 6 wr grüne“ OF sgrB\\A PUS T DE SERBIE\nfi 2 Pr ne awe ont fen a ee ase? BR aa\n: _ 2 Er P SRE 01194859?\n- nt po” nes! oR?\nha? es ae : wn Te as\n# Mt R see 2. 7 put”\nFE el Te Wr >\n310\" 2024 À\n\nm ee\n\nLe {<< 41v° RAP“ <<\n\na : a ro‘ sr 1 8 h < 02\n\n: Cw we 376\" 01980” ? Sa\n"
+}

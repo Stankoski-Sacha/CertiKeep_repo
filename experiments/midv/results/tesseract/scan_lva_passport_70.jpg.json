@@ -1,0 +1,27 @@
+{
+  "file": "scan_lva_passport_70.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 50.2,
+  "ocr_word_count": 45,
+  "latency_s": 3.0,
+  "raw": "ES À.\nPASE LATVIJA - LATVIA : LETTONIE tue |\nPASSEPORT P LVA LV6914065 2 | ee\nBALTINS We:\nKRISTIANS LOS :\n3 Msoniba/Natonsher ont à mani Peigie Taie, 5 Dimums/$ex/Sene Fu. 4 % vn\n—— mme 5:02 2021. 7 eu er m\nP<LVABALTINS<<KRISTIANS<<<<<ccccc<ceeeccc<<<\nLV69140659LVA0107091M2102137090701<27462<<80\n"
+}

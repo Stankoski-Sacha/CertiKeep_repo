@@ -1,0 +1,27 @@
+{
+  "file": "photo_svk_id_03.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 46.6,
+  "ocr_word_count": 23,
+  "latency_s": 3.21,
+  "raw": "f\ni CS a no,\nBU NC\nA | “Se\n\\ Si a AS? 8 ö\na wein\n~\\. , -\nÀ |\n"
+}

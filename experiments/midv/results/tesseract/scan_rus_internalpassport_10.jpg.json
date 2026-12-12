@@ -1,0 +1,27 @@
+{
+  "file": "scan_rus_internalpassport_10.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 46.2,
+  "ocr_word_count": 31,
+  "latency_s": 3.8,
+  "raw": "4 a aan nn de NF M mn | : = =\n> ee tk _ THMO@®EÄ . -\noS m MR m. 13.04.2001 oo\n% KPACHOJAPCKOTO KPAA pr\na ©\n"
+}

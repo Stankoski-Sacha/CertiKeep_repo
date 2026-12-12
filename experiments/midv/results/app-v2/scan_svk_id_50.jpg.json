@@ -1,0 +1,26 @@
+{
+  "file": "scan_svk_id_50.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Voja Mileusnić",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2013-05-06",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2023-05-06",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.94,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"Voja Mileusnić\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2013-05-06\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2023-05-06\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"Slovak Republic ID card\"\n}"
+}

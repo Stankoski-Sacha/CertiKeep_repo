@@ -1,0 +1,26 @@
+{
+  "file": "scan_aze_passport_10.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "ALEKSEYEV ALEKSEYEV",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2015-07-22",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2025-07-21",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.51,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"ALEKSEYEV ALEKSEYEV\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2015-07-22\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2025-07-21\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The document is a Republic of Azerbaijan passport, not a worker training or fitness certificate.\"\n}"
+}

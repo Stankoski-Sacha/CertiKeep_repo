@@ -1,0 +1,27 @@
+{
+  "file": "photo_fin_id_24.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 79.2,
+  "ocr_word_count": 721,
+  "latency_s": 11.67,
+  "raw": "; -ov V.V., Bulatov K., Chernov T., Arlazarov V.L. Sei\nEt TQ EDIRC Eh all >ptic\nent i ir fields JNw\n. f identity documents 1S their fie\n| this field. It raises the entry parler, “EI in SEA les of absolute and rela- stat\nho, da not have the resources 10 cra aaa and size of document elements. However, wr\nnd slowing down those who have er eo be complex exceptions, such as optional text fob\net, Furthermore, it becomes KABINE te hich may or may not be present on particular f ]\nRP M een en floating textual and graphical elements, etc.\n>ach other, since they have been teste , vi mr Ag\nent and locked down data [7, 8]. In Uncontrolled recognition environment conditions - Si\nethical concern regarding verifiable Modern mobile device recognition use cases pay\nearch, especially during peer review | nyolve unknown and uncontrolled environment aed à pe a N\npapers presenting state-of-the-art re- | „on who handles the recognition system often is not fa n\nby the scientific community for be- iar with how such system operates. Uncontrolled or N c\nify without the testing data. strained environment means that scene geometry, lig Es 3\npublicly: available datasets Mey be | conditions and relative movement model of the object au\nz common subtasks of identity doc- | the capturing device are unknown. It also implies that t =\nscognition. Examples of such tasks | i. no guarantee for the input data to be of high quality an |\neg. De Se | indicates the possible risk of information 108s. ————\nmore: general 1genlı à\nee - d a ffi- NS SUOMI ¢ FINLAND « “we.\nvever, these datasets prove insu ture ae SON enterrer\ndering mobile video stream recog- | or Ae Sas een. I\ned tasks and public datasets bad a : Solupmatt Co. 106922 in\n[10] prob a on 12 2019 el: = Re\nzation > nm the ee zum 7 See weg ; Ems ES:\nution on 1 à ss nt 13 on qi 24 e BY\nathe oe ae\nEner er ‘ee\ncation Lie) | ma we, ki m\ns i718) | | DT eee ne  BeZ\nassessment [119,20] | ta, usage of video stream allows to employ methods inac-\nding [ (21, 22] cessible when analyzing a single image: nn\n‚ent a Mobile Identity Document 1. Using multiple input images of the same object it\n00), which in contrast to other is possible to employ the “super-resolution” tech-\nle datasets can be used to devel- niques [14] for obtaining a higher quality image,\nnchmark a coherent processing suitable for further processing and high-precision\nnent analysis and recognition in data extraction.\nind use cases. All source docu- 2. In scope of the tasks of object detection and local-\n3V-500 are either in public do- ization the usage of video stream allows to consid-\npublic copyright licenses which er the tasks of filtering and perform refinement us-\ns with attribution to the original ing the processing result from the previous frames\ns available for download at [26].\ndv-500/. 3. Having a sequence of video frames containing the\nMENT and use cuse same object a problem statement can be formulat-\ned for methods of selecting the “best” suitable ob-\nSUE uP en Bas ject image, from the perspective of image quality\nystem for identity document [24] and suitability for certain methods of image\nto take into account special processing and information retrieval [27].\nie As nia fe ee 4. When solving the task of object recognition or\nIV = . . . . . ne\nEu Ban, it N a classification having multiple image frames it is\nhg ala je is bk ol as possible to perform recognition of the object in\nery protection identity ye en each frame and combine the recognition results\nà ; >\nthus increasin\nraphical background possibly as vr g the m. precision. Moreover,\nnarks, retroreflective coatin g i eo stream ana ysis a recognition system\nographic security elements could bé constructed according to the principles of\nce depending on relative po- Anytime algorithms [28], such that it is possible to\nnent [23]. Moreover, text is regulate the trade-off between expected precision\nmetimes using indent or em- and total processing time, by varying the stopping\nrule parameters.\n"
+}

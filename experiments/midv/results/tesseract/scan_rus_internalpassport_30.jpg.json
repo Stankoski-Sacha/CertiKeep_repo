@@ -1,0 +1,27 @@
+{
+  "file": "scan_rus_internalpassport_30.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 48.0,
+  "ocr_word_count": 41,
+  "latency_s": 3.18,
+  "raw": "55 Ÿ UGS as eee\nei 4 usines ...\\ - en\nee . CTAHHCJIAB #\na Bas \"oe EIERN : - is se en\nYi ean,  ATEKCAHAPOBHY |\n= mm MYK. m 03.11.2000 #\n2 Men TOP. MOCKBA\n- : as\n"
+}

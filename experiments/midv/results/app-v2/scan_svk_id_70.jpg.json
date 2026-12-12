@@ -1,0 +1,26 @@
+{
+  "file": "scan_svk_id_70.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Felbabić Serafin",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2014-02-28",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2024-02-28",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.51,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"Felbabić Serafin\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2014-02-28\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2024-02-28\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The document is a Slovak Republic Identity Card (občiansky preukaz), not a worker training certificate.\"\n}"
+}

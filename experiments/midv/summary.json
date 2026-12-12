@@ -1,0 +1,1357 @@
+{
+  "app-v2": {
+    "label": "App before (prompt-v2, 26cdbe4)",
+    "set": "sample",
+    "documents": 100,
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "per_field": {
+      "worker_name": {
+        "ok": 59,
+        "scored": 100,
+        "dangerous": 4
+      },
+      "certificate_type": {
+        "ok": 99,
+        "scored": 100,
+        "dangerous": 0
+      },
+      "issue_date": {
+        "ok": 63,
+        "scored": 90,
+        "dangerous": 0
+      },
+      "expiry_date": {
+        "ok": 66,
+        "scored": 100,
+        "dangerous": 0
+      },
+      "date_of_birth": {
+        "ok": 0,
+        "scored": 0,
+        "dangerous": 0
+      },
+      "id_number": {
+        "ok": 0,
+        "scored": 0,
+        "dangerous": 0
+      },
+      "sex": {
+        "ok": 0,
+        "scored": 0,
+        "dangerous": 0
+      }
+    },
+    "per_type": {
+      "alb_id": {
+        "worker_name": {
+          "ok": 6,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 6,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 6,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        }
+      },
+      "aze_passport": {
+        "worker_name": {
+          "ok": 4,
+          "scored": 10,
+          "dangerous": 2
+        },
+        "certificate_type": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 6,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 6,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        }
+      },
+      "esp_id": {
+        "worker_name": {
+          "ok": 7,
+          "scored": 10,
+          "dangerous": 1
+        },
+        "certificate_type": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 8,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        }
+      },
+      "est_id": {
+        "worker_name": {
+          "ok": 5,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 5,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        }
+      },
+      "fin_id": {
+        "worker_name": {
+          "ok": 8,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 8,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 8,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        }
+      },
+      "grc_passport": {
+        "worker_name": {
+          "ok": 6,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 6,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 6,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        }
+      },
+      "lva_passport": {
+        "worker_name": {
+          "ok": 3,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 3,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 3,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        }
+      },
+      "rus_internalpassport": {
+        "worker_name": {
+          "ok": 6,
+          "scored": 10,
+          "dangerous": 1
+        },
+        "certificate_type": {
+          "ok": 9,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        }
+      },
+      "srb_passport": {
+        "worker_name": {
+          "ok": 5,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 5,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 5,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        }
+      },
+      "svk_id": {
+        "worker_name": {
+          "ok": 9,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 9,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 9,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        }
+      }
+    },
+    "usage": null
+  },
+  "app-v3": {
+    "label": "App after (prompt-v3-ids, 2982dc6)",
+    "set": "sample",
+    "documents": 100,
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "per_field": {
+      "worker_name": {
+        "ok": 92,
+        "scored": 100,
+        "dangerous": 7
+      },
+      "certificate_type": {
+        "ok": 100,
+        "scored": 100,
+        "dangerous": 0
+      },
+      "issue_date": {
+        "ok": 90,
+        "scored": 90,
+        "dangerous": 0
+      },
+      "expiry_date": {
+        "ok": 98,
+        "scored": 100,
+        "dangerous": 1
+      },
+      "date_of_birth": {
+        "ok": 97,
+        "scored": 100,
+        "dangerous": 3
+      },
+      "id_number": {
+        "ok": 98,
+        "scored": 100,
+        "dangerous": 2
+      },
+      "sex": {
+        "ok": 98,
+        "scored": 100,
+        "dangerous": 0
+      }
+    },
+    "per_type": {
+      "alb_id": {
+        "worker_name": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        }
+      },
+      "aze_passport": {
+        "worker_name": {
+          "ok": 7,
+          "scored": 10,
+          "dangerous": 3
+        },
+        "certificate_type": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 9,
+          "scored": 10,
+          "dangerous": 1
+        },
+        "id_number": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        }
+      },
+      "esp_id": {
+        "worker_name": {
+          "ok": 9,
+          "scored": 10,
+          "dangerous": 1
+        },
+        "certificate_type": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 9,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 9,
+          "scored": 10,
+          "dangerous": 1
+        },
+        "id_number": {
+          "ok": 9,
+          "scored": 10,
+          "dangerous": 1
+        },
+        "sex": {
+          "ok": 9,
+          "scored": 10,
+          "dangerous": 0
+        }
+      },
+      "est_id": {
+        "worker_name": {
+          "ok": 9,
+          "scored": 10,
+          "dangerous": 1
+        },
+        "certificate_type": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 9,
+          "scored": 10,
+          "dangerous": 1
+        },
+        "date_of_birth": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        }
+      },
+      "fin_id": {
+        "worker_name": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 9,
+          "scored": 10,
+          "dangerous": 1
+        },
+        "id_number": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        }
+      },
+      "grc_passport": {
+        "worker_name": {
+          "ok": 8,
+          "scored": 10,
+          "dangerous": 2
+        },
+        "certificate_type": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 9,
+          "scored": 10,
+          "dangerous": 0
+        }
+      },
+      "lva_passport": {
+        "worker_name": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        }
+      },
+      "rus_internalpassport": {
+        "worker_name": {
+          "ok": 9,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        }
+      },
+      "srb_passport": {
+        "worker_name": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        }
+      },
+      "svk_id": {
+        "worker_name": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 9,
+          "scored": 10,
+          "dangerous": 1
+        },
+        "sex": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        }
+      }
+    },
+    "usage": {
+      "calls": 100,
+      "input": 212100,
+      "output": 36321,
+      "mean_input": 2121.0,
+      "mean_output": 363.21,
+      "max_total": 2501,
+      "cost": 0.1544325,
+      "cost_per_doc": 0.001544325
+    }
+  },
+  "tesseract": {
+    "label": "Tesseract (no AI)",
+    "set": "sample",
+    "documents": 100,
+    "models": [],
+    "per_field": {
+      "worker_name": {
+        "ok": 0,
+        "scored": 100,
+        "dangerous": 1
+      },
+      "certificate_type": {
+        "ok": 0,
+        "scored": 100,
+        "dangerous": 0
+      },
+      "issue_date": {
+        "ok": 21,
+        "scored": 90,
+        "dangerous": 0
+      },
+      "expiry_date": {
+        "ok": 10,
+        "scored": 100,
+        "dangerous": 1
+      },
+      "date_of_birth": {
+        "ok": 0,
+        "scored": 0,
+        "dangerous": 0
+      },
+      "id_number": {
+        "ok": 0,
+        "scored": 0,
+        "dangerous": 0
+      },
+      "sex": {
+        "ok": 0,
+        "scored": 0,
+        "dangerous": 0
+      }
+    },
+    "per_type": {
+      "alb_id": {
+        "worker_name": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        }
+      },
+      "aze_passport": {
+        "worker_name": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        }
+      },
+      "esp_id": {
+        "worker_name": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        }
+      },
+      "est_id": {
+        "worker_name": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        }
+      },
+      "fin_id": {
+        "worker_name": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        }
+      },
+      "grc_passport": {
+        "worker_name": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 1
+        },
+        "certificate_type": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        }
+      },
+      "lva_passport": {
+        "worker_name": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 1,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 1
+        },
+        "date_of_birth": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        }
+      },
+      "rus_internalpassport": {
+        "worker_name": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 10,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        }
+      },
+      "srb_passport": {
+        "worker_name": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        }
+      },
+      "svk_id": {
+        "worker_name": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "certificate_type": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "expiry_date": {
+          "ok": 0,
+          "scored": 10,
+          "dangerous": 0
+        },
+        "date_of_birth": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "id_number": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        },
+        "sex": {
+          "ok": 0,
+          "scored": 0,
+          "dangerous": 0
+        }
+      }
+    },
+    "usage": null
+  },
+  "srb100-v3": {
+    "label": "App, first ID run (prompt-v3-ids)",
+    "set": "srb100",
+    "documents": 100,
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "per_field": {
+      "worker_name": {
+        "ok": 98,
+        "scored": 100,
+        "dangerous": 2
+      },
+      "certificate_type": {
+        "ok": 100,
+        "scored": 100,
+        "dangerous": 0
+      },
+      "issue_date": {
+        "ok": 99,
+        "scored": 100,
+        "dangerous": 1
+      },
+      "expiry_date": {
+        "ok": 98,
+        "scored": 100,
+        "dangerous": 2
+      },
+      "date_of_birth": {
+        "ok": 94,
+        "scored": 100,
+        "dangerous": 6
+      },
+      "id_number": {
+        "ok": 98,
+        "scored": 100,
+        "dangerous": 2
+      },
+      "sex": {
+        "ok": 100,
+        "scored": 100,
+        "dangerous": 0
+      }
+    },
+    "per_type": {
+      "srb_passport": {
+        "worker_name": {
+          "ok": 98,
+          "scored": 100,
+          "dangerous": 2
+        },
+        "certificate_type": {
+          "ok": 100,
+          "scored": 100,
+          "dangerous": 0
+        },
+        "issue_date": {
+          "ok": 99,
+          "scored": 100,
+          "dangerous": 1
+        },
+        "expiry_date": {
+          "ok": 98,
+          "scored": 100,
+          "dangerous": 2
+        },
+        "date_of_birth": {
+          "ok": 94,
+          "scored": 100,
+          "dangerous": 6
+        },
+        "id_number": {
+          "ok": 98,
+          "scored": 100,
+          "dangerous": 2
+        },
+        "sex": {
+          "ok": 100,
+          "scored": 100,
+          "dangerous": 0
+        }
+      }
+    },
+    "usage": {
+      "calls": 100,
+      "input": 208000,
+      "output": 36576,
+      "mean_input": 2080.0,
+      "mean_output": 365.76,
+      "max_total": 2454,
+      "cost": 0.15384,
+      "cost_per_doc": 0.0015384
+    }
+  }
+}

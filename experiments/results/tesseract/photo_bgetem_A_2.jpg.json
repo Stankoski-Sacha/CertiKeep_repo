@@ -1,0 +1,27 @@
+{
+  "file": "photo_bgetem_A_2.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 66.8,
+  "ocr_word_count": 153,
+  "latency_s": 2.03,
+  "raw": ">\n>= Fr\nN 2 le\noc <<\nER On <\n} i 3\na = 38 nm asein\nA ES >\nSiw à PRESS 5\n=i sg 5\n| 2 DÉS 5\n> an IR\n| | | 5\n| | | | Fy\n| | | | iH\n| | ed Ei\n| | 5\n| | | a\n| | |\n|\n| |\n| | | | 5\n?| | | | 5\n& | | =\nAl | | | =\n7 8 8 g\n\\ E 5 E E\n3 3 3 3\nL | | =\nz\n| a\nJon | &\nvo 5\n| 8\nF ce\n| =\nq 3\nALM |\n| ss 3 a\noes 3 3) 5\n| 5 5 ie a\n| à A\nq [3 al S\n7 a | ©\n| | 3 &\non = S| E)\n"
+}

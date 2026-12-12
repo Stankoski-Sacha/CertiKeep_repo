@@ -1,0 +1,26 @@
+{
+  "file": "scan_fin_id_90.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "NARINEN KIMMO",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2019-09-13",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2024-09-13",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.39,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"NARINEN KIMMO\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2019-09-13\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2024-09-13\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The uploaded document is a Finnish identity card (Suomi Finland Identity Card), which is an ID document rather than a worker safety certificate.\"\n}"
+}

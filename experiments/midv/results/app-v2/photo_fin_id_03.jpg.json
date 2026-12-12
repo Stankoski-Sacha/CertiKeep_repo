@@ -1,0 +1,26 @@
+{
+  "file": "photo_fin_id_03.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "EETU URONEN",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2017-11-18",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2022-11-18",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 2.84,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"EETU URONEN\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2017-11-18\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2022-11-18\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The document is a Finnish identity card, which is not a worker certificate.\"\n}"
+}

@@ -1,0 +1,26 @@
+{
+  "file": "photo_svk_id_24.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Bajic Kasim",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2015-11-24",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2025-11-24",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.71,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"Bajic Kasim\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2015-11-24\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2025-11-24\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The document shown is a Slovak Republic ID card (občiansky preukaz), not a worker training or fitness certificate.\"\n}"
+}

@@ -1,0 +1,27 @@
+{
+  "file": "scan_grc_passport_10.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 29.4,
+  "ocr_word_count": 119,
+  "latency_s": 7.23,
+  "raw": "Pe BS ar. Uae wen RU Ri Ge ds eee ee ja Ur eee HE = ne\neee eee tisse —\n3 d a HELLAS pee\n: Pe ae ae ; vel —\nod Sag £ ee 2 er :\noe | - x . = se |\na . fa + Da a see |\na Früh nen Per WERT, 7: =\n= =» . x er wo, ..n\nFe À : on, ae a |\nol 2 Bee ce 2 Baer er re, >]\nee eee a à ec ee ee\nN Een a:\nie = a ao RL. iG = en : : |\n(Os ees oR a. un ae er\nii | in = ae\n"
+}

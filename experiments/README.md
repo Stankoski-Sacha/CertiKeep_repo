@@ -122,3 +122,14 @@ drive so we can show them if the teaching team asks.
 ```bash
 python -m unittest discover tests
 ```
+
+## ID documents (MIDV-2020)
+
+Accuracy on identity documents, scored against the MIDV-2020 dataset's own labels, before/after the ID
+prompt and against Tesseract: see [`midv/README.md`](midv/README.md) and [`midv/RESULTS.md`](midv/RESULTS.md).
+
+## Raw outputs and token counts
+
+Every result file in `results/<method>/` (and `midv/results/<run>/`) is committed: extracted values, the
+model's raw answer and, with `run_app.py --track-usage`, Gemini's token counts. `RESULTS.md` sums them into
+the cost per document. Results of real documents (`real_*`) are never committed.

@@ -1,0 +1,27 @@
+{
+  "file": "photo_srb_passport_62.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 44.2,
+  "ocr_word_count": 98,
+  "latency_s": 4.31,
+  "raw": "ia ae „> a el\n4 en u |\na .. 5\nII\nNF COE er\nOe re.\non 2 EN N eye Dee Det BER DUE 4\n;, adage © 03.03.1970.\nDi MIM = \"POZAREVAC. FE\" Wy é\n| = LJERMONTOVA, PANCEV® „, st\nCE ee L'FEVAR ZORANA DINDICA 541 a\na. _ MUP R SRBWE, PU U POZAREVOL\n4 4 J \\ -_ à 24.04.2016 fre wag:\n4 - & Sana ao : Dour of puy Date d'ennetoo = —\na 24.04.2026 ae \"\nwi P<SRBVASILJEVI C<<OGNJ ENce<<eseee<t es ess €\" og\nif\n5645524632SRB7003033N2604240030597 09427 33<24\n"
+}

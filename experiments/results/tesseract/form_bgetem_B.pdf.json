@@ -1,0 +1,27 @@
+{
+  "file": "form_bgetem_B.pdf",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Sophie Martin",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2014-10-09",
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": "2024-06-02",
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 74.4,
+  "ocr_word_count": 170,
+  "latency_s": 3.71,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\na\nSs Frau/Herr So hie Machin Fahrzeug: Schubmaststa ler\n2 ist als Gabelstaplerfahrer(in) nach den Vorgaben des DGUV\n£ Grundsatzes 308-001 „Ausbildung und Beauftragung derFahrer > - N\nN von Flurförderzeugen mit Fahrersitz und Fahrerstand“ ausgebildet Anbaugerät/Anhänger: Seatenschi eles am: 05 . 05. 2015 A Ho finn\na und mitderbestimmungsgemäßen Bedienung des Gabelstaplers | Datum Stempel und Unterschrift\na\nPe . h E FG JA 6 Betriebsbereich: Lager Halle 2\niS Hersteller: JUNG NUNG Typ:\nun\n=\n2 Hersteller: Typ: 09.10.2014 T: Hökimann -LOLM 1. H Firman 0? 05 20 1 b A. Ho fino SW\n8 Datum Ausbilder am; UT. D EE\nvertraut gemacht worden. Datum Stempel und Unterschrift\non: Esch-sur- Alzette\nFahrzeug: a\nSophie Marin hie Martin Ausbildungsdauer: A0.06- 1014 - 2.06.2024 am:\nVor- und Zuname (Tage bzw. Datum) Anbaugerät/Anhänger:_ Datum StempelundUnterschrift\n01 ‘ AA, Aa42 Betriebsbereich:\nGeburtsdatum\n> rv N A un | 2 0 b . 70 DM A Wo fin & am:\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempelund Unterschrift\n"
+}

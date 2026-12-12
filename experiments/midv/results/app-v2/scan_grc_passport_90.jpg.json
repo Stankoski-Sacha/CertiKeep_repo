@@ -1,0 +1,26 @@
+{
+  "file": "scan_grc_passport_90.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.58,
+  "raw": "{\n  \"readable\": false,\n  \"worker_name\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The document is a passport, not a worker training, licence, or medical certificate.\"\n}"
+}

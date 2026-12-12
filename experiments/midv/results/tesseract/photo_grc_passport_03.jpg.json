@@ -1,0 +1,27 @@
+{
+  "file": "photo_grc_passport_03.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 40.3,
+  "ocr_word_count": 158,
+  "latency_s": 5.62,
+  "raw": ">.\nX\n/ me | |\n#\n*\nthx\nwou |\ncs > ; A LLAS fats\naa — HELLA\n® 4 À\nLT TunogTypt RAS en j\nu N ‘ auowopossumnane RC aiid\npassport 1 ANNE\n\\ (DIS | |\nF \\ j TELEMACHOS\n-_ : ‘aan OH Ic # 4\nq mE eo 7 qunoiSex M nok\n| \"+ u e. a. Hu. MAE goat’ of OF EA pt. wos eat” “re\n3 ze << << << -\nj emnciios<*\npsecrenen secte\n. NTI Le er\nI ne\nI ..: “a >. |\nnn \"x mr ”\n‚gi | ts a.\n4 FF Ad F “ARE fe, Fe TRS\nEE = ; a Be we Tee lei Bu ee 29 = |\nen! ‘ 2 ees = = TR er ee: ne BE: es $ Sih\na 2 EUR Bi er | ; .\npoe LE DEEE 5: =\nPES D.\nTe Mia et\nMee .\n"
+}

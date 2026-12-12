@@ -1,0 +1,27 @@
+{
+  "file": "specimen_07_scaffolding_DE.pdf",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Jane Doe",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "scaffolding",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": "2028-05-03",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 93.8,
+  "ocr_word_count": 63,
+  "latency_s": 2.0,
+  "raw": "Beispiel Bauakademie\nLernweg 12, L-0000 Probedorf\nTel. +352 00 00 00 04\nBESCHEINIGUNG\nGERUSTBAU - BEFAHIGTE PERSON\nName, Vorname: Doe, Jane\nArbeitgeber: Example Construction S.A.\nLehrgang: Auf-, Um- und Abbau von Gerüsten\nLehrgangsdatum: 03.05.2025\nERGEBNIS\nPrüfung bestanden.\nGültig bis: 03.05.2028\nProbedorf, den 05.05.2025\nG. Ausbilder\nLehrgangsleitung - Unterschrift\nMUSTER - fiktives Dokument zum Testen des Projekts CertiKeep - ohne rechtliche oder medizinische Gültigkeit\n"
+}

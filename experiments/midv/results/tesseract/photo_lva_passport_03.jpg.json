@@ -1,0 +1,27 @@
+{
+  "file": "photo_lva_passport_03.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 34.8,
+  "ocr_word_count": 296,
+  "latency_s": 8.45,
+  "raw": "Sea aa PASE LATVIJA : LATVIA - LETTONIE\nesse À :.# PASSEPORT P LVA LV1846697\nSE EEE BE NODALA i Ar di\nBR FERIEN 13 Mer RR ' 4 . i in\n2: EA Sa à\nse SE P<L #7 :\nRSA 184669741 She eeeeewe /\nee 3 1220270200 Le <<< '\nee, CAE 1 293\nen <1684\nEa | ?<<60\nus RT.\nLME BR N AR EN n/\nDW a NS / PIE\nER, ESS RER x Be SLA Nhs lt iis À NA / (A 1 ff ! a 4\né My deel my U / ca, |\nFAP ER & N ERBEN. ©.\nHE Ex x VER ¥ NEN SR N RT HER URIS i HY A Swale à\nN HET Hous RER NUN AA SINN AIR. TRIER\n5 SRR Ae 23332 ani ‘ PE is FETE if Elle ra: ST aN SEW SE $ NL PER SNA A AUS\nHAN ie Aa: Se BES AG EE RER SSH OEE he MY, A\nAE Be Hs te ae Heft BERN IRQ. SKINS\nN à oe NEN A AL AN N\nPRESSE FE BERGEEESE Fe RR, FEET TERE EAN tH. 2 series REEL #à ANY INA\nFi Pl SoH Fe; #14 HE re Be RAP EEE Beta Earth Fr re ani hs Hitt Jens 4 i} AN AAA UNE\n; 2 ETES REEL cere s nee EE ROBES muircc SES SEX 38 TASSE HELENE REA NE ARRETE ar (pi \\ WN\nM TRE Een N amelie ah À NE\nen THs #754 F A, , au i By A if 9 L =F HE HEAR A it 4a 4 3 pre | 1 ie | ASA\nSeals Ma En PAIE EHEN EE liter fe uhr Hi us ie\n‘Ay 1 I Fr 354 Pr\n"
+}

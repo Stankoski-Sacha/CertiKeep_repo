@@ -1,0 +1,27 @@
+{
+  "file": "photo_alb_id_46.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 30.2,
+  "ocr_word_count": 97,
+  "latency_s": 5.12,
+  "raw": "” — 7,7 .\n— RE\n+ ÿ De ea 2 Ny\n“3 D ét >. >, y N Se. —\nu ELEND ee ER ;\n» SORA A ROSE RN CSN eg > ” i =\nid 5 tare/Albanian 293268104\n3 RES ce ae i ae” UE\nPRET Wen: ae aA FR CARTE 3 à\ner ER a” 5 ler ' a Se\nRENNER TE ENTER IEERLTÜRD PER DREIER TAT TRETEN\nER SITE TEN SI N SEA eee : ? SR\n+ Ms\n4 + 4 EN\ner 4 ‘a\n% u * 23 » :\n"
+}

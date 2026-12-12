@@ -1,0 +1,27 @@
+{
+  "file": "photo_srb_passport_81.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 43.1,
+  "ocr_word_count": 31,
+  "latency_s": 3.18,
+  "raw": "A FR SGROA KRETEA 002 a\nà Er Su MUP R SRBINE. PU U SOMBORU\nDIN 72.12.2026 ee Dada. |\nBS SR BREST OVERT SERADT VOIR Seesen\n457195261 2SRE6910295M2612122207 0969521 568<92\n"
+}

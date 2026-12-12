@@ -31,6 +31,8 @@ RUNS_DIR = EXPERIMENT_DIR / "runs"
 UNREADABLE = "unreadable"
 DANGEROUS = {"wrong", "invented"}
 OK = {"correct", "abstained_ok"}
+# Gemini 3.5 Flash-Lite, standard paid tier (https://ai.google.dev/gemini-api/docs/pricing, checked 05 Dec 2026)
+PRICE_IN, PRICE_OUT = 0.30 / 1e6, 2.50 / 1e6
 LABELS = {"worker_name": "Name", "certificate_type": "Type", "issue_date": "Issue date",
           "expiry_date": "Expiry date"}
 
@@ -65,12 +67,15 @@ def evaluate(gt: dict, records: dict, workers: list[str]) -> dict:
     unreadable_total = unreadable_flagged = 0
     dangerous_total = dangerous_caught = 0
     latencies = []
+    usages = []        # token counts saved by run_app.py --track-usage
     models = set()
     for file, truth in gt.items():
         rec = records.get(file)
         if rec is None:
             continue
         latencies.append(rec.get("latency_s", 0))
+        if rec.get("usage"):
+            usages.append(rec["usage"])
         if rec.get("model"):
             models.add(rec["model"])
         truly_unreadable = truth.get("readable", "yes").lower() in {"no", "n", "false", "0"}
@@ -111,7 +116,21 @@ def evaluate(gt: dict, records: dict, workers: list[str]) -> dict:
         "expiry_dangerous": sum(per_field["expiry_date"].get(o, 0) for o in DANGEROUS),
         "unreadable_total": unreadable_total, "unreadable_flagged": unreadable_flagged,
         "avg_latency": sum(latencies) / len(latencies) if latencies else 0,
+        "usage": usage_stats(usages),
     }
+
+
+def usage_stats(usages: list[dict]) -> dict | None:
+    """Sum Gemini's token counts and price them (output includes thinking tokens when reported)."""
+    if not usages:
+        return None
+    ins = [u.get("prompt_token_count", 0) for u in usages]
+    outs = [u.get("candidates_token_count", 0) + u.get("thoughts_token_count", 0) for u in usages]
+    cost = sum(ins) * PRICE_IN + sum(outs) * PRICE_OUT
+    return {"calls": len(usages), "input_tokens": sum(ins), "output_tokens": sum(outs),
+            "mean_input": round(sum(ins) / len(ins), 1), "mean_output": round(sum(outs) / len(outs), 1),
+            "max_total": max(i + o for i, o in zip(ins, outs)),
+            "cost_usd": round(cost, 6), "cost_per_doc_usd": round(cost / len(usages), 6)}
 
 
 def mask(field: str, value):
@@ -215,6 +234,26 @@ def runs_section(runs: list[dict]) -> list[str]:
     return out
 
 
+def usage_section(results: dict, methods: list[str]) -> list[str]:
+    with_usage = [m for m in methods if results[m].get("usage")]
+    if not with_usage:
+        return []
+    out = ["## Token counts and cost", "",
+           "Summed from the `usage` block saved in every raw result (`run_app.py --track-usage`, Gemini's "
+           "`usage_metadata`); the raw results are committed in `experiments/results/app/`. "
+           f"Price: ${PRICE_IN * 1e6:.2f} per 1M input and ${PRICE_OUT * 1e6:.2f} per 1M output tokens "
+           "(Gemini 3.5 Flash-Lite, standard paid tier, [pricing](https://ai.google.dev/gemini-api/docs/pricing), "
+           "checked 05 Dec 2026). The runs used the free tier (actual charge $0).", "",
+           "| Method | Calls | Input tokens | Output tokens | Mean in / out per doc | Max per doc | Cost | Cost per doc |",
+           "|---|---|---|---|---|---|---|---|"]
+    for m in with_usage:
+        u = results[m]["usage"]
+        out.append(f"| {METHOD_NAMES[m]} | {u['calls']} | {u['input_tokens']:,} | {u['output_tokens']:,} | "
+                   f"{u['mean_input']:,.0f} / {u['mean_output']:,.0f} | {u['max_total']:,} | "
+                   f"${u['cost_usd']:.4f} | ${u['cost_per_doc_usd']:.5f} |")
+    return out + [""]
+
+
 def write_report(gt: dict, results: dict, runs: list[dict]) -> str:
     methods = [m for m in METHODS if m in results]
     info = dataset_info(gt)
@@ -269,6 +308,7 @@ def write_report(gt: dict, results: dict, runs: list[dict]) -> str:
 
     out += per_type_section(results, methods)
     out += runs_section(runs)
+    out += usage_section(results, methods)
 
     # M2 decision (Gemini vs Tesseract). The team still writes the final decision in docs/.
     if "gemini" in results and "tesseract" in results:
@@ -331,11 +371,11 @@ def save_run(label: str, note: str, gt: dict, results: dict) -> None:
         raise SystemExit("--save-run label may only contain letters, digits, '.', '_' and '-'")
     keep = ("documents", "models", "accuracy", "overall", "correct_fields", "total_fields", "per_type",
             "expiry_dangerous", "dangerous", "dangerous_caught", "unreadable_total", "unreadable_flagged",
-            "avg_latency")
+            "avg_latency", "usage")
     from datetime import datetime
     run = {"label": label, "date": date.today().isoformat(), "saved_at": datetime.now().isoformat(timespec="seconds"),
            "note": note, "dataset": dataset_info(gt),
-           "methods": {m: {k: r[k] for k in keep} for m, r in results.items()}}
+           "methods": {m: {k: r[k] for k in keep if k in r} for m, r in results.items()}}
     for m, r in results.items():
         if len(r["models"]) > 1:
             print(f"warning: {m} mixes models ({', '.join(r['models'])}) — this run is not comparable with others")

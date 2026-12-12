@@ -1,0 +1,27 @@
+{
+  "file": "photo_svk_id_46.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 36.8,
+  "ocr_word_count": 119,
+  "latency_s": 6.89,
+  "raw": ". * LS SSSR m. é } w\nu m SS a ,\nEL ' * er ie on\nnn > ss “SO ee\n| N | COURTE\n’ 2 ‘he, . \" ™~ i 4 LE} N ®\n| SLOVENSKA REPUBLIKA stovernerusuc BR |\n: ; a à N u nn N “\n1.1... nn aM\nnn Dani 0 02. oo nn |\ner Dana mm neue\nae ee IE À +\n| ft ™ Cae {Me _ = .\nLU AR > BEN ve |\nh _ Gi nn in vy 5 fee \\\n5 = iohovec TS 0 ès\nIS a - . on\n| + SUN Ss LL. | Dt 2 RN\n— ie *\n"
+}

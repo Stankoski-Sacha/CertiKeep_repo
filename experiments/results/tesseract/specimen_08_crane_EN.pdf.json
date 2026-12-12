@@ -1,0 +1,27 @@
+{
+  "file": "specimen_08_crane_EN.pdf",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "John Smith",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "crane",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2021-09-20",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2026-09-20",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 93.2,
+  "ocr_word_count": 69,
+  "latency_s": 1.87,
+  "raw": "Example Lifting Operations Centre : 21 Hook Lane, L-0000 Testville\nTower crane operation — this licence is held by\n©\nJohn Smith\nwho passed the practical and theory assessment for tower crane operation\n\non 20 September 2021.\nDate of issue: 20 September 2021\nExpiry date: 20 September 2026 H. Assessor - Chief examiner\n\nSPECIMEN - fictional document created to test the CertiKeep project - no legal or medical value\n"
+}
