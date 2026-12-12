@@ -1,0 +1,27 @@
+{
+  "file": "photo_aze_passport_62.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 53.3,
+  "ocr_word_count": 47,
+  "latency_s": 3.2,
+  "raw": "PC AZE C14650198\nen 9MIRLI\n3ILAL ELMAN OGLU 0\n- ALAL\n| + he \"RBAYCAN/AZERBAIJAN\n— - 00 VCG2K7S KM\nCAN/AZE\n28.07.2026\nD NAZIRLIVI Di\n| MIN ERNAL AFFAIRS\nPode tee ere cr eee Reese ce\nEMIRLI<<BIL,\ner; ZE0003( 2 85VCG2K7S<<<<<<<68\nA 2\nc146501980\n|, ” 5.\n"
+}

@@ -1,0 +1,27 @@
+{
+  "file": "photo_alb_id_03.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 33.0,
+  "ocr_word_count": 355,
+  "latency_s": 8.77,
+  "raw": "or ms” of\nGE <a\nVA\n; Vv\ns,\nx\n‘ i ~ “ 4\n5 5 => — HEOF a :\n= = Wittens :\n+ + ne Vors, ue\nIe eg FFT py +\n2 ‘ Q\nTO > 9\nN Or < o> > 500\n/ ©- 7 on <\n: . 20 27\"\n#2 27 07 >\n43 E\nN\n. À\n>=.\n* in ™ _\nri ;\n— ~~\na in n\n+ n_ :\n~~ : So,\n=. ™\nun, >\na 5 an\n— a\n—\nEE *\n—\nen iy\n= ,\nio .\n® & u ous . = ;\n—_ tig ae\n‘ie = Fe oo, ase SR ‘ À\nbe ee pe Ss\n; en oa en. = RR =\nwee 2 Su 4 f as 0 à +\n: é frig SUR A is peta à \" Fo a ne SL. *.\n' REF IE A cc FU ’ À ; FLE fs a ee N ee\nBERN 7 aed RUE rs à se, Tre BR a A à | À\nN : Er RK tke ER ie = | :4 Vi dé OS\nV4 + PNR VUE hes Aone CP ee ; . 7 | en,” ee CO We\nMUR $ VER ER ANS ah ee i ä vies à re CR\nEUR SA game oe MR PR ar ng Se à Ê + NY PR Ay as à OR ee en Ye x SE\nki ET LE re VAS AN NE Re re 4 ar ee : Rn ae\nSEE eT tie ke are ame à EDR ie CR A ROUX A pegs te Seale = LL ER 0 PRE N\n. À peer ri < AS FR a A gd es Los. A. EUR\" aM ; PCR VU (a a rn “+ FR\nDE EEE LE DRE, ROUE us ea Ms M in, Ras\nRAR. ARE LR EE hes ae et beatae Ge / A PR RTE ci HE. va So TAC \"MS Lg\na NU RS PRA Leah ge ot ER EN / FA NU RU eS li\n"
+}

@@ -1,0 +1,27 @@
+{
+  "file": "scan_esp_id_10.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 31.6,
+  "ocr_word_count": 16,
+  "latency_s": 4.1,
+  "raw": "SEN a nn em Zn che\n5 1\net\n4 a oo\n= + a\noo,\n"
+}

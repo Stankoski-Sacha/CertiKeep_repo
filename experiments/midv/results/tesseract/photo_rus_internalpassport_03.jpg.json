@@ -1,0 +1,27 @@
+{
+  "file": "photo_rus_internalpassport_03.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 31.6,
+  "ocr_word_count": 336,
+  "latency_s": 7.92,
+  "raw": "a rs\n4 fi\nwth u\nct “Ww :\nA: N\n4 = | a é —\nnt\nve oo ae\n1” \" O 2\nSS a DE I € or. zu\nCE ee \\\n+ ” À\n« + 5 dif\nFa k\nTi be\n= te: \\\n: er à 7\nmer ro es one N 7 |\ne er a De 2 m; |;\neen, 1\nFRA bese CBS SEN ED SE a k A\nee pe ee An ‘ a\nAsli \\ ae i: 23\n“te PRES ARS a sta oy y À | 2\nAE à RULES Re: fi 4 ty : ‘\nÀ VR Re AAN SS HE 4 ' |\nSar EDEN. GEER E ESO Rag j ;\nBAA TEA Lars HER HAS AAA AT LT HN Ky Ay uy | |\nBESASSEN: HN SRE EE EE brite | , |\nRR ARE RG Set Ei EN SPEEA | Wii j\nKERNE eet ut ial SARA AE dhs i\n| AAA AA (VAR Fa AE VAE AAA ANA EEE NaC CECE AEE ,\nAAA AU EE RARE RU AA AIRE RCA x3} 3\nEEE BERN: AA A AL OE URN | ANT ELA RES 4 #\nae Hace TECHN AA EE AE OE ESRD FAN : ir\nI USERN ONAN HEU a HER ERAT MAN :\nHR: AT CET ET ean X he: A LINE EEE AU AS Gh vt (4 yt (N N : ;\n“wea ER NAHER HAE HAS SEA AAA AT N) NAT F\nDAT AT RE A EN WE HAE UT NET EAN Ne i\nArts HA) HE A ENTER ETF AAA PRE AS SANTE] CHAN il r\nEN PA AAA ER LR Be TRIER |\nHEN RAA AA ah A UE RARES FES | NER\neee BR TEEN cae SUN MS fl\nLATE LEE ARE RATE RER, Eh EN)\nRE AS Aa AREA ARE ES ACL ARLES EEE N,\nae abet picket? AR AMAR RARE FEVER CESS) TER FEN\n(A AA Re CEA A\n"
+}

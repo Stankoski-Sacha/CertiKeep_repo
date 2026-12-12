@@ -1,0 +1,27 @@
+{
+  "file": "scan_grc_passport_50.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 26.2,
+  "ocr_word_count": 64,
+  "latency_s": 4.62,
+  "raw": "Be a ed RS ci SE & : : :\nen a A _ i\n. EEE EEE ATN I : =\n\n| EFF ei a 8 ern ee\nSs RE | een er\nee | hihi hi om. lS Wo |\nnn Pao ; id ee Qt ee, en ee\n\n. Es _ SH ing: en\nANR SUR oe a ee à\n\n3\n"
+}

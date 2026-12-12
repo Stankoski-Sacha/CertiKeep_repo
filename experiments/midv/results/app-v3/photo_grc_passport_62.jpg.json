@@ -1,0 +1,60 @@
+{
+  "file": "photo_grc_passport_62.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "fields": {
+    "worker_name": {
+      "value": "CHRYSANTHOS VERGAS",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2019-04-03",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2024-04-03",
+      "confidence": "high"
+    },
+    "id_type": {
+      "value": "passport",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "AM9930121",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Greece",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "GRC",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "1982-06-06",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": null,
+      "confidence": "low"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 3.69,
+  "usage": {
+    "prompt_token_count": 2125,
+    "candidates_token_count": 365,
+    "total_token_count": 2490
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"worker_name\": {\n    \"value\": \"CHRYSANTHOS VERGAS\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2019-04-03\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2024-04-03\",\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"passport\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"AM9930121\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Greece\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"GRC\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"1982-06-06\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": null,\n    \"confidence\": \"low\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

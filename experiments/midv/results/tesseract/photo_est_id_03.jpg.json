@@ -1,0 +1,27 @@
+{
+  "file": "photo_est_id_03.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 42.6,
+  "ocr_word_count": 214,
+  "latency_s": 6.72,
+  "raw": "| pe —= u\n| a - nn ”\n| ——\nnm? EE — _—\n||) s = Pr 1 —— a nn\nsr: ae ; e\nsenso Confetter; N,\nVe . . en] yy\nN: À 7\n= . N — Z \\ /\ni a == // / hs”\ni : 4\n\\ = en 4 ww >\nri Be\ner Ms at e sommes\n4 ss? \\ — EESTIVABARUK\n- 4 oe? - = à NN\ne ® s : ee hat CARD SR\nm... = LAHT\nr Cd ig? ne : my un AR\npar Le = ’ AARE\noe s n À = + \\ j $\n- RE 5 à” - à # . DR un en x we\nsere ee Eu 28-08-1998\n\"ee PA st en „39506261485\n= “ the - = — SOTA SS\n=. RE RCS\nwi > _ ~ he aA6531087 uen aaa Bi\n_ = = AA QA 2022 RR E MAIRE on et\n’ —\n- > TT —— : - u , „>\nRusse eee EEE\nee as age we æ se me Zn ee ee 3 oe\n> æ - æ* + eo\n= _?\n- a -— aan mn ® .\nsi “ certes wow ewe?\n¥\nà\n>\n"
+}

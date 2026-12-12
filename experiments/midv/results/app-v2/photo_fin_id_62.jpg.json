@@ -1,0 +1,26 @@
+{
+  "file": "photo_fin_id_62.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "OTTO KAINULAINEN",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2016-02-01",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2021-02-01",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 7.07,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"OTTO KAINULAINEN\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2016-02-01\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2021-02-01\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"Finnish identity card\"\n}"
+}

@@ -1,0 +1,27 @@
+{
+  "file": "photo_alb_id_24.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 81.0,
+  "ocr_word_count": 448,
+  "latency_s": 8.16,
+  "raw": "nz oy „pe Anal Recognit (IC\neen eee AR) 2015:991.095) [26] Zhukovskiy AE, Nikolaev\n[17] Antonacopoulos A, Bridson D, Papadopoulos ©, VV, Polevoy DV, Skoryuk\nPletschacher S. A realistic dataset for performance evalua- kina YA, Mukovozov AA\nton of document layout analysis. Int Conf Doc Anal MA. Segments graph-base\nRecognit (ICDAR) 2009; 296-300. ture in a Smartphone vid.\n[18] Clausner Cc, Antonacopoulos A, Pletschacher S. Recognit (ICDAR) 2017; |\nICDAR2017 competition on recognition of documents [27] Anantharajah K, Denma\nWith complex layouts — RDCL2017. Int Cond Doc Anal Tjondronegoro D. Quali\nRecognit (ICDAR) 2017: 1:1404-1410. face recognition. 6th Int\n[19] Kumar J, Ye P, Doermann D. A dataset for quality assess- tems (ICSPCS) 2012; 1\nment of camera captured document images. In Book: [28] Zilberstein S. Using an\nIwamura M, Shafait F, eds. Camera-based document anal- tems. Al Magazine 199\nysis and recognition, Cham: Springer: 2013: 113-125, [29] King DE, Dlib-ml: A n\n[20] Nayef N, Luqman MM, Prum S, Eskenazi S, Chazalon J; Learn Res 2009: 10:1755\nOgier JM. SmartDoc-QA: A dataset for quality assessment [30] Bradski G. The OpenCV\nof smartphone Captured document images - single and mul- 2000. Source: (http://w\ntiple distortions. Int Conf Doc Anal Recognit (ICDAR) opencv-library/18440431\n2015; 1231-1235. [31] Smith R. An Overview\n[21] Deng J, Dong W, Socher R, Li LJ, Li K, Fei-Fei L. Conf Doc Anal Recogni\nImageNet: A large-scale hierarchical image database. IEEE [32] Ocrad — the FIG\nCVPR 2009; 248-255, (https://www.gnu.org/sc\n[22] Krasin I, Duerig T, Alldrin N, Ferrari V, Abu-El-Haija S, [33] Yujian L, Bo L. A nor\nKuznetsova A, Rom H, Uijlings J, Popov S, Kamali S, ric. IEEE Trans Pa\nMalloci M, Pont-Tuset J, Veit A, Belongie S, Gomes V: 29(6):1091-1095.\nVladimir Viktorovich Arlazarov (b. 1976), PhD, graduated from Moscow Instit\nmajoring in Applied Mathematics. Currently he works as head of division 93 at the In:\nCSC RAS. Research interests are Pattern recognition and machine learning. E-mail: vw\nKonstantin Bulatovich Bulatov (b. 1991) graduated from National University of\nin 2013, majoring in Applied Mathematics. Currently he works as a programmer (st\ntems Analysis FRC CSC RAS. Research interests are pattern recognition, combinat\nsion. E-mail: kbulatov@smartengines. com.\nTimofey Sergeeviste Gh na { 1992). PhD, graduated from National Unive\nare pattern tecosniti in 7 — mn rer — ee oe te Hu.\ngraduated from Lomé D »Shäiptare/aibanın ei oo\n: ee ea Te vDanıar + me —\nSystems Analysis | (ag ne NE ST as SSH\nmir.arlazarov@sma, , | Pt Ce AN ae +\n| 15 w0127° Naben, man 28 ce\neu a L ei N 27.1, 30198 | se à M : Sata | i ‘ 1 ; 2\na\nBray hr ts * IEE\n"
+}

@@ -1,0 +1,27 @@
+{
+  "file": "photo_grc_passport_62.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 43.5,
+  "ocr_word_count": 112,
+  "latency_s": 5.02,
+  "raw": "= DE a en\nee, SE ee a So ee PORN TERRE\ni ae ee oe a ne en, Pee |\nat a, ae. |\nef fe he _ ca\nnn ee ee © ._ à\nir : ag iquiPass rt NO\n. . Tümos/Type Yunoa/Countty Ap. Maparnpiou re\n-— P FAAIGRC AM993012 | 4\n: PORT 1 Em&vupo/sum?\"® :\n4 VERGAS d\n‘ s 2 Ovobu/Name J\n5 = XPYEANOO™\n: cHRY<”\"\n4 aveu | HELLENIC\n4 | = = ng Jun 82\nq L AmAPOYEIO SRG =: 4\n; a ara nROUSIO \\ #\noS : ? 4 nyoo Hern 4,90 à\nec <<<<\nref\n22<Q04\n4 jf\nBet\na\n"
+}

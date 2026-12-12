@@ -1,0 +1,27 @@
+{
+  "file": "photo_lva_passport_81.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 46.7,
+  "ocr_word_count": 47,
+  "latency_s": 3.14,
+  "raw": "|\n: oe a : 7 4\non LATVUA - LATVIA - LETTONIE PE\nPASSEPORT P LVA Lv2571753 ee\n| mm KARKLING er\n4 D tatvisas 177 v/M r- fe\n‘ty - ; À Pr LED FEU OGRE ! ae = :\nP<LVAKARKLINS<<MARKUSS<<<<<<<<<<<<<<£<eE<<<<\nLV25717536LVA6301134M27081711301 63<42990<<92\nad 7\n"
+}

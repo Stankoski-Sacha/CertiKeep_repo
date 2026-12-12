@@ -1,0 +1,27 @@
+{
+  "file": "scan_aze_passport_50.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 31.6,
+  "ocr_word_count": 71,
+  "latency_s": 5.43,
+  "raw": "ee EEE Su a ne u =\na RE - ee i >\na NA = OS ae eo\noS ES a eee ; ee\n- , # ANA a on\nFe se >, a an\nee OS oe SL\n2 Be te ee, ee tn\n: a a de San en\ner dd a\noe a. ee D a)\nen u u a...\n|\n/\n| ¥\n|\n| <\n"
+}

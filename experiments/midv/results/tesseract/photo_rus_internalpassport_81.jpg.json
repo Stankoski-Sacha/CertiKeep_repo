@@ -1,0 +1,27 @@
+{
+  "file": "photo_rus_internalpassport_81.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 39.8,
+  "ocr_word_count": 22,
+  "latency_s": 2.44,
+  "raw": "?\n\" ; i. nes PEAOPEHKO\nRe\n\nJe BEIMKC BR\n= _\n\nes \" Pr BOMAHORYY\nae —— TOP TBEPL 3\nun\n"
+}

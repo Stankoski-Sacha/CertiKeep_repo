@@ -1,0 +1,60 @@
+{
+  "file": "scan_est_id_30.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "fields": {
+    "worker_name": {
+      "value": "HANS RAADIK",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2023-11-03",
+      "confidence": "high"
+    },
+    "id_type": {
+      "value": "id_card",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "AA2945468",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Estonia",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "EST",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "1996-07-13",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 3.8,
+  "usage": {
+    "prompt_token_count": 2117,
+    "candidates_token_count": 357,
+    "total_token_count": 2474
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"worker_name\": {\n    \"value\": \"HANS RAADIK\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2023-11-03\",\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"id_card\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"AA2945468\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Estonia\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"EST\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"1996-07-13\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

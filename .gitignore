@@ -14,10 +14,12 @@ __pycache__/
 # macOS
 .DS_Store
 
-# Experiment raw outputs (contain names and OCR text); RESULTS.md, results/summary.json and runs/ are committed
-experiments/results/app/
-experiments/results/gemini/
-experiments/results/tesseract/
+# Experiment raw outputs are committed so the scores and token counts can be checked, EXCEPT the outputs of
+# real (redacted) documents, which can contain personal data. Name real documents real_*.
+experiments/results/*/real_*
 
 # Real (redacted) documents: never committed. Name them real_*.
 experiments/scans/real_*
+
+# MIDV-2020 images (downloaded by experiments/midv/download.sh)
+experiments/midv/data/

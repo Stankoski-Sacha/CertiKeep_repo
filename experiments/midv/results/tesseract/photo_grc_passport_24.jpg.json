@@ -1,0 +1,27 @@
+{
+  "file": "photo_grc_passport_24.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "ecognition result stri",
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 71.5,
+  "ocr_word_count": 766,
+  "latency_s": 11.63,
+  "raw": "WOGCHINE has b\nited noise a een performed. Bivariate normall.,\nP. as been ad -d. Bivariate no a SALLE\nof the document a independently u <hine-readable zu Characters without diacriti\ntruth: oundaries quadran = RÉ era is zone (MRZ) lines Me diacritics) and ma\ngle from 20: , only the fram . As in the previ _\n—P+ix: x visible were consi es on which the di lous ex-\n; 5 X,~N. (0 g te onsidered. As an i ocument is full\n> (0, OI, ); Vi m, each field s an input to th y\nN» denotes a normal uy Fe {12,34}, (1) ground truth is gs cropped according En Een ee\nsional identity En ME In is a tw tenplaisiiext field conrdin boundaries en\nnoise distribution. I an Ae isa standard iain ea each side equal to on with additional margins\nne resolution, for the nen the dataset have Helden field. As in the N smallest dimension of\nd in pixels. e of simplicity o will be ten size ee SSDEREN EL EN ci\nth the describ d . : € recognition was o 300 DPI resolution.\nibed noise applied braries Tes performed using o ;\naries, projectiv applied to the docu : seract 3.05.01 [31] ben. source tis\nnd a ie restoration of document i ment using default parameters for an nn Ocrad 0.26 [32]\n$ efore, forar images evaluati rin ı nglish lan\nin Fig. 4). Then, th a range of 6 values (see ex- | Dist ion metric in form of a Nor tg nas:\nia ae n, the face detection algorith is stance [33] was used to d mal reall even sein\nluated using the metric described above ithms were | amount of OCR errors: o demonstrate the relative\nM 7 TPE yp\nz k Pr ce | \\r\\ +|w| + levenshtein(r, w) ; 2\nia = Ee where r is the r it\nm. 77 ecognition result stri\na 4 rect text TEST sthng, and w is the co\n> Ps À Han _ Th field value provided in the ground truth.\n& — ae e character comparison i iti\n1 ‘ I INBERSCHEIN ae: latin letter O wa yas case-insensitive 2\nLe = | FÜHRERSCHEIN Er ne s treated as equal to the digit 0. Tabl\nie ere ee : ao f arizes the obtained results.\nÀ —— 3 Vr)\neat oe wie HELLAS Cats ; ‘esseract | Ocra\n4. Projec — 1\" ünog/Type - ypa/Country Ap. BiaBarnpiou/Passport No 0.3598 0.5!\nLan ; PASSPORT ek *EANIGRC AK0717800 0.4222 | 06\nEN OYAGE 02576 | 0\n: 5 d ANTONOPOULOS 2 x 0.4433 0.\nigure > di 2. Ovoya/Name Er |\ntt _. POAOPAOE S of the text\ntt RODOPLOS hnique as WI\nedeccion A À : oytuna National; EAAHNIKH I HELLENIC at boundaries\na , en || * @üurolSex. M Ta rates the rect\nSs FE : D S'u vévnonç/Date of in: 07 Jun 99 yf the docun\nee | i = i piace of btn: | KAVALA b Fi\nN 7. Hy Exdoans/iss. date: 40 Okt 15 - ıphs on Fl\n) as a — . à Hy. MéngDale of expiY 40 Okt 20 with sma\nst SS _ o Exd. Apxiyiss. office: AEAJA.A- NPC. 10. “ypooHeignt: 4,64 | to the fie\nA En nd truth pl\nSE : : important\n0 p<GRC yronorourosesRODOPLOseeee Teg terms of\nNues > st the ert\n: :  pko71 780056RC9906079M201 01 peccecceceeeee<00 iron\n| Dane ing\nFig. 5. Face D DE pre men | > —— Soin\nimage restoration The aim of the last series of experiments\nAn\nIt can be observed that both frontal face detectors uate à ‘ay can ati Reg ts\nvide better quality when faces are detected in rectified orginal -500 video clips, WP |\n= h along with extracted frames. For this purpo\nument images compared to the original frames. Bot Oe 2:\nsctors showed tolerance for rior document bounda- cial, video SERIE recognition syste =\n; Art edo P en input frames res 2.1.0 was used that is described in detail in\nD gieclon artes Be © px given dip The recognition was performed using\"\ntion of 1080*1920 PX: Smart IDReader configuration without add\nText fielas OT ields OCR ter tuning. Each of 500 video clips was pi\nFor text fields recognition baseline we have separately | tem as an ordered series of Bel an\nalyzed four identity document field groups: document recognition result was taken for FE\nmbers, numeric dates, name components (which con- each of the video clips WE specified :\n2 Comp!\n"
+}

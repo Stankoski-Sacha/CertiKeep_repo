@@ -1,0 +1,26 @@
+{
+  "file": "scan_svk_id_10.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Tatarević Damjan",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2014-02-04",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2024-02-04",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.52,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"Tatarević Damjan\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2014-02-04\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2024-02-04\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The document is a Slovak Republic Identity Card (ID card), not a worker training or fitness certificate.\"\n}"
+}

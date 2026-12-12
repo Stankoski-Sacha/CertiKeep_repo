@@ -1,0 +1,26 @@
+{
+  "file": "photo_svk_id_03.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Christopher Beqiri",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2013-05-14",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2023-05-14",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.69,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"Christopher Beqiri\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2013-05-14\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2023-05-14\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The document shown is a Slovak Republic ID card, not a worker training or safety certificate.\"\n}"
+}

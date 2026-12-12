@@ -1,0 +1,27 @@
+{
+  "file": "photo_bgetem_A_3.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 58.0,
+  "ocr_word_count": 161,
+  "latency_s": 2.27,
+  "raw": ">\n<= =\n5\n| = a\n©\nss +] =\nà is\nIS; so\nS els 8\n: gee\n3 g 5\nz ä H\nBestelLNr.s2n 2.3:3- Stand: 07/23\nses ssoas\n= RS EF asıs\n& Ps Cais\n5 ER\nZ Se “dass: >\nis 33 en 2)\ne m 2258\nen 8223\n| 8\nÈ\n=\n| =\n| 3\n| | 3\n|\n| |\n4 E\nz : |\nz g\n2 |\n3 3 3 à\n3 | a 5\n© 9\n9 el 2 g\nz 4 5 ë\n3 a)\nz\n3\na\nEx\n| 2\n5\n| | a\n| €\n| | 5\n| 2\ny Py À\n3 3 | cy\n2 | 3 i :\n3 3 E | :\n| 3\n: 5 ä à |\në g A à\né 5 = a |\nB s : 1\n2 3 A il\ni El 2\n3 a\na\n"
+}

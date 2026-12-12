@@ -1,0 +1,27 @@
+{
+  "file": "scan_grc_passport_90.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 33.4,
+  "ocr_word_count": 65,
+  "latency_s": 5.11,
+  "raw": "22 eee eee eee = = =. eo: ee en > ges\nee ee Re Ho nie See ns ; Sn\nATI ut nn. ae a\nee | .- ee +\na = re ‘a pa tt er Tan\nà ee j Baier |\neen er. ee SE a. 2.0. _\nSan a a ee ee nn\n= Den en > i a a ZZ\n"
+}

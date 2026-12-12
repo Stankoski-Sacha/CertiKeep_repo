@@ -1,0 +1,26 @@
+{
+  "file": "scan_lva_passport_30.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "ANDREJS KUNDZIŅŠ",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2012-04-06",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2022-04-06",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.29,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"ANDREJS KUNDZIŅŠ\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2012-04-06\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2022-04-06\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The document is a Latvian passport, not a worker training certificate or licence.\"\n}"
+}

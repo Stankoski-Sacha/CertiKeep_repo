@@ -1,0 +1,60 @@
+{
+  "file": "photo_rus_internalpassport_24.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "fields": {
+    "worker_name": {
+      "value": "STANISLAV PANKRATIEVICH SHISHLOV",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "id_type": {
+      "value": "id_card",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "2817340861",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Azerbaijan",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "AZE",
+      "confidence": "low"
+    },
+    "date_of_birth": {
+      "value": "1997-08-24",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": "MASALLINSKY R-NA RESPUBLIKI AZERBAIDZHAN",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 4.15,
+  "usage": {
+    "prompt_token_count": 2125,
+    "candidates_token_count": 376,
+    "total_token_count": 2501
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"worker_name\": {\n    \"value\": \"STANISLAV PANKRATIEVICH SHISHLOV\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"id_card\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"2817340861\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Azerbaijan\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"AZE\",\n    \"confidence\": \"low\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"1997-08-24\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": \"MASALLINSKY R-NA RESPUBLIKI AZERBAIDZHAN\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

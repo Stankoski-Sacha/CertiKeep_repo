@@ -1,0 +1,27 @@
+{
+  "file": "photo_bgetem_B.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 39.6,
+  "ocr_word_count": 65,
+  "latency_s": 1.85,
+  "raw": "pin pun Jedi\nmes de ie À\n{t romp) 4\nD) \"my r It 2\nJ i vH j\nCN\nusa) pun dwar, weg\nwe 2 [nec M10 ney\nr 47 1\nLS Er\nyuUrssa wn pun sé, umso\n% a I »101°5040 Surshögt\n7 AA zb ren 9 13\npain pun jsdwang we\nviren wos, A é\nPs Vo 7:00\nBunsjemssjun [BunpyjgLio4 Zunpygsnezyesnz Bunpygsmy\n"
+}

@@ -1,0 +1,27 @@
+{
+  "file": "photo_aze_passport_24.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 62.8,
+  "ocr_word_count": 1089,
+  "latency_s": 15.49,
+  "raw": "MD. 500. A d\nAlaser for 5\nIdentity docy\nStat, Ment\nrn of \"esearch i Analysis and re\n‚ng off th M this Eition\ntheir own dar. Who q field, 74 raj U mobile\nco atas On Ases >>\"\nBoss, the d en and son have the ie Entry 1. a Atlazaro, VV. p\n0 eval yet. 8 dow Ours — SUlatoy\nanalysis m Uate and c Further, n th auaN \\ther K, Chemoy 7\non Comp] Cthods ye OMp»- : of MERE hi ; ature of ig 2 Atlazaryy VI\n“ . > 8 sas Ic 1 1 en 1 -\naddition °€ly N ea a IS Of lity q\nion. #— wast ? 5312 0 EN Strier :. ” TOC :\n; = Bu 3% n à ON UTCt j nent.\noe and —- N TUE © nd sj N tery SIS the;\n— — NN 4 Wr be Complex documenr OF absoiu à 0 Hes\n4 gm Ma XCeptions Ent Tela.\nf pan BG + lay or may Püons, such „8. Howeye\nu \"ro se N | tin not b as o r,\nVv: AO pas SSAKIKANS er ig fextua] and € Present 5 Dliona] text\nae AREA on rn EN Treco Mir, Staphica] ele e Particular\n© na ara n on Aviron Ments, etc\n° ic, Lent ep: :\nDADAS N one SAGE Tecgenp; Conditio\n* - ORDRE RE AT mm\" Mm IM uncontrotied co Use cases 1\n; N ANA ae a récognir. denvi ases us\nS ORAN OS wane Cognition wonment and any\net on“ une ne tte et °M operat “Ystem often is nad 2 Per.\n” ® À 07 ITA sc € sue 98 ee Means en. 5 Uncontrojje, \"ot famil-\ni a + Lan ANIAZ! parité ‘ that Sce edoru\nde AB ANC er 2029 - 10ve ne geom .NCOn-\né En — ET oat 02.04- ak Ment Mode] of etry, lighting\n> ay ve 04 2019 aq ors wi RS L< 10Wn. It also A the Object and\n5 nm 03! ana a AZI NAL AFFA ceces It data ols implies that the\n\\ I. TER <<< nommer Bigh quality «5\nA eo * 0 nistrY 9 ges sé<<<h rti oration loss ality and\nD. “2 90 M << << Icular fi à :\n|. er 0%807° << SL Z rame h\n\"i OZ < 95 Aform . as been\n[ Te) pAS 401 oe ation mig} cap-\nPAL 02 use of do Sht be Partial]\npes aikane’ 7211m290* a Camera es no being fully\n—C 168 À ET 40 other Common a, “Onditions 1 ug fully focused\n[ Imaze\\ pc 1294 hl 21] À possible an distortions [24]. Sares, camera noise\n[ Docums 13253 i Problems relat Et which could b\nD C << 112 13) 7 the a ; ° to uncont € used to sol\nOcume —— Nalysis of a v: Tolled capturj Olve the\nDocume or Video stream instead aus Conditions is\nBorin uh ; a ee Video stream prs = a Single image.\nera] image Deere a essment LUZ 18] 7 Den Xtraction is se °S 10 increase the Preeisi\n; andin [ 119,207 } espite ; 'ecognition j ; CiSion of inf\nIn this ‘Pite havin t SUN in a vid MOTS\noa Paper we ta, u 18 to Process |; €O stream [14\n‘ideo d, Present a Mop; LI21, 22] 7 » Usage of vid arger amo „251.\nalaset (MIDV.s Obile Identit cessib CO stream all unts of graphical\nlevant ; 00), which ; Y Docume Ible when a ; OWS to en Calida.\nPublicly availaby, Ich in contras Ht l. Usin 1 analyzing a si . “Mploy methods j\ndemonstrat © datasets Can ban St to other * Sing multiple :, ngle Image: RE\nline of deni Bee benchmark 5 hee nr fo devel- 'S Possible D een Mages of the sam rect\nodern le 9cument analysis and roe Processing ques [14] for arly the “super-resoluti St\n| 102$ and use pc... Tecognition ; Suitable £ Obtaini A : 1on” tech-\n: me 1 able for £ nga ;\nmages used in MIDV-509 <“8°S: All source in data «Or further pro 8 * higher quality image\ndistributed dert 00 are either in sy docu- of ala extraction Cessing and high rec >\nublic ; ıblic 2. a „on. - si\nuse these im a np ei s Copyright Tee, lic do- m SCOpe of the tasks of oh; ye\nThe heli | ana Pibution ‘oes Which eatin the usage ron object detection and local\nWOT oc availa > Tigına Me tasks nr > €O Stream - al.\nMEMES. COMU ni. 5 ble for downlo: Saal Pp sks of filtering Cam allows to conc;\n300 : load at Ing the Procesc; ng and Perf Onsid\nProblem sy, [26]. “Ssing result fro orm refinement us\n“lement ay lus 3 AU: Mm the Previous fr:\nLentiny y 7a Use case . Having a se Jus frame\na LCUMENT pro erp Same bj “quence of vid\nping z ae nes ar Object a Problem €O frames Contain; '\n0 2 SYSlem for Meer €d for meth; Stat ing t\nImportant y OF identity g . .. Methods ofs err “Ment can be farm\n0 take into ar... “°CUMent J&Ct image ¢ Clecting the « OFM:\n2 documents ° Account Special [24] PS from the Persp, € ‘best’ Suitable ;\n10/d s . -* “45 Menty, = Suitabjj; >Pective of\nser ; Oned parl:. ’ abılj OT imace\nf re + ISILIVe Persona] dat: d Carlier Processing and ly for Certain meth nage Qual\nCognition errors ala which al- 4 When : . Information Let ethods of im;\n[re o : Ulle { >OIlVir oO . Ctriev: 11, ic\n“ORDILION tach. f € high com. Classificar 8 the task of ob al (27)\nf / Pr . n ae i a Le . Miect „\nMIECIV nrns ) Order lo nr ' ion havine JA Tecgonit\n* Pfolechan ;4 Pro- Possible & mult; | ellllion\nCY orer wu Ident, WIE To ner “pie Irma: A\nı klar . ’ à ul, do ~ } C1 lorn Nage {r-\n: PIC] bach o, 7 SOCy. | each fran N recoer \"F ©“ Names ;\n‘AM À rt i refla : m 2 SIDI) thus . . and “OMDine m . \"1 ne (yr ex\nPrank RATE ( arr \"Silo the _ 228, TECrycrr a, .\n\\ . : +. p + Mid Pu  Meigive ‘ \"MIT ey\n"
+}

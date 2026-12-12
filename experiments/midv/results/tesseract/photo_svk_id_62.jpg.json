@@ -1,0 +1,27 @@
+{
+  "file": "photo_svk_id_62.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 38.1,
+  "ocr_word_count": 53,
+  "latency_s": 4.68,
+  "raw": ":\noe\npe\nee, sparta\nfe m ,\n” 29,068\n= | 9/6000\ni ERBEN\nj ‘ eat De\n7859\na ae er a\n- . git © ARE\n03.11.20\n€ fen aes\nCPAS. f\nen\ni = ee nn CU\noe eS\n* 43\na\na a\n4 4\nA ‘+\nas\n"
+}

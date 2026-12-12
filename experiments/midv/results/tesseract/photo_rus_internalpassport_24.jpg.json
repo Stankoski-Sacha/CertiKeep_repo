@@ -1,0 +1,27 @@
+{
+  "file": "photo_rus_internalpassport_24.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 52.4,
+  "ocr_word_count": 433,
+  "latency_s": 8.89,
+  "raw": "\\ : “ss oe Be Le = à PR En\n. ee ° née as k a en =\nground trust er bad aoe A N | ane cake tune a, — me N em ER:\na Pek: X . EE Mia warn re ng in dent eS PO ’\ndimensions! identit ie re . wee en ee es ge hs me ee\nof the noise dietributs NUE, Md es de à -™ L . + “ena Mi a due ae smpetrmtl\ndenoted in pixels ; or the ane of à er ne Amine su + me ver re ses ut A ee — \\\nboundaries projective ar anind w «a ™ Tike won a. in a ¢ : \" ot How u :\nwnt performed as before ner. n of da ine he — phony teen s wu mined og RE te\nample in Pig. 4). Then, the “be range of « on sert Grrmgres ae heim : mem ee co tuent 628 LF\nre-evaluated using the metric A ces dem\" ex tive + muette ten 6 ré pre oo —\ncribed shoes Tree were een aul Vtt “ee wae § > remises Ve EEE\n, hae OCR execs , ee ee © sat\nj . =— = a “er 1 tevenahsinés .\nm SE | „I u lw & tevenatitetent © ,\nma . PRE | where r te the recoenit és\nlo L a . rect Le frebd v anaes bp —~_ EL en 1 me ome\n= — = Sem = na es the obtaimen ne\n= # = 2 U evaluation results\nSes A +. Fe trans mms mm Gers |\n! 1 ee HELE ET HUIOB see |\nx nl 16768 \\\n'®, 3 _— \"\na & dé un CTAHM re\n= g : CHAB text extrac\naa is ee a wo as with face\nx f 7 ui _— = Tue voran 4.08.1997\nve - + FEAYON small disto\nA —_ MACAJLIHH , field boun\n| Éd: ( = CKOTO P-HA > h provides\na m a PECHYBJIIMKU So ant to ana\nz PHAUTXKAH œ >» of their?\n& errors 0!\n= jon pipel\nnis Was\n; ars acc\nre also\npose, |\nSmart\nA 2 was performed using \"OL\n= < ag ter tuning. Each of 500 video clips was PRE\nFor cognition D2 eline we have separately | tem as an ordered series of frames and\nals ‘ity document field groups: document recognition result was taken for evaluatio\nb dates, name components (which con- each of the video clips we specified :\nCom\n"
+}

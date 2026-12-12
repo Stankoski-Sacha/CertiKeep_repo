@@ -192,8 +192,9 @@ def load_ground_truth(path: Path = GROUND_TRUTH) -> dict[str, dict]:
         return rows
 
 
-def save_record(record: dict, method: str) -> Path:
-    out_dir = RESULTS_DIR / method
+def save_record(record: dict, method: str, out_dir: Path | None = None) -> Path:
+    """Write one result to results/<method>/<file>.json (or to out_dir when given)."""
+    out_dir = out_dir or RESULTS_DIR / method
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f"{record['file']}.json"
     out.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")

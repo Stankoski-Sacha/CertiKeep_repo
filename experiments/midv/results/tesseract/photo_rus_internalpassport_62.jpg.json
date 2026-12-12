@@ -1,0 +1,27 @@
+{
+  "file": "photo_rus_internalpassport_62.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 45.4,
+  "ocr_word_count": 100,
+  "latency_s": 3.16,
+  "raw": "A\nge a Bu ’\n£ 4 a —_—_\n’\nF |\n$\n+ a\nu >. * + fon, “\n, h, 7 À + N .. « . 2\n4 * * Fr. Ss\na. * ® * à à =\n= > » ® W e\n5 + = ” * . é\n&\n+ “\n¢ _\n: à ¥ ;\n: . rn .\n3MANE >= rn. 4\n| am = NOTOBYU «\nSS (gee v 21.08.1982 >\n+ - FOP. BOPOHEX “ei\na AL\n| = x #37 Es |\nx 4 u 2\n"
+}

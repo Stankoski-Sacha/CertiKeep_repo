@@ -1,0 +1,27 @@
+{
+  "file": "scan_alb_id_10.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 53.4,
+  "ocr_word_count": 7,
+  "latency_s": 3.12,
+  "raw": "a = a\ni\na |...\ner\n"
+}

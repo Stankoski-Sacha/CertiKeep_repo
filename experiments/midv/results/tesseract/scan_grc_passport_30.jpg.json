@@ -1,0 +1,27 @@
+{
+  "file": "scan_grc_passport_30.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 32.5,
+  "ocr_word_count": 111,
+  "latency_s": 6.14,
+  "raw": "Ib in NN na a... me u a oa ee ee\n: eee a et ELA OS\n. Stream ne 2 mp P c =\nSe | > a Di a en a\n: a an en EE ee = > =\nBee Fe Re es 4 ee re x ÈS\nin eS pone ie ee\na | § Hp yew rofbirth 3 > en\nN > à D ee ; Se ee\nen : ee gee ee are ee\n5 re oN got ee nan aa 5\n> EN. oe es 2000 28. ee,\nPe 0 0 8 0 ı u nn Bes\nren Se he 2a See .\nà\n"
+}

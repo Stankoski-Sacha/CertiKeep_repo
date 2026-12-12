@@ -1,0 +1,60 @@
+{
+  "file": "form_bgetem_B.pdf",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "certificate",
+  "fields": {
+    "worker_name": {
+      "value": "Sophie Martin",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2024-06-12",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "id_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_number": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country_code": {
+      "value": null,
+      "confidence": "low"
+    },
+    "date_of_birth": {
+      "value": null,
+      "confidence": "low"
+    },
+    "sex": {
+      "value": null,
+      "confidence": "low"
+    },
+    "address": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "latency_s": 2.01,
+  "usage": {
+    "prompt_token_count": 1571,
+    "candidates_token_count": 338,
+    "total_token_count": 1909
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"certificate\",\n  \"worker_name\": {\n    \"value\": \"Sophie Martin\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"forklift\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2024-06-12\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"1992-11-02\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

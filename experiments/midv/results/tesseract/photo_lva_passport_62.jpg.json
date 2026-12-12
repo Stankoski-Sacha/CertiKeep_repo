@@ -1,0 +1,27 @@
+{
+  "file": "photo_lva_passport_62.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 45.1,
+  "ocr_word_count": 130,
+  "latency_s": 5.01,
+  "raw": "/\n27 |\nPASE. ORT LATVIA - LATVIA : LETTONIE\nf ASSE F ‘ORT pP LVA Lv3953906\nZVIRGZDINS 23\n— KONSTANTINS AUS\n} ‘aed Pa) 07.07.1975. a ce\n‘ fd Fo w Ÿ pMLP RIGAS no Me\nao 1.NODALA à ha”\nae ia SER\n| t ES eee <\nP<LVAZVIRGZDINS<“ jusece<e<<\nwh r \\ < < N.\nıv39539063LVA7®! / ,123070775<15072 18\n| FORTE + 4 + . 8 ~\n= : |\nPF. BR\nA > ey ie\na wi. i, i\n| = ie +\nu > ne, —\n¥ oa a > > en = os aa A . ty .\nUn . , a 4 he, eS a =\nRER. ‘), ae” _\na - x i go ee > 2 REN 5\n. a). ER eu\n"
+}

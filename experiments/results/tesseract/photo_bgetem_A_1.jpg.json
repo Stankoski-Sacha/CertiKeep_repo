@@ -1,0 +1,27 @@
+{
+  "file": "photo_bgetem_A_1.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 62.4,
+  "ocr_word_count": 182,
+  "latency_s": 2.64,
+  "raw": "= = à\na à\na | kc\nele is\n© £ 2: - 75893\nun SR 53.78\n| = Bas NS g\nF ER SS aaa 3\n= CAN 23558\nie 5358\n| mw eras\neae\n2 Po ak eee 7 es\n3 fad | $ =\n| a: St\n| 3 2 | 3 2\n| Ei | ë\n| | 3 | 3 N\n| | | 8\n| | |\n| | | =\n| | | | 4\n| | | =\nae | 5\n| | | ti à\n|\n1 |\n4 I z\n& | | &|\n£ | z\nz | LA |\n3 3 3 3\n8 A 8 |\nE E |\ni 1 ; ;\n| |\nz\n| a\n| LA\n| a\n2\n5\na\n<\n5\nFi\n“ » 4 3\n% 4 i 8\n+ | 2 2 2| a\né 5 5\nFi A 2 à\nÀ S à à |\na a | a |\nd 5 Ed 3 |\n: i 1 u\n"
+}

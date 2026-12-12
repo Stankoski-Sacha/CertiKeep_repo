@@ -1,0 +1,27 @@
+{
+  "file": "scan_fin_id_10.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 22.8,
+  "ocr_word_count": 5,
+  "latency_s": 2.97,
+  "raw": "ae re es\n3 En\n"
+}

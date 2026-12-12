@@ -1,0 +1,26 @@
+{
+  "file": "photo_alb_id_46.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Arjana Chani",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2016-09-22",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2026-09-22",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.89,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"Arjana Chani\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2016-09-22\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2026-09-22\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The document shown is an Albanian National Identity Card, not a worker training or medical certificate.\"\n}"
+}
