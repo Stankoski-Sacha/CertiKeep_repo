@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_010.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 79.9,
+  "ocr_word_count": 93,
+  "latency_s": 1.72,
+  "raw": "Ausbildung Zusatzausbildun:\na\n=\nSs Frau/Herr. Noan Av > e A u\nÈ ist als Gabelstaplerfahrer(in) nach den Vorgaben des\n& Grundsatzes 308-001,,Ausbildung und Beau\n! von Flurförderzeugen mit Fahrersitz und Fe\nà und mit der bestimmungsgemäßen Bedienung des\na\n5 Hersteller: Typ:\n4 ee.\n= S//t\n© Hersteller: — Typ: ___ 19 05/20 =\n8 Datum\nvertraut gemacht worden.\nor: [ME\nah anse Ausbildungsdauer: > { @\nVor- und Zuname (Tage bzw. Datum)\nGeburtsdatum\nN. Jansen 21-09-2022 M. Schuler = ;\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempel und Unterschrift\n"
+}

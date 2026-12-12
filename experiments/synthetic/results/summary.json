@@ -1,0 +1,394 @@
+{
+  "app-before": {
+    "documents": 96,
+    "accuracy": {
+      "worker_name": 1.0,
+      "certificate_type": 1.0,
+      "issue_date": 0.96875,
+      "expiry_date": 0.96875
+    },
+    "overall": 0.984375,
+    "per_field": {
+      "worker_name": {
+        "correct": 96
+      },
+      "certificate_type": {
+        "correct": 96
+      },
+      "issue_date": {
+        "correct": 93,
+        "wrong": 3
+      },
+      "expiry_date": {
+        "abstained_ok": 64,
+        "invented": 2,
+        "correct": 29,
+        "wrong": 1
+      }
+    },
+    "per_type": {
+      "forklift": {
+        "docs": 61,
+        "ok": {
+          "worker_name": 61,
+          "certificate_type": 61,
+          "issue_date": 61,
+          "expiry_date": 59
+        }
+      },
+      "first_aid": {
+        "docs": 4,
+        "ok": {
+          "worker_name": 4,
+          "certificate_type": 4,
+          "issue_date": 4,
+          "expiry_date": 4
+        }
+      },
+      "medical_fitness": {
+        "docs": 2,
+        "ok": {
+          "worker_name": 2,
+          "certificate_type": 2,
+          "issue_date": 1,
+          "expiry_date": 2
+        }
+      },
+      "working_at_height": {
+        "docs": 7,
+        "ok": {
+          "worker_name": 7,
+          "certificate_type": 7,
+          "issue_date": 6,
+          "expiry_date": 7
+        }
+      },
+      "scaffolding": {
+        "docs": 4,
+        "ok": {
+          "worker_name": 4,
+          "certificate_type": 4,
+          "issue_date": 4,
+          "expiry_date": 4
+        }
+      },
+      "asbestos": {
+        "docs": 9,
+        "ok": {
+          "worker_name": 9,
+          "certificate_type": 9,
+          "issue_date": 9,
+          "expiry_date": 8
+        }
+      },
+      "crane": {
+        "docs": 5,
+        "ok": {
+          "worker_name": 5,
+          "certificate_type": 5,
+          "issue_date": 4,
+          "expiry_date": 5
+        }
+      },
+      "electrical": {
+        "docs": 3,
+        "ok": {
+          "worker_name": 3,
+          "certificate_type": 3,
+          "issue_date": 3,
+          "expiry_date": 3
+        }
+      },
+      "safety_training": {
+        "docs": 1,
+        "ok": {
+          "worker_name": 1,
+          "certificate_type": 1,
+          "issue_date": 1,
+          "expiry_date": 1
+        }
+      }
+    },
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "correct_fields": 378,
+    "total_fields": 384,
+    "dangerous": 6,
+    "dangerous_caught": 6,
+    "expiry_dangerous": 3,
+    "unreadable_total": 0,
+    "unreadable_flagged": 0,
+    "avg_latency": 2.8960416666666666,
+    "usage": {
+      "calls": 96,
+      "input_tokens": 203087,
+      "output_tokens": 18044,
+      "mean_input": 2115.5,
+      "mean_output": 188.0,
+      "max_total": 2468,
+      "cost_usd": 0.106036,
+      "cost_per_doc_usd": 0.001105
+    }
+  },
+  "app": {
+    "documents": 96,
+    "accuracy": {
+      "worker_name": 1.0,
+      "certificate_type": 1.0,
+      "issue_date": 0.8958333333333334,
+      "expiry_date": 0.96875
+    },
+    "overall": 0.9661458333333334,
+    "per_field": {
+      "worker_name": {
+        "correct": 96
+      },
+      "certificate_type": {
+        "correct": 96
+      },
+      "issue_date": {
+        "correct": 86,
+        "wrong": 8,
+        "missed": 2
+      },
+      "expiry_date": {
+        "abstained_ok": 64,
+        "invented": 2,
+        "correct": 29,
+        "wrong": 1
+      }
+    },
+    "per_type": {
+      "forklift": {
+        "docs": 61,
+        "ok": {
+          "worker_name": 61,
+          "certificate_type": 61,
+          "issue_date": 55,
+          "expiry_date": 59
+        }
+      },
+      "first_aid": {
+        "docs": 4,
+        "ok": {
+          "worker_name": 4,
+          "certificate_type": 4,
+          "issue_date": 4,
+          "expiry_date": 4
+        }
+      },
+      "medical_fitness": {
+        "docs": 2,
+        "ok": {
+          "worker_name": 2,
+          "certificate_type": 2,
+          "issue_date": 1,
+          "expiry_date": 2
+        }
+      },
+      "working_at_height": {
+        "docs": 7,
+        "ok": {
+          "worker_name": 7,
+          "certificate_type": 7,
+          "issue_date": 5,
+          "expiry_date": 7
+        }
+      },
+      "scaffolding": {
+        "docs": 4,
+        "ok": {
+          "worker_name": 4,
+          "certificate_type": 4,
+          "issue_date": 4,
+          "expiry_date": 4
+        }
+      },
+      "asbestos": {
+        "docs": 9,
+        "ok": {
+          "worker_name": 9,
+          "certificate_type": 9,
+          "issue_date": 9,
+          "expiry_date": 8
+        }
+      },
+      "crane": {
+        "docs": 5,
+        "ok": {
+          "worker_name": 5,
+          "certificate_type": 5,
+          "issue_date": 4,
+          "expiry_date": 5
+        }
+      },
+      "electrical": {
+        "docs": 3,
+        "ok": {
+          "worker_name": 3,
+          "certificate_type": 3,
+          "issue_date": 3,
+          "expiry_date": 3
+        }
+      },
+      "safety_training": {
+        "docs": 1,
+        "ok": {
+          "worker_name": 1,
+          "certificate_type": 1,
+          "issue_date": 1,
+          "expiry_date": 1
+        }
+      }
+    },
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "correct_fields": 371,
+    "total_fields": 384,
+    "dangerous": 11,
+    "dangerous_caught": 11,
+    "expiry_dangerous": 3,
+    "unreadable_total": 0,
+    "unreadable_flagged": 0,
+    "avg_latency": 2.6273958333333334,
+    "usage": {
+      "calls": 96,
+      "input_tokens": 219503,
+      "output_tokens": 24763,
+      "mean_input": 2286.5,
+      "mean_output": 257.9,
+      "max_total": 2679,
+      "cost_usd": 0.127758,
+      "cost_per_doc_usd": 0.001331
+    }
+  },
+  "tesseract": {
+    "documents": 96,
+    "accuracy": {
+      "worker_name": 0.041666666666666664,
+      "certificate_type": 0.6458333333333334,
+      "issue_date": 0.09375,
+      "expiry_date": 0.7083333333333334
+    },
+    "overall": 0.3723958333333333,
+    "per_field": {
+      "worker_name": {
+        "missed": 85,
+        "wrong": 7,
+        "correct": 4
+      },
+      "certificate_type": {
+        "correct": 62,
+        "missed": 33,
+        "wrong": 1
+      },
+      "issue_date": {
+        "wrong": 16,
+        "missed": 71,
+        "correct": 9
+      },
+      "expiry_date": {
+        "invented": 10,
+        "abstained_ok": 56,
+        "missed": 17,
+        "correct": 12,
+        "wrong": 1
+      }
+    },
+    "per_type": {
+      "forklift": {
+        "docs": 61,
+        "ok": {
+          "worker_name": 0,
+          "certificate_type": 37,
+          "issue_date": 2,
+          "expiry_date": 52
+        }
+      },
+      "first_aid": {
+        "docs": 4,
+        "ok": {
+          "worker_name": 0,
+          "certificate_type": 1,
+          "issue_date": 0,
+          "expiry_date": 2
+        }
+      },
+      "medical_fitness": {
+        "docs": 2,
+        "ok": {
+          "worker_name": 1,
+          "certificate_type": 2,
+          "issue_date": 0,
+          "expiry_date": 1
+        }
+      },
+      "working_at_height": {
+        "docs": 7,
+        "ok": {
+          "worker_name": 0,
+          "certificate_type": 4,
+          "issue_date": 1,
+          "expiry_date": 3
+        }
+      },
+      "scaffolding": {
+        "docs": 4,
+        "ok": {
+          "worker_name": 1,
+          "certificate_type": 4,
+          "issue_date": 0,
+          "expiry_date": 2
+        }
+      },
+      "asbestos": {
+        "docs": 9,
+        "ok": {
+          "worker_name": 0,
+          "certificate_type": 7,
+          "issue_date": 4,
+          "expiry_date": 4
+        }
+      },
+      "crane": {
+        "docs": 5,
+        "ok": {
+          "worker_name": 0,
+          "certificate_type": 5,
+          "issue_date": 2,
+          "expiry_date": 3
+        }
+      },
+      "electrical": {
+        "docs": 3,
+        "ok": {
+          "worker_name": 2,
+          "certificate_type": 2,
+          "issue_date": 0,
+          "expiry_date": 1
+        }
+      },
+      "safety_training": {
+        "docs": 1,
+        "ok": {
+          "worker_name": 0,
+          "certificate_type": 0,
+          "issue_date": 0,
+          "expiry_date": 0
+        }
+      }
+    },
+    "models": [],
+    "correct_fields": 143,
+    "total_fields": 384,
+    "dangerous": 35,
+    "dangerous_caught": 35,
+    "expiry_dangerous": 11,
+    "unreadable_total": 0,
+    "unreadable_flagged": 0,
+    "avg_latency": 2.3996875,
+    "usage": null
+  }
+}

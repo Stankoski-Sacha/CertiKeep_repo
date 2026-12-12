@@ -1,0 +1,27 @@
+{
+  "file": "cert_026.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 41.4,
+  "ocr_word_count": 150,
+  "latency_s": 5.3,
+  "raw": "nn u RE ee, Ce UE Che te QUE Ce, i g EE u oe RR ae St Oe Sere\nLE ET ORE EE OL eRe EN ee PORC RER TS LU AGP OR LR EN el AS CR a EIERN BEER TER\n> Atlas Work Safety Ltd .. ne\nwie Wa Lohan me MCA Basic; Safety x qsesamgcen mn pe en ii ae\nCo u ee -HUGO-NOVAK ie Ir ce pape. pie He x ie ar era\nÀ a fF : born on 19-08-2002\nBETREUT ARS PSE AE RS SRN, PRO HE i ee SR HOUR, M\nDate of training: 23.09.2024\nValid until: 23-04-2034\nBu ee aes NO L142 88s ae ee ee <a\noe es er sé mi Sr = us = se Br ww En Be le A 6.\niS OO ee a Re CR ee\nSynthetic test document - CertiKeep experiment - not a real certificate\n"
+}

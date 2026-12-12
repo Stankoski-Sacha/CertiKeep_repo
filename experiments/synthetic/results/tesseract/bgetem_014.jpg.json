@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_014.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 42.7,
+  "ocr_word_count": 103,
+  "latency_s": 3.14,
+  "raw": "Ausbildung Zusatzawbildung Fortblidung / Unterweisung\n&\nue 06 Gen vom —\ntan: des OGUY\nH Crunésatres 108-001 Austädung und Beauftragung det Fabrer\nui von lerfürderaeugenmiFahrersäzundFahrerstand\" aungebikiet — Arbaugecst/Anmangen\na und min der bestmmargsgenaten Bedienung des Gobetslapiers re\n* Bere\n5 teten Gr vr FC 5200 —\n=\n2\nMerstetier: — En Tg\n} Darm uses  —————\nvertraut gemacht warden. Datum ‘Store pet und Unterschrift\n= Sparbrücken —\nVe... ——_—_-\n— __ Zu6_Sthroeder nassen Te — m\nVer und uname Cage! CS S un SC Shemmped und Geterscheit\n22.09% —— eh\nGobertedaters\nUrterschrft den Intaben, Caner Ausbihler Datum Aurbäcer Datum Sem pet und Unterschrit\n"
+}

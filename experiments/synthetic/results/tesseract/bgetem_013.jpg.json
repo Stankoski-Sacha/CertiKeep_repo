@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_013.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 45.4,
+  "ocr_word_count": 382,
+  "latency_s": 6.91,
+  "raw": "2\na Me a en Te en >\ny\na\n5\n2\n9\n3\npe 8 og ae LS sx Zu & CE. se à | # à\n2 5 < D\n3 ale 20 8\n3 se 2) 5:49\nS = à lc)\nSOE RRR sir Beier\n. pie a de tn dans u. Bestell-Nr.S271. 23-3 Stand: 07/23... 9\nOo > lo} = =x x esQanr\n4 z Es g 8 5 Bee eg\nEl = 5 À 5 3 22u>\n=. a 5. à 4 zER OF :\nRER mene ee Sacks aR ns: Re er BON Ben: eee\nPRE A RANE NETT EN RE EN OMR a SRA PO or ees ERBE\nee Se à | et art ee\nER ie: ee S ao } i\n6 yg 33:0\n© 3 34 =\nfe) gh @ 3 8225 +\nD [7 ic asus —. >\nBLY SI :\nw 8 l0 Born &\n538\nars ) Ses à\n9 IN D a a 25582 &\n5 < < 23283 35\nin 3 3 225-0 «wv\n7) LR gees\nD Im e226\nA RE\n) CH ass\ne Les\nI m FR\nO wae 2\n. $ ago\n4 S229\n2 2538\n2 2 ‘ ons Re 2. , sdb ty\nsé € ME MAS EE |e EEE Fe\n3 5 & à = 5 & à\ncs A ae ca 5 a\n3 à 3 à\n8. = 8. ©\nsul ze SEA was € ses m #\na a\n8 3 i\nFA\na es de ae ee\nEx\n3\nx a wee | a a a ee eux\nSe 2 SR ata Sea re re\nne CMA aaah ei\nee ee ee ee ee ee ee a\n3 a a 2\nSe AR pe HS) S wer # Soße u > Ben\n= = = 2\n3 3 3 3\n7\n©\nSi\nEa\n=\n=\n=\nu\nSs\nRR ale zur een |: RRA Ge ee ip\n; 3\n3 3 3 3 u\n3 3 3 3 =\nEs ® Es ® &\n5 5 5 5\na a 2 a\n3 3 < <\n5 5 5 5\n5 5 5 5\nfr my fr GB\ng s S .\n= 4 4 =.\n"
+}

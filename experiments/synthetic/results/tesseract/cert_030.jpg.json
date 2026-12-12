@@ -1,0 +1,27 @@
+{
+  "file": "cert_030.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "working_at_height",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2018-02-13",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2021-02-03",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 92.7,
+  "ocr_word_count": 34,
+  "latency_s": 1.04,
+  "raw": "Bildungszentrum Saar-West\nHiermit wird bescheinigt, dass\nMehmet Petit\ngeboren am 12.06.2001\ndie Schulung erfolgreich abgeschlossen hat\n“Arbeiten in der Höhe”\nSchulungsdatum: 03-02-2018\nGültig bis: 3. Februar 2021\nAusgestellt in Thionville, am 13.02.2018 Schmit\nAusbilder\n"
+}

@@ -1,0 +1,27 @@
+{
+  "file": "cert_009.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "working_at_height",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 82.0,
+  "ocr_word_count": 14,
+  "latency_s": 0.84,
+  "raw": "Northgate Salety Academy\nWorking at Height\nNOAH FISCHER\nVakd um 5 No : 20\n"
+}

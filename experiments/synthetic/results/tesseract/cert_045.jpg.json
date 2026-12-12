@@ -1,0 +1,27 @@
+{
+  "file": "cert_045.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "asbestos",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2023-03-24",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 76.9,
+  "ocr_word_count": 27,
+  "latency_s": 1.03,
+  "raw": "Institut Sécurité Moselle\nSensibilisation Amiante\nIGOR KREMER\nPTT né(e) le 01.02.1965\nfo Date de formation: 24/03/2023\n| , ® äble jusqu'au: 24103/2026\n| Ü\n- W 663436\n"
+}

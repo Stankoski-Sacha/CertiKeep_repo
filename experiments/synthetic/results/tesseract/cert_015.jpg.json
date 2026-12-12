@@ -1,0 +1,27 @@
+{
+  "file": "cert_015.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 50.4,
+  "ocr_word_count": 124,
+  "latency_s": 2.84,
+  "raw": "SP Ole À À LE. LA ER, il Li LA A. À = TF ; Ir\nu. 3 le ea Tier oe\nÀ = : |\nARBEITEN IN DER HÖHE | |\nee en ee\n/ = *\nlus ms : , die Sch lung erfolgreich abgeschlos: en .\n¥ :# “Arbeiten in der Höhe” | | }\nyenulungsda ig \\b-02-204 u + H\ngong bis: 4 b-02-2022 : i +\n| i + F\nis * :\n+ “= ’ + ir be * \" LE ‘ ‘e 2 @ LL » 4 2\ni ‘ a. :\n4 * N 3\n2 :\nAbd FRE im @ wee ahiarcels ile ober\noa Hi Ausbilder $ * _\n— Ö —— — Ss\n"
+}

@@ -1,0 +1,27 @@
+{
+  "file": "cert_029.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "crane",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2026-11-05",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 94.0,
+  "ocr_word_count": 27,
+  "latency_s": 0.83,
+  "raw": "institut Sécurité Moselle\nCONDUITE DE GRUE\nNous certifions que\nSophie Pereira\n\na suivi ave\n\n« Conduite\nDate de formation:\nFait à Trier, le 5 novembre 2026 Horvat\n"
+}

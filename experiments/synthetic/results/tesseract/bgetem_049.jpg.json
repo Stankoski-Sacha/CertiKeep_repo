@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_049.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "medium"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 80.2,
+  "ocr_word_count": 137,
+  "latency_s": 2.07,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\n\nag\n\nSs Frau/Herr. EL Santos Fahrzeug:\n\nI ist als Gabelstaplerfahrer(in) nach den Vorgaben des DGUV\n\n& Grundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer\n\nFA von Flurförderzeugen mit Fahrersitz und Fahrerstand“ ausgebildet Anbaugerät/Anhänger: ams fe) 4-11-202 À\n\na und mit der bestimmungsgemäßen Bedienung des Gabelstaplers Datum Stempel und Unterschrift\n\na\n\n. Betriebsbereich:\n\n5S Hersteller: > \\ Typ: R X 20\n\nge\n\n2\n\nz= Hersteller: Typ:\n\n8 Datum Ausbilder am: —OW42.2005\nvertraut gemacht worden. Datum Stempel und Unterschrift\non _Ettelbruck\n\nFahrzeug:\n____ Elf Santos Ausbildungsdauer:_24+444.2023 - 28-14-2023 VAN dk\nVor-undZuname (Tage bzw. Datum) Anbaugerät/Anhänger: f \\ Datum Stempelund Unterschrift\nÀ\n03.04.4984 Betriebsbereich: Arpro,, | J\nGeburtsdatum \\ A\nE, Santos 28/44/2023 A, Roth om\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempel und Unterschrift\nSynthetic test document - CertiKeep experiment - not a real certificate\n"
+}

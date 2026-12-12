@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_024.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Muller  M Schuler am",
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 79.8,
+  "ocr_word_count": 140,
+  "latency_s": 2.62,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\n2\nS N 1 ; N 1 I) .\nSs Frau/Herr. Fahrzeug: Seitens topler\nI ist als Gabelstaplerfahrer(in) nach den Vorgaben des DGUV\n& Grundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer\nFA von Flurförderzeugen mit Fahrersitz und Fahrerstand“ ausgebildet Anbaugerät/Anhänger: ams l S -0 S - 20 2 0\na und mit der bestimmungsgemäßen Bedienung des Gabelstaplers Datum Stempel und Unterschrift\na\nBetriebsbereich:\nN Hersteller: ( yown Typ: Ft 2 00\nge\n2\nz= Hersteller: Typ: 09-12-2020\n8 Datum Ausbilder am: 29-05-2021\nvertraut gemacht worden. Datum Stempel und Unterschrift\nOrt: Mersch a\nFahrzeug:\nMarta_Muller Ausbildungsdauer: | 1 ag _ Pr Alan . am: 27.06.2022\n'or-undZuname (Tage bzw. Datum) nbaugerät/Anhänger:_ 2 Datum Stempel und Unterschrift\n0 1-08 -196S Betriebsbereich:\nGeburtsdatum\nM. Muller 29/04/2019 __M. Schuler am 31/07/2023\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempel und Unterschrift\n"
+}

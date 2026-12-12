@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_017.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "medium"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 72.8,
+  "ocr_word_count": 118,
+  "latency_s": 2.45,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\na\n\nN .\nSs Frau/Herr Fahrzeug:\n= istals Gabelstapl fahrer(in) nach den Vorgaben des DGUV\n& Grundsatzes 308-001 „Ausbildung und Beauftragung derFahrer\nÀ von Flurförderzeugen Init Fahrersitz und Fahrerstand“ ausgebildet Anbaugerat /Anhanger: an\n\na und mit der bestimmungsgemäßen Bedienung des Gabelstaplers Datum Stempel und Unterschrift\na\n\nBetriebsbereich:\n\nIS Hersteller: Toyota Typ: SEBEIS\n\n2\n\n= 12\n\n3 Hersteller: Typ: nn mn\n\n2 Baal ua —_\n\nFA bilder am:\n\na vertraut gemacht worden. Datum Stempel und Unterschrift\n\nss\nOrt:\nFahrzeug: —___ —___\n.\n——0lga Klein Ausbildungsdauer: Tage am:\n= und Zuname (Tage bzw‘ atum) Amann ______ | BE\n= = Betriebsbereich:\nGeburtsdatum\n.\n02/11/2020 4. Roth an.\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempelund Unterschrift\n"
+}

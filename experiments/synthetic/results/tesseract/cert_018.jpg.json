@@ -1,0 +1,27 @@
+{
+  "file": "cert_018.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Ana Santos",
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "electrical",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2021-08-24",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2024-08-20",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 93.2,
+  "ocr_word_count": 31,
+  "latency_s": 0.91,
+  "raw": "Arbeitsschutz Akademie Trier\nElektrotechnisch unterwiesene Person\nName Ana Santos\nGeboren am 15. Februar 1996\nSchulung Elektrotechnisch unterwiesene Person\nSchulungsdatum 20.08.2021\nGültig bis 20-08-2024\nAusgestellt in Mersch, 24. August 2021\nWolff\nAusbilder\n"
+}

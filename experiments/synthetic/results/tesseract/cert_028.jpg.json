@@ -1,0 +1,27 @@
+{
+  "file": "cert_028.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "asbestos",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2022-11-01",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2023-11-01",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 93.6,
+  "ocr_word_count": 37,
+  "latency_s": 0.91,
+  "raw": "Formapro Sud\nSENSIBILISATION AMIANTE\nertifions que\nta Yilmaz\nné(e) le 06/04/1977\na suivi avec succès la formation\n« Sensibilisation Amiante »\nDate de formation: 1 novembre 2022\nValable jusqu'au: 01-11-2023\nFait à Wiltz, le 16.11.2022 Vilmaz\nFormateur\n"
+}

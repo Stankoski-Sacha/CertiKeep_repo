@@ -1,0 +1,61 @@
+{
+  "file": "cert_004.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "certificate",
+  "handwritten": null,
+  "fields": {
+    "worker_name": {
+      "value": "JAN KREMER",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "scaffolding",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2022-12-11",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2025-12-11",
+      "confidence": "high"
+    },
+    "id_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_number": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country_code": {
+      "value": null,
+      "confidence": "low"
+    },
+    "date_of_birth": {
+      "value": null,
+      "confidence": "low"
+    },
+    "sex": {
+      "value": null,
+      "confidence": "low"
+    },
+    "address": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "latency_s": 1.68,
+  "usage": {
+    "prompt_token_count": 2117,
+    "candidates_token_count": 189,
+    "total_token_count": 2306
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"certificate\",\n  \"worker_name\": {\n    \"value\": \"JAN KREMER\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"scaffolding\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2022-12-11\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2025-12-11\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"1966-05-18\",\n    \"confidence\": \"high\"\n  }\n}"
+}

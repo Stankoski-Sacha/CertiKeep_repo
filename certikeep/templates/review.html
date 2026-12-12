@@ -79,7 +79,7 @@
       <div class="row2">
         <label><span class="lt">Issue date {% if show_conf %}<span class="conf c-{{ conf.get('issue_date', 'low') }}">AI: {{ conf.get('issue_date', '–') }}</span>{% endif %}</span>
           <input type="date" name="issue_date" value="{{ f.issue_date or '' }}" {{ 'disabled' if doc.confirmed_at }}></label>
-        <label><span class="lt">Expiry date {% if show_conf %}<span class="conf c-{{ conf.get('expiry_date', 'low') }}">AI: {{ conf.get('expiry_date', '–') }}</span>{% endif %}</span>
+        <label><span class="lt">Expiry date {% if show_conf %}{% if conf.get('expiry_date') == 'rule' %}<span class="conf c-medium" title="Not printed on the document: calculated from the renewal rule">calculated</span>{% else %}<span class="conf c-{{ conf.get('expiry_date', 'low') }}">AI: {{ conf.get('expiry_date', '–') }}</span>{% endif %}{% endif %}</span>
           <input type="date" name="expiry_date" value="{{ f.expiry_date or '' }}" {{ 'disabled' if doc.confirmed_at }}></label>
       </div>
       {% if open %}

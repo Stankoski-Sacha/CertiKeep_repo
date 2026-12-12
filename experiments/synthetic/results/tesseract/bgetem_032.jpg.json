@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_032.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 73.9,
+  "ocr_word_count": 142,
+  "latency_s": 2.63,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\n5 Y n_Yil p\nSs Frau/Herr. Asmin / MAZ Fahrzeug: Schubmaststa, ler\nI ist als Gabelstaplerfahrer(in) nach den Vorgaben des DGUV\n& Grundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer\nam RAT ER havnt ie us al Anbaugerät/Anhänger: ams 12.202]\na und mit der bestimmungsgemäßen Bedienung des Gabelstaplers De Stein Stempel und Unterschrift\na\nBetriebsbereich:\n5 Hersteller: Cr OWN wo: Fi 5200\nsi\n= (2\n® Hersteller; Typi OLL Och. OL\n2 ee Ausbilder am:\nvertraut gemacht worden. Datum Stempel und Unterschrift\n42\non Thionville PR\nFahrzeug: Q Lf pm\nYasmin Yilmaz Ausbildungsdauer: /W///2020 = 22112020 at\nVor- und Zuname (Tage bzw. Datum) Rhbaugerat /Anhangg Datum Stempel und Unterschrift\n06-06-1980 Betriebsbereich:\nGeburtsdatum\nY. Yilmaz 22/1ll2020 M. Schuter m.\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempel und Unterschrift\nSynthetic test document - CertiKeep experiment - not a real certificate\n"
+}

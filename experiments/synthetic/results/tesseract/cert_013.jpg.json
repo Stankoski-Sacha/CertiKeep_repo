@@ -1,0 +1,27 @@
+{
+  "file": "cert_013.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 40.6,
+  "ocr_word_count": 280,
+  "latency_s": 5.9,
+  "raw": "a 3% ee = Rie 770 NT OR SRE\n3 : + te a Eg bin a a MS. RR RES -\n= AS ; » + eS à eS 2 (0e\n1 & 4 4 4 # ? ee oe ‘dl ® Be\nig Northgate Safety Academ Se. D. de\n; Se Se ee er a m: eS u Er ee 2 ges © zug 7 ee + Be, ae Pane\nwe. + ae va à - 4 Asbestos Aw areness ® pe humo: RR Sr eget: ee “se\n# Hs IGOR REUTER 2 IE MI,\nRS ra . bes æ AR: bene ME, à RR\na 8 + Date*oftrainings 01.01.2020 Re 2e ANS\nae int se cé ae € æ WR ee ee Zn ER FE we RE: ee) u: “oe ae ARE see #\n| & & = . & | ee et 2\nibe Dip ‚ir. ar ae jr ee er NS ER a à ee: hr BS PR Re En RO NRE\noo Bi ps = < . in - ee Pe sy erie = - + Nes DR OR >\n. 4 F 97.20 . es i . Be PR Sa ER. Led\n= Se 3 us Sie eae SA Be & Be\nSe LA Fa 8 = à KE Se aa\n23 3 a LE & Fe DE ES ek\nÀ ee i OE a & FE ae ag\n$ 3 = a ; ae = =: =\nERLE RE SS: SEE = 0225 a u ROME ee A a sas Be Se a De\nSynthe document - Certikeep experiment - not a real certificate oe & + =. 4 Eos ae :\n"
+}

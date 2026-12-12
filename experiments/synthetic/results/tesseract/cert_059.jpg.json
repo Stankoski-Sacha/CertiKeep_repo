@@ -1,0 +1,27 @@
+{
+  "file": "cert_059.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "electrical",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2024-09-18",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2027-09-18",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 94.4,
+  "ocr_word_count": 18,
+  "latency_s": 0.85,
+  "raw": "Formapro Sud\nHabilitation Électrique\nMARC BIANCHI\nné(e) le 16/06/2003\nDate de formation: 18/09/2024\nValable jusqu'au: 18.09.2027\nN° 523683\n"
+}

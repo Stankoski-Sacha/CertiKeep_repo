@@ -158,6 +158,12 @@ Limits: one person's handwriting, one phone, one pen; four photos of two forms.
 
 ### Operational costs
 
+> **Update 12 Dec 2026 (after M4):** the figure below was measured on 12 documents whose raw outputs were not
+> committed. Re-measured with committed token counts on the app as it now ships: **≈ $0.0013 per document**
+> (2,286 input + 258 output tokens on average, 96 documents). See [`final-results.md`](final-results.md).
+> The conclusion is unchanged.
+
+
 | Item | Cost | Source / how measured |
 |---|---|---|
 | Gemini extraction (`gemini-3.5-flash-lite`) | **≈ $0.00075 per document** (max $0.00086) | **Measured** on our 12 test documents: on average 1,310 input + 142 output tokens per document (max 1,783 in total). Price: $0.30 per 1M input tokens and $2.50 per 1M output tokens, paid standard tier ([Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), checked 30 Nov 2026) |

@@ -1,0 +1,27 @@
+{
+  "file": "cert_047.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Marc Becker",
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "crane",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2022-03-29",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2027-03-17",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 93.1,
+  "ocr_word_count": 25,
+  "latency_s": 0.85,
+  "raw": "Arbeitsschutz Akademie Trier\nKranführerschein\nName Marc Becker\nGeboren am 20/09/1998\nSchulung Kranführerschein\nSchulungsdatum 17. März 2022\nGültig bis 17.03.2027\nAusgestellt in Arlon, 29-03-2022\nKowalski\nAusbilder\n"
+}

@@ -1,0 +1,27 @@
+{
+  "file": "cert_003.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 92.8,
+  "ocr_word_count": 23,
+  "latency_s": 0.85,
+  "raw": "rthgate ny\nking at Height\nPHIE WAGNER\nn on 15 December 1997\nate of training: 8 January 2019\nalid until: 08/01/2022\nN° 329223\n"
+}

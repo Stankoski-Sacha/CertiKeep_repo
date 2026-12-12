@@ -1,0 +1,27 @@
+{
+  "file": "cert_031.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "asbestos",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2025-01-13",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2028-01-06",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 81.7,
+  "ocr_word_count": 112,
+  "latency_s": 1.37,
+  "raw": "RS\n| Riverside Training Centre |\n| |\n| ASBESTOS AWARENESS |\n| |\n| |\n| This is to certify that |\n| |\n|\n| Mehmet Costa |\n| born on 24 October 1986 |\n|\n| has successfully completed the training |\n| “ Asbestos Awareness” |\n| |\n| Date of training: 06.01.2025 |\n| Valid until: 06/01/2028 |\n| |\n| |\n| |\n| |\n|\n| |\n| |\n| |\n| |\n| |\n| |\n|\n| |\n| |\n| |\n| |\n| |\n| |\n| issued in Trier, on 13/01/2025 Costa |\n| Trainer |\n| |\nu ÜREGERGGEEEE\n"
+}

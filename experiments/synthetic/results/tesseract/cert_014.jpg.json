@@ -1,0 +1,27 @@
+{
+  "file": "cert_014.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "working_at_height",
+      "confidence": "medium"
+    },
+    "issue_date": {
+      "value": "2023-10-20",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 94.2,
+  "ocr_word_count": 34,
+  "latency_s": 0.86,
+  "raw": "Riverside Training Centre\n\nThis is to certify that\n\nJonas Pereira\n\nborn on 28/03/2000\nhas successfully completed the training\n“Working at Height”\nDate of training: 6 October 2023\nIssued in Arlon, on 20.10.2023 Kowalski\nTrainer\n"
+}

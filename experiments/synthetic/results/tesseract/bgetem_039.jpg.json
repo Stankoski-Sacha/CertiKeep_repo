@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_039.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 41.2,
+  "ocr_word_count": 44,
+  "latency_s": 1.84,
+  "raw": "Ausbildung Zusstzausbildung Fortbildung / Unterweitung\n\nseule Klein m\n\nSt eRX 20 |\n\n2\n\ni nn ” = eee met\n\n= Metz Bu\n\n— Hit, Klein | mn TU spate a ns\n27.081975 ____ —\nklein _ — 01-08-2024 A. Roth = TE W@§ «Grier\n"
+}

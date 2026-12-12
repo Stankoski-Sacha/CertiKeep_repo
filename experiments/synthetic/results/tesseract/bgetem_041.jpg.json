@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_041.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 74.6,
+  "ocr_word_count": 113,
+  "latency_s": 1.88,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\nSs\nSs Frau/Herr_/ ina ( 'osta Fahrzeug:\n2 istals Gabelstaplerfahrer(in) nach den Vorgaben des DGUV\n& Grundsatzes 308-001,,Ausbildung und Beauftragung der Fahrer\nà von AURAS PS SRE ASE Anbaugerät/Anhänger: ant 26/0 ? (2021\na und mit der bestimmungsgemäßen Bedienung des Gabelstaplers Datum Stempel und Unterschrift\na\n. Betriebsbereich:\n5 Hersteller: q ill Typ: RX 20\nÀ\n=\n® Datum Ausbilder am: __ 10.01.2022\n: Datum Stempel und Unterschrift\nFahrzeug:\nAna Costa Ausbildungsdauer:_ 03/09/2020 - 02/09/2020 am 02/07/2023\nVor-undZuname (Tage bzw. Datum) Anbaugerät/Anhänger: Datum Stempel und Unterschrift\n0 7, À 1/1 770 Betriebsbereich:\nGeburtsdatum\nA. Costa 07.09.2020 A. Roth au\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempel und Unterschrift\n"
+}

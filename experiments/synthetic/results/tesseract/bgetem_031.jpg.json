@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_031.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 72.4,
+  "ocr_word_count": 102,
+  "latency_s": 1.79,
+  "raw": "| Ausbildung\nR N\n5 Frau/ Herr h (1 Orv\nÈ ist als Gabelstapberfahrer(in) nach den Vorgaben des DGUV\n3 Grundsatzes 308-001 „Ausbildung und Beauftragung der fahrer\nx von Flurforderzeugen mit Fahrersätz und Fabserstand™ ausgebidet  Anbaugerät/ Anhänger:\nEX und mit der bestimmungsgemäßen Bedienung des Gabetstapiers\nà ’\n, Betriebsbereich:\n5 Hersteller: Linde Typ: H25\nà\n2\nÀ OO Mensen w 19/02/2024\nÈ Datum\n” vertraut gemacht worden.\non, Saarbrücken\n‚\nChloe Horvat Ausbildungsdauer: _ 2 >\nVor- und Zuname (Tage bzw. Datum) ,\n28-11-17 78 ? Betriebsbereich: _\nGeburtsdatum\nC. Horvat 12.12.2022 A.Roth \"\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum\n"
+}

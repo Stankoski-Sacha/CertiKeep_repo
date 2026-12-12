@@ -1,0 +1,27 @@
+{
+  "file": "cert_020.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "asbestos",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2025-12-29",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 70.4,
+  "ocr_word_count": 33,
+  "latency_s": 1.04,
+  "raw": "Institut Sécurité Moselle\nSensibilisation Amiante\nNon Emma Fischer\nNé(e) ie 1 septembre 2000\nFormation Sensibilisation Amiante\nDate de formation 29-12-2025\nVunble fusca’ au 29 décembre 2028\nFall à Arion, 18 janvier 2026\nVenir\n"
+}

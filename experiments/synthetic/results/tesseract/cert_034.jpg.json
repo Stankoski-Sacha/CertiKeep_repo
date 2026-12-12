@@ -1,0 +1,27 @@
+{
+  "file": "cert_034.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 78.5,
+  "ocr_word_count": 6,
+  "latency_s": 1.01,
+  "raw": "Sicherheitsschule Mosel\nErste-Hilfe-Bescheinigung\nFu\nVALIDE\nFaber\n"
+}

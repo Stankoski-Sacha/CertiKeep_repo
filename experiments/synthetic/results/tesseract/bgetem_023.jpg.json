@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_023.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 82.5,
+  "ocr_word_count": 122,
+  "latency_s": 2.04,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\nR\n5 Frau/Herr Felix Kremer Fahrzeug:\nÉ istals Gabelstaplerfahrer(in) nach den Vorgaben des DGUV\n& Grundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer\nEN von Flurförderzeugen mit Fahrersitz und Fahrerstand“ ausgebildet Anbaugerät/Anhänger: am © 5/05 / 9029\na und mit der bestimmungsgemäßen Bedienung des Gabelstaplers Datum StempelundUnterschrift\na\nBetriebsbereich:\n5 Hersteller: Tayo A Typ: g B 4 >\nv\n2\n© Hersteller: Typ:\n3 Datum Ausbilder am: 48/ 04/2023\nvertraut gemacht worden. Datum Stempelund Unterschrift\non Esch-sur-Alzette\nFahrzeug:\n______ Felix Kremer Ausbildungsdauer: 02-06-2094 - 06-06-2024 ai 19.04.2024\nVor- und Zuname (Tage bzw. Datum) Anbaugerät/Anhänger: Datum Stempel und Unterschrift\n18-04-1887 Betriebsbereich:\nGeburtsdatum\nF. Kremer 06/06/2024 P. Thil im _ 19.04.2025\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempel und Unterschrift\n"
+}

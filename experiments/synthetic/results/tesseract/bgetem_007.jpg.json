@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_007.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 58.9,
+  "ocr_word_count": 330,
+  "latency_s": 3.58,
+  "raw": "5 5 5 5\n2 2 2 Pa\n5 S 5 5\n2 2 2 2\n2 > > 2\nÈ : : 5\nFi 3 3 3 3\n5 a a a a\na E E E E\n3 & & & &\n:\n2 M N »\n3 N © N\n5 oO\nw iS) N\n5 N ' N\nZT à N .\n= =\n3 N\n= . =\n2 . > N\nS x\nNe E g =\n5 5 5 5\nra E 3 =\n= a a a\n5 5 5\n5 5\n= 2\n2 2\nm 5\n| 2 2\n& &\n= 2\n= à | £ &$\n| = el > À\nE > } 3 & 2\n2 2 © E a 2 © =\n5 3 2 5 S 3 2 3\n5 = 3 s 5 = 3 3\n& < a a EB < a a\nm x €\nsos 83\n525 =\nas Ns\nres S| 2\nce Vv) =z\n55 a & 5\nEr: 5: g\nons ri\ne528 x 3 N\nS/=e550 IS) A oO\n| Sie: ERS ©\n822% 5 SE N\nSRE à 2 €\n’ 85 Ë\nEss: à 2 À 3 N\nfeos _- Ew 4 I\nSAND s WV 3\naS S\nae 2 E D &\n= & zo ¢ 2 Le)\n2 © 3 LE 5\n: 5 2 = = Sl.\n| = 2 8 5 3 2\n© 5 € 3 5\n= = > Oo < a\n€Z/L0 :pueIS—E-€-7Z LATS “IN-N101S8g\n2\ni\nx 4 v 3\n- © u ”\nx 5\n2 2\nWe Se £ =\n& 5 = 3\n5 NS 8 5\nN Fe o 5\nSIz O2 isle 8\n> Na 88 5\nSs lS WIE s\nNO SO LE A\n= s\noO ue §\n=\nÀ\n8\nà\nÈ\n3\n£\n3\n=\n3\n"
+}

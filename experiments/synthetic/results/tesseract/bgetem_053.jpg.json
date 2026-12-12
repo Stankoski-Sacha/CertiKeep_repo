@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_053.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2017-06-11",
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": "2022-06-25",
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 74.0,
+  "ocr_word_count": 139,
+  "latency_s": 2.31,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\nag\nà D D\nSs Frau/Herr. Karim Ferreira Fahrzeug: Schubmactstapler\nI ist als Gabelstaplerfahrer(in) nach den Vorgaben des DGUV\n& Grundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer\nam RAT ER Een eh nd Paketen ern Anbaugerät/Anhänger: ams Q $. 05. 202 [0]\na und mit der bestimmungsgemäßen Bedienung des Gabelstaplers pre Stempel und Unterschrift\na\nBetriebsbereich:\n5 Hersteller: UL LOWA Typ: FC 5200\nge\n2\nz Hersteller: Typs 13 01/2020 mo 1\n8 Datum Ausbilder am: 22/ 0 / 202\nvertrautgemachtworden. Datum Stempel und Unterschrift\n. D\nOrt: Thionville\nFahrzeug:\nD .\nKarim Ferreira Ausbildungsdauer 3 / age Pr 25.06.2022\nVor- undZuname (Tage bzw. Datum) Anbaugerat/Anhanger: U | Datum StempelundUnterschrift\n0 4-0 4- 1 76 5 Betriebsbereich:\nGeburtsdatum\nK. Ferteira 11-06-2017 P. Thill = $$$\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempel und Unterschrift\n"
+}

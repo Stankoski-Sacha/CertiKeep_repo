@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_052.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Bianchi -- A Roth mn",
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2020-11-30",
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": "2023-11-30",
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 80.6,
+  "ocr_word_count": 136,
+  "latency_s": 2.2,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\na\nN ‘ Nn\nS Max Bianchi\nS Frau/Herr. u. Schubmaststapler _\n= istals Gabelstaplerfahrer(in) nach den Vorgaben des DGUV\n8 Grundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer\nFA von Flurförderzeugen mit Fahrersitz und Fahrerstand“ ausgebildet Anbaugerät/Anhänger: am:\nom und mit der bestimmungsgemäßen Bedienung des Gabelstaplers Datum Stempelund Unterschrift\na\nf Betriebsbereich:\nei\n: 12/20\na Herstell\n8 Datum Ausbilder ams\nvertraut gemacht word Datum Stempel und Unterschrift\nOrt: Luxembour 9\nFahrzeug:\n. N\n____ Max Bianchi 1 x n / Ausbildungsdauer: _2 3 - 30.11.20 Ps\nVor- und Zuname (Tage bzw. Datum) Anbaugerät/Anhänger: m nn\n8 Be IR Datum Stempel und Unterschrift\n0 6 = 0 6 -] } 3 / Betriebsbereich:\nGeburtsdatum\n. «\nM. Bianchi 30-11-2023 A. Roth mn\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempel und Unterschrift\n"
+}

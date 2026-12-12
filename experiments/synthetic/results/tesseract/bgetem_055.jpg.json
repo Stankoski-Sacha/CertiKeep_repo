@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_055.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 72.1,
+  "ocr_word_count": 134,
+  "latency_s": 2.11,
+  "raw": "Ausbildung eisung\n8\nI 2 n\n5 Frau/Herr. Petra Dernhä\n3 ist als Gabelstaplerfahrer(in) nach den Vorga G\n8 Grundsatzes 308-001 „Ausbildung und Beat\na von Flurförderzeugen mit Fahrersitz und] -ahrerstand“ ausge 3\na und mit der bestimmungsgemäßen Bedienung des Gabelstaplers Datum Stempel und Unterschrift\na\niS Hersteller: CEill _ np KA 20\n2\n=\na Hersteller: _ Tp: . I n ,\ns D Ausbilder am 28.10.2024\na vertraut gemacht worden. . Datum Stempel und Unterschrift\non: Luxembourg a.\nFahrz\n7 Petra Bernard inner 23-10-2022 - 24/10/2022 N am 25/10/2025\nVor- undZuname (Tage bzw. Datum) “Andaugerat/Anhanger,. Datum Stempel und Unterschrift\n25/01/2001 Betriebsbereich: Eu\nGeburtsdatum\nP. Bernard 27.10.2022 K Becker am 11/10/2026\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempel und Unterschrift\nSynthetic test document - CertiKeep experiment - not a real certificate\n"
+}

@@ -43,6 +43,8 @@ def main() -> None:
     ap.add_argument("--track-usage", action="store_true",
                     help="also save Gemini's token counts (usage_metadata) in each result")
     ap.add_argument("--out", help="folder for the results (default: experiments/results/app)")
+    ap.add_argument("--skip-existing", action="store_true",
+                    help="only read documents without a result yet (resume a run stopped by the daily API limit)")
     args = ap.parse_args()
     out_dir = Path(args.out) if args.out else RESULTS_DIR / "app"
 
@@ -66,6 +68,10 @@ def main() -> None:
     files = list_scans(Path(args.scans))
     if not files:
         raise SystemExit(f"No scans found in {args.scans}")
+    if args.skip_existing:
+        done = [f for f in files if (out_dir / f"{f.name}.json").exists()]
+        files = [f for f in files if f not in done]
+        print(f"[app] {len(done)} already done, {len(files)} to read")
 
     failed = []
     for i, f in enumerate(files):
@@ -92,6 +98,7 @@ def main() -> None:
         record = {
             "file": f.name, "method": "app", "model": ex.model, "readable": ex.readable,
             "document_kind": ex.document_kind, "handwritten": getattr(ex, "handwritten", None),
+            "mrz_checks": getattr(ex, "mrz_checks", None),
             "fields": {k: {"value": v, "confidence": ex.confidences[k]} for k, v in ex.fields.items()},
             "latency_s": ex.latency_s, "usage": ex.usage, "raw": ex.raw,
         }
