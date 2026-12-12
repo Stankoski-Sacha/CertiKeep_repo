@@ -9,10 +9,10 @@ flowchart TB
     subgraph SYS["CertiKeep — runs on our machine (python app.py, Flask)"]
         direction TB
         UP["1 · Upload — certikeep/__init__.py<br/>JPG · PNG · WEBP · PDF, max 15 MB"]
-        EX["2 · AI extraction — certikeep/extraction.py<br/>runs in a background thread · 30 s limit per call<br/>prompt: PROMPT + RESPONSE_SCHEMA in extraction.py"]
+        EX["2 · AI extraction — certikeep/extraction.py<br/>runs in a background thread · 30 s limit per call<br/>prompt: PROMPT + RESPONSE_SCHEMA in extraction.py<br/>certificates and ID documents"]
         CFG[".env (git-ignored, never committed)<br/>GEMINI_API_KEY · GEMINI_MODEL · GEMINI_FALLBACK_MODEL<br/>template: .env.example"]
-        NORM["3 · Normalise<br/>dates → ISO · type → category · bad values → empty"]
-        VAL["4 · Validation in code — certikeep/domain.py<br/>expiry after issue · plausible range ·<br/>known worker · AI confidence"]
+        NORM["3 · Normalise in code — certikeep/extraction.py, domain.py<br/>dates copied as printed, converted day first · type → category<br/>handwritten date → never high confidence · bad values → empty<br/>ID documents: MRZ verified with ICAO check digits"]
+        VAL["4 · Validation in code — certikeep/domain.py<br/>expiry after issue · plausible range ·<br/>known worker · AI confidence<br/>forklift without expiry → refresher + 12 months, labelled calculated"]
         REV["5 · Human review<br/>scan next to fields · correct · confirm with name"]
         DB[("instance/ — SQLite certikeep.db + uploaded files<br/>workers · requirements · documents · audit_log")]
         ST["6 · Status table: workers × required certificates<br/>valid · ≤60 d · ≤30 d · expired · missing · needs review"]
@@ -25,7 +25,7 @@ flowchart TB
     U -- "certificate file" --> UP --> EX
     CFG -. "API key + model names" .-> EX
     EX -- "certificate image/PDF + prompt +<br/>known worker names + API key (HTTPS)" --> GEM
-    GEM -- "JSON: fields · confidence · readable" --> EX
+    GEM -- "JSON: fields · confidence · readable ·<br/>handwritten · MRZ lines" --> EX
     EX --> NORM --> VAL
     VAL -- "errors block confirm ·<br/>unreadable / AI failed → needs review" --> REV
     VAL -- "passes" --> REV
@@ -60,7 +60,7 @@ flowchart TB
 | Required | Where |
 |---|---|
 | User-facing parts, our services, data stores | Browser pages; Flask app steps 1–6; `instance/` (SQLite + files) |
-| External API and model by name and version | Google Gemini API: `ggemini-3.5-flash-lite`, fallback `gemini-3.6-flash`, via the `google-genai` SDK |
+| External API and model by name and version | Google Gemini API: `gemini-3.5-flash-lite`, fallback `gemini-3.6-flash`, via the `google-genai` SDK |
 | Where prompts and model configuration live | Prompt and JSON schema: `PROMPT`, `RESPONSE_SCHEMA` in `certikeep/extraction.py`. Model names: `.env` (defaults in `extraction.py`) |
 | Direction of data flow | Arrows |
 | Boundary: which data leaves the system, to whom | Red dashed box: certificate image/PDF, prompt and worker names go to Google |
