@@ -27,8 +27,8 @@ Firms of this size have enough workers and certificates that manual tracking bec
 
 | # | Company type | Size | Interviewee role | How we reached them | Format | Date | Interviewer(s) |
 |---|---|---|---|---|---|---|---|
-| A | [sector], Luxembourg | 36 employees | HR | Family connection of a team member | Phone, ~10 min | [date] | Sacha |
-| B | [sector], Luxembourg | 1 person (owner) | Owner | Prior acquaintance; first contacted via Discord | Phone, ~15 min | [date] | Luc, Sacha |
+| A | Manages certificates for various types of companies across Luxembourg | 36 employees | HR | Family connection of a team member | Phone, ~10 min | 29 October 2026 | Sacha |
+| B | Start-up business, Luxembourg | 1 person (owner) | Owner | Prior acquaintance; first contacted via Discord | Phone, ~15 min | 29 October 2026 | Luc, Sacha |
 
 Names and contact details are kept in a private team file and can be shown on request.
 

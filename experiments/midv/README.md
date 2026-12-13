@@ -20,9 +20,9 @@ python experiments/midv/sample.py
 
 # after: the app as it is now
 python experiments/run_app.py --track-usage --scans experiments/midv/data/sample --out experiments/midv/results/app-v3
-# before: the app at 26cdbe4 (prompt-v2), in a separate worktree
-git worktree add --detach ../certikeep-26cdbe4 26cdbe4
-(cd ../certikeep-26cdbe4 && python experiments/run_app.py --scans "$OLDPWD/experiments/midv/data/sample" \
+# before: the app at e15742a (prompt-v2), in a separate worktree
+git worktree add --detach ../certikeep-e15742a e15742a
+(cd ../certikeep-e15742a && python experiments/run_app.py --scans "$OLDPWD/experiments/midv/data/sample" \
    && cp experiments/results/app/*.json "$OLDPWD/experiments/midv/results/app-v2/")
 # baseline without AI
 python experiments/run_tesseract.py --scans experiments/midv/data/sample --out experiments/midv/results/tesseract

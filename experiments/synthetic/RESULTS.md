@@ -115,9 +115,9 @@ Each row is a run saved with `--save-run`. Only compare rows on the same dataset
 
 | Run | Date | Dataset | Method | Model | Fields correct | Wrong/invented expiry | Note |
 |---|---|---|---|---|---|---|---|
-| fixes-after-partial | 2026-12-12 | 96 invented | App before fixes | gemini-3.5-flash-lite | 378/384 (98%) | 3 | app before fixes (f5064d3) vs after (handwriting rule, renewal date, dates converted by code, MRZ check); same 96 of 130 documents, after-run stopped by the daily API limit |
-| fixes-after-partial | 2026-12-12 | 96 invented | App (CertiKeep) | gemini-3.5-flash-lite | 371/384 (97%) | 3 | app before fixes (f5064d3) vs after (handwriting rule, renewal date, dates converted by code, MRZ check); same 96 of 130 documents, after-run stopped by the daily API limit |
-| fixes-after-partial | 2026-12-12 | 96 invented | Tesseract | – | 143/384 (37%) | 11 | app before fixes (f5064d3) vs after (handwriting rule, renewal date, dates converted by code, MRZ check); same 96 of 130 documents, after-run stopped by the daily API limit |
+| fixes-after-partial | 2026-12-12 | 96 invented | App before fixes | gemini-3.5-flash-lite | 378/384 (98%) | 3 | app before fixes (7ed0214) vs after (handwriting rule, renewal date, dates converted by code, MRZ check); same 96 of 130 documents, after-run stopped by the daily API limit |
+| fixes-after-partial | 2026-12-12 | 96 invented | App (CertiKeep) | gemini-3.5-flash-lite | 371/384 (97%) | 3 | app before fixes (7ed0214) vs after (handwriting rule, renewal date, dates converted by code, MRZ check); same 96 of 130 documents, after-run stopped by the daily API limit |
+| fixes-after-partial | 2026-12-12 | 96 invented | Tesseract | – | 143/384 (37%) | 11 | app before fixes (7ed0214) vs after (handwriting rule, renewal date, dates converted by code, MRZ check); same 96 of 130 documents, after-run stopped by the daily API limit |
 
 All-fields accuracy per document type — App before fixes:
 

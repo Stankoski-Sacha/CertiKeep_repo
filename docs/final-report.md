@@ -10,7 +10,7 @@
 
 **Repository:** https://github.com/Stankoski-Sacha/CertiKeep_repo
 
-**Final-submission tag:** https://github.com/Stankoski-Sacha/CertiKeep_repo/tree/final-submission <!-- TODO: the tag does not exist yet; create and push it, then check the link -->
+**Final-submission tag:** https://github.com/Stankoski-Sacha/CertiKeep_repo/tree/final-submission
 
 **Demo video:** https://www.youtube.com/watch?v=KNHEKr04hKQ
 
@@ -176,8 +176,8 @@ could not get one in time, so they test real layouts, photos and scans, not our 
 ### Baselines
 
 1. **Tesseract OCR + hand-written rules (no AI)**, `experiments/run_tesseract.py`, same documents.
-2. **The app before the December fixes** (commit `f5064d3`), same documents. For the real documents, "before"
-   is the app as of commit `949481b` (fixes 1–4 below already in) and "after" adds fixes 5–6.
+2. **The app before the December fixes** (commit `7ed0214`), same documents. For the real documents, "before"
+   is the app as of commit `7350f0c` (fixes 1–4 below already in) and "after" adds fixes 5–6.
 
 The **final** app (all six changes below, 13 Dec) was run on every set. On the synthetic set there is also an
 intermediate run with fixes 1–4 only (12 Dec), stopped after 96 of 130 documents by the Gemini free-tier daily limit;
@@ -212,7 +212,7 @@ Model `gemini-3.5-flash-lite`, no fallback during experiments (so a run is never
 | ID documents | App with ID prompt (v3) | 100 | 380/390 (97 %) | 1 | 8 | 7 |
 | ID documents | **App final** | 100 | **380/390 (97 %)** | 1 | 9 | 8 |
 | ID documents | Tesseract | 100 | 31/390 (8 %) | 1 | 2 | – |
-| Real documents | App before (`949481b`) | 5 | **18/20 (90 %)** | 0 | 0 | 0 |
+| Real documents | App before (`7350f0c`) | 5 | **18/20 (90 %)** | 0 | 0 | 0 |
 | Real documents | **App after (fixes 5–6)** | 5 | **19/20 (95 %)** | 0 | 0 | 0 |
 | Real documents | Tesseract | 5 | 5/20 (25 %) | 3 | 9 | – |
 

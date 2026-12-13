@@ -136,7 +136,7 @@ def errors_of(s: dict, key: str, field: str | None = None) -> list[dict]:
 
 
 def main() -> None:
-    # Certificates: before the fixes (results/app, committed in f5064d3) and the final app (results/app-final,
+    # Certificates: before the fixes (results/app, committed in 7ed0214) and the final app (results/app-final,
     # 13 Dec). Synthetic: before (app-before), after Sacha's fixes (app, 12 Dec) and the final app (app-final).
     # Real documents (real_*) are git-ignored, so they never enter this script's numbers.
     certs = cert_set(EXP / "results", EXP / "ground_truth.csv", EXP / "scans",
@@ -156,7 +156,7 @@ def main() -> None:
          "**Wrong** or **invented** values are dangerous (a wrong expiry date can make an expired certificate look "
          "valid). **Missed** values are safe (the field stays empty and goes to manual review). Every document is "
          "scored for the app **before** and **after** our fixes, and for **Tesseract** (open-source OCR + rules, no AI).",
-         "", "**The fixes measured** (final = the app as submitted, before = `f5064d3`):", "",
+         "", "**The fixes measured** (final = the app as submitted, before = `7ed0214`):", "",
          "1. *Handwritten digits* — the prompt names the digit pairs that get confused (4/9, 1/7…) and tells the "
          "model to compare with the same digit elsewhere in the same handwriting; the model reports whether the "
          "dates are handwritten, and code then never marks a handwritten date as high confidence, so the review "
@@ -190,7 +190,7 @@ def main() -> None:
           f"| ID documents (MIDV-2020) | {max((v['docs'] for v in midv.values()), default=0)} | the dataset's own "
           "field labels (`experiments/midv/`) | 10 types of mock ID cards and passports, 5 phone photos + 5 scans "
           "each |", "",
-          "**What was run.** *App before fixes*: commit `f5064d3` (certificates, synthetic) and ID prompt v3 (IDs). "
+          "**What was run.** *App before fixes*: commit `7ed0214` (certificates, synthetic) and ID prompt v3 (IDs). "
           "*App after fixes (12 Dec)*: fixes 1–4, synthetic set only; the Gemini free-tier daily limit (500 requests) "
           "stopped it after 96 of the 130 synthetic certificates. *App final (13 Dec)*: fixes 1–6, all three sets. "
           "Every run is compared on the same documents (the 96 synthetic ones that all runs have).", "",

@@ -4,8 +4,8 @@
     python experiments/midv/evaluate.py
 
 Runs (folders in experiments/midv/results/, raw outputs, committed):
-  app-v2      the app at commit 26cdbe4 (prompt-v2), before the ID changes   -> set "sample"
-  app-v3      the app now (prompt-v3-ids, eb565ca + 2982dc6)                  -> set "sample"
+  app-v2      the app at commit e15742a (prompt-v2), before the ID changes   -> set "sample"
+  app-v3      the app now (prompt-v3-ids, 6641fed + adfbd7a)                  -> set "sample"
   tesseract   Tesseract + rules, no AI (experiments/run_tesseract.py)         -> set "sample"
   srb100-v3   first ID run, 100 Serbian passport photos (ID_SCAN_ANALYSIS.md) -> set "srb100"
 
@@ -37,8 +37,8 @@ REPORT = HERE / "RESULTS.md"
 SUMMARY = HERE / "summary.json"
 
 RUNS = {  # folder -> (label, ground-truth set)
-    "app-v2": ("App before (prompt-v2, 26cdbe4)", "sample"),
-    "app-v3": ("App after (prompt-v3-ids, 2982dc6)", "sample"),
+    "app-v2": ("App before (prompt-v2, e15742a)", "sample"),
+    "app-v3": ("App after (prompt-v3-ids, adfbd7a)", "sample"),
     "app-v4": ("App with fixes (handwriting rule, renewal date)", "sample"),
     "tesseract": ("Tesseract (no AI)", "sample"),
     "srb100-v3": ("App, first ID run (prompt-v3-ids)", "srb100"),
