@@ -1,0 +1,27 @@
+{
+  "file": "cert_068.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 45.1,
+  "ocr_word_count": 36,
+  "latency_s": 1.3,
+  "raw": "Inaye)\nzoom h nS-yos3 € 114\n(COT'&0'0l\n« anI5 ap ayinpuoy »\nUOTPULIOJ ET SONS O9AB TAINS PE\nZ66T Aquiadap ET a] (a)yu\nRELIC ERY ESIO\nanb SUOTTIE2 snoN\nAND Ja ALINGNOD\nSYaZIy UONEWI104 ap 21}U99\n"
+}

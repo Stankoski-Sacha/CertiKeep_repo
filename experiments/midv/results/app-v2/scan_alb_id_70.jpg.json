@@ -1,0 +1,26 @@
+{
+  "file": "scan_alb_id_70.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Beqir Frasheri",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2019-01-30",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2029-01-30",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.46,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"Beqir Frasheri\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2019-01-30\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2029-01-30\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The uploaded document is an Albanian ID card, not a worker training or fitness certificate.\"\n}"
+}

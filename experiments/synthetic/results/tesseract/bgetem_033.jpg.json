@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_033.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 40.2,
+  "ocr_word_count": 102,
+  "latency_s": 2.45,
+  "raw": "Ni a J dmtätbeimnunngmiilsimngen s 4 > one en\néme oe + ern le in ps PRESS MS = ie 026 = + = un 4 En\n4 Rossi ie ge es ae: i k p\ny . “+ % À +\nin a ot ™ ve Cu ” x he en. fy\nAE tp x en D RS 5 hn Snes ag\" N,\n2  Hfossi _. : 281082025 __ Spur . i = À\nnn en rn u oe pers — eee - ET en, .\n. : 3 H e* + $ 7% * i\n“ + : + .\n"
+}

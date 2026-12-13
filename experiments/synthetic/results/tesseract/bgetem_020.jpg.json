@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_020.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "medical_fitness",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2024-07-09",
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": "4939-09-25",
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 63.2,
+  "ocr_word_count": 114,
+  "latency_s": 2.66,
+  "raw": "Ausbildung Zusatzausblldung Fortbildung Unterweisung\n5 une David Weber Freu: ______\nÈ istals Gabelstapterfahrer(in) nach den Vorgaben des DGUV\n3 Geundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer\nhi von Rurförderzesgen mit Faheersitz und Fahrerstand“ ausgebildet Anbaugerät Age, — — um oAor 2025\nPr und mi der bestimmungsgemäfen Bedienung des Gabelstaplers im Sami\nBetiebsbereich\n5 me Toyota m SFBEIS.\n3\ni Datum Ausbilder am: 43.04.2026\nverteaut gemacht worden. Datum Stempel und Umerscheitt\nst yiltz\nD id iy Fabrmeug: ____________\navia Weber Ausbildungsdaver: aq CS\nVor und Zuname (Tage brin D rc\n25/09/4939 5 “ \\ ee\nGeburtsdatum O\nQ\nD, Weber 09-07-2024 A, Roth ) am:\nUnterschrift des Inhabers Datum dura Ausblider Datum Stempel und Umterscheift\n"
+}

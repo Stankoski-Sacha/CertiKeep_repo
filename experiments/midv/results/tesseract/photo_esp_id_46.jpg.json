@@ -1,0 +1,27 @@
+{
+  "file": "photo_esp_id_46.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 37.2,
+  "ocr_word_count": 167,
+  "latency_s": 6.0,
+  "raw": "“ A;\n: > \" rr\n‘ “ oll =\" : \"\n#4 ER dis u ‘ gh y —_— i di at — - | on €,\nun. : a | BF \"N , > h be un à ® a\n™ ; ; eae a OO ’\n. ee = ™,* > =. 1 i: “.\nhi Cat LIT ©\nHe ME. WE « —\n#77: TE n 353\n7 ; % , DI N “ ’\n( gM er og, A\n2 ve NED\n€ ily a ‘ 4 F PROC A hag on Be y SE : Se ‘i\n1 er BAR FIN À ; de, gi =\nf > Be: 2 ESP PAT A) LUE Bi 2 z\n; 89 ae 4%\n— 4 11027802 Gh =I2\n| = | 86149644N oS a A\nQOSF \\ A © oem\nRE : nn | | LE\nLEE A », de + CS\nHA NS à LC. 4 a. et Toe, ee at %\n"
+}

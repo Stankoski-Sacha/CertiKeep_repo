@@ -7,6 +7,15 @@
 **Run mode:** no fallback model, 7 s pause between requests, 3 retries  
 **Token tracking:** enabled with `GEMINI_TRACK_USAGE=1` / `--track-usage`
 
+> **Update 12 Dec 2026: scored against the MIDV-2020 labels.** MIDV-2020 does label every field (in
+> `templates.tar`, document NN is the same document in every set). Scored against those labels
+> (`experiments/midv/`, set `srb100`), this run has **13 wrong values, not 1**: 2 wrong expiry dates
+> (64, 66), 1 wrong issue date, 2 wrong names (19: surname taken from the address line; 65), 2 document
+> numbers (61: invented where glare hides the number; 67: extra digit), 6 birth dates. The consistency
+> checks below confirmed only one of them (64). See
+> [`experiments/midv/RESULTS.md`](experiments/midv/RESULTS.md) for this run and for a 100-document
+> sample of all 10 document types, before/after and against Tesseract.
+
 > These are synthetic MIDV-2020 documents, not real people. The analysis measures extraction completeness, internal consistency and cost; it does **not** claim accuracy against a ground-truth annotation set.
 
 ## At a glance

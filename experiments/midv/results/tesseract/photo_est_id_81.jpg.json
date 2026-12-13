@@ -1,0 +1,27 @@
+{
+  "file": "photo_est_id_81.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 68.0,
+  "ocr_word_count": 19,
+  "latency_s": 2.74,
+  "raw": "| PIHLAK\nILMO |\n| MM 3\n\nEST <\n> 44.10.2002\nA” à 50210116143\n1A9760597 AW |\n\nM 909760597\n"
+}

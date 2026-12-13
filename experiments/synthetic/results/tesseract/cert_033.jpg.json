@@ -1,0 +1,27 @@
+{
+  "file": "cert_033.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "crane",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": "2025-12-27",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 88.5,
+  "ocr_word_count": 35,
+  "latency_s": 0.96,
+  "raw": "institut sécurité Moselle\n[ | Conduite de Grue\n|\n| | LENA LAMBERT\n| | né(e) le 27 juillet 1994\n| | pate de formation: 27 décembre 2020\n| | Valable jusqu'au: 27.12.2025\nN° 576670\n"
+}

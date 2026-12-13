@@ -1,0 +1,27 @@
+{
+  "file": "photo_lva_passport_24.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": "2012-12-29",
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": "2020-12-29",
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 65.8,
+  "ocr_word_count": 582,
+  "latency_s": 9.49,
+  "raw": "document bonunmdarlı slet tion, 11 ’ : LL ‘ \"\nnoise modelling has been performed. I inte # nA\ndistributed noise hea becr filed! independ : : \" ’\nvertex P, of the document boundartc ' '\nground truth : “uy\nPoP +X; X v‚(0,0°1,) ‘ ’\nwhere N denots a normal distritrutie i ' p\ndimensional identity matrix mda i ‘ tar A : ; q )\nof the noise distribution. A all ram the dataseı 1 ” ,\nthe same resolution, for the uke of simplicity + :\nlenoted in pixel ‘ y ‘\nWith the described noise applied to the a\noundaries, projective restoration of doc cd ment ne def \" : : ‘\nas performed as before, for | range ofc ment rie gre thor er ”\nnple in Fig. 4), Then, the face detection a ues (see ex D ice ; Tr\nevaluated using the metric described abo. Or ums wen POUT OT LS eh\nPORN EC sou ne | V(r.w) L teir\n> u : | 4 | nant\na > es = = where r is the recognition result an *\n. he . 1 yr a rect text field value provided in th \" N trait '\nÀ _ - The character compari A N iM\n> De UMRE! MEIN - dain letter O was treated a equal to the digit 0. Tat 4\naz r — ummarizes the obtained result :\nNE. Tal à Tel OCR etn re\npi 3 Ft ~ ds Field group \\ nique Images Vir,w)\n4 py = ni : : a fields in total Tesseract St\n.P / ME... Num. dates 9 17735 0.3598 { . L\n4 ‘qrectivelv restored document images f r the . Doc. num — — . 13836 |\n: a Me o e ground en ete sag 9329 4222 0.6769\njuadrangle (green, © 0 Px) and after applving « ordre MRZ lines En 30 | 4096 i 2516 | 05 : |\nnoise (red, o=50 px) Latin names | 79 | 13587 | 0.4433 _ 0.59% m\nrure 5 demonstrates the face detect; ; ree = — — | 202)\nOch ment inınze ee detection results with in order to evaluate the robustness of the text extrac-\nFee re on anion. tion algorithms we used the same technique as with face\npees detection experiment, using document hewndaries detec-\nALL ton noise end 0 16 recognition\n——— locument im-\n—14 TVIA - LETTONIE i\nPASSPORT To Type oe LVA a 155503 7%, small distor-\nPASSEPORT P rame te ! + field bound-\nKRIEVINS 23 hes provided in\na 6 Gite ram 99-15462 N ipeline.\n2 4.NODALA er a 4 À et. ras to eval-\n2 drums Une ou“ 1 d CAE TA\na . th Bee ze nee \\ HDI. ‘curacy on\nbe obser D À 29.12.2012. ACC id Ey en cd\nter qualit \"A vire CE = a commer\nBe 1 oo à 29.12.2020. ee x ae IDReader\nlowed to DE ch nee oe one \"\nn error W \" jgeueseuuuesese““ lk £ the box\"\n1801920 VAKRIEVINS<<AND 220499<15462<<0 \\ parame\n‚ P< 2212290 RN\n4 35LVA9904226N PR\n‘elds rece LV5 5 5032 orsurserres Of frames and then the fix\nelds -oonition result was taken for evaluation. Moreover,\nr identity _ ups aocument | recognition resu En N:\n: ents > - >ac e video clips we specified a Go\nneric dates, name components (which con each of th p p\nComputer Optics 2019\n"
+}

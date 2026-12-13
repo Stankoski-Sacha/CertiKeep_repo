@@ -1,0 +1,27 @@
+{
+  "file": "cert_055.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Sara Hoffmann",
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "safety_training",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2021-12-09",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 89.8,
+  "ocr_word_count": 18,
+  "latency_s": 0.92,
+  "raw": "Sicherheitsschule Mosel\nSCC Sicherheitsschulung\nName Sara Hoffmann\nSchulung SCC Sicherheitsschulung\nGültig Dr 28/11/2031\nAusgestellt ir Wiltz, 09.12.2021\nReuter\n"
+}

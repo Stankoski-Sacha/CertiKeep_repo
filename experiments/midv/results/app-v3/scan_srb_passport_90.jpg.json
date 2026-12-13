@@ -1,0 +1,60 @@
+{
+  "file": "scan_srb_passport_90.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "fields": {
+    "worker_name": {
+      "value": "KOSTA ANDRIĆ",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2019-06-26",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2029-06-26",
+      "confidence": "high"
+    },
+    "id_type": {
+      "value": "passport",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "963267336",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Serbia",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "SRB",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "1950-03-19",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 2.54,
+  "usage": {
+    "prompt_token_count": 2117,
+    "candidates_token_count": 360,
+    "total_token_count": 2477
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"worker_name\": {\n    \"value\": \"KOSTA ANDRIĆ\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2019-06-26\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2029-06-26\",\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"passport\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"963267336\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Serbia\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"SRB\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"1950-03-19\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  }\n}"
+}

@@ -1,0 +1,26 @@
+{
+  "file": "photo_svk_id_81.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "latency_s": 1.49,
+  "raw": "{\n  \"readable\": false,\n  \"worker_name\": {\n    \"value\": null,\n    \"confidence\": \"low\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": null,\n    \"confidence\": \"low\"\n  },\n  \"expiry_date\": {\n    \"value\": null,\n    \"confidence\": \"low\"\n  },\n  \"notes\": \"The uploaded image is a Slovak Republic national ID card, not a worker training certificate or licence.\"\n}"
+}

@@ -1,0 +1,27 @@
+{
+  "file": "cert_038.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Karim Yilmaz",
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "first_aid",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2021-06-20",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 94.2,
+  "ocr_word_count": 26,
+  "latency_s": 0.83,
+  "raw": "Centre de Formation Alzette\nCertificat de Secourisme\nNom Karim Yilmaz\nNé(e) le 23.04.1986\nFormation Certificat de\nDate de formation 20-06-2021\nFait à Metz, 30.06.2021\nWolf\nFormateur\n"
+}

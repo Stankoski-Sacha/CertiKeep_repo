@@ -1,0 +1,27 @@
+{
+  "file": "scan_srb_passport_70.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 32.0,
+  "ocr_word_count": 17,
+  "latency_s": 2.3,
+  "raw": "SEE ESC See EEE BER A, nn\n\nDe a ee\n\n= = Se\n=.\n\nBe\n\nSS\n\na\n"
+}

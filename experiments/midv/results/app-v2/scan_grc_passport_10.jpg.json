@@ -1,0 +1,26 @@
+{
+  "file": "scan_grc_passport_10.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "EKTORAS DURENTIS",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2015-08-18",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2020-08-18",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.45,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"EKTORAS DURENTIS\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2015-08-18\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2020-08-18\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The uploaded document is a passport, not a training certificate, licence, or medical fitness certificate.\"\n}"
+}

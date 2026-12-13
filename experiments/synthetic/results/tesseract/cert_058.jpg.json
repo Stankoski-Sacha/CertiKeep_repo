@@ -1,0 +1,27 @@
+{
+  "file": "cert_058.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "working_at_height",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2026-08-07",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 92.1,
+  "ocr_word_count": 29,
+  "latency_s": 1.06,
+  "raw": "Institut Sécurité Moselle\n\nTravail en Hauteur\n\nNon Elif Demir\n\nNé(e) ke 15.10.1969\n\nFormatior Travail en Hauteur\n\nDate de formatior 29 juillet 2026\n\nFait à Bettembourg, 7 août 2026\nBernard\n"
+}

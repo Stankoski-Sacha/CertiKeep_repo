@@ -1,0 +1,27 @@
+{
+  "file": "cert_067.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 43.2,
+  "ocr_word_count": 212,
+  "latency_s": 4.9,
+  "raw": "Re ee\n| no ET me SE tee + For Apr 7. a * as. wu a ar er Er | I\nee % hr uk 6; yo A BE Le Fe\n# * u m « we ie ee mie om se eee Mm m * æ + m\n+ Kärim Weber ® = #\niy ER FE * Bae Snes: N\nNAN NN i sae\nag $ a suivigyec succès formation, as\n* se 4 « Mortage d'Echafaudages » si oa ;\n. 4 * Sigal. La 42:45 j\n- ~~ - “~~ Er - me *: Fu — Æ de ~ + - ix ~ 3 3 s — -\nx + Date de formation: 2 - 21-05-2021 = =\n* Se 2 4 + ae En ;\n- * i +: . 4 ins a ’ er u Sn aN : 4 °\n= = 4 + À 4\ntie æ fe aS. ote. ee ig we Y Be 2 > ge FU SR RE Sergei a FR 2 u Ps CRE we:\nFait à Trier, lé 2376572021 ” es 2 : aM Ma A Es\nns Ur SON\nSynthetic test document - CertiKeep experiment - nota real certificate * ae + Bee a & Es pi La\n"
+}

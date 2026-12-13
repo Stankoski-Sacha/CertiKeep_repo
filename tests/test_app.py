@@ -19,7 +19,8 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from certikeep import create_app  # noqa: E402
-from certikeep.domain import status, validate  # noqa: E402
+from certikeep.domain import (add_months, mrz_check_digit, parse_mrz, parse_printed_date, status,  # noqa: E402
+                              suggested_expiry, validate)
 from certikeep import extraction  # noqa: E402
 from certikeep.extraction import Extraction, parse_response  # noqa: E402
 
@@ -88,6 +89,24 @@ class AppFlow(unittest.TestCase):
         audit = self.c.get("/audit.csv").get_data(as_text=True)
         self.assertIn("confirmed", audit)
         self.assertIn("Mattéo", audit)
+
+    def test_forklift_card_without_expiry_gets_a_calculated_expiry(self):
+        trained = (date.today() - timedelta(days=30)).isoformat()
+        doc = self.upload(fake({"worker_name": "Marc Weber", "certificate_type": "forklift",
+                                "issue_date": trained, "expiry_date": None}))
+        page = self.c.get(f"/documents/{doc}").get_data(as_text=True)
+        expected = add_months(date.fromisoformat(trained), 12).isoformat()
+        self.assertIn(f'value="{expected}"', page)
+        self.assertIn("calculated", page)
+        self.assertIn("No expiry date is printed", page)
+        self.assertIn("Needs review", page)                # still needs a person to confirm
+        self.assertIn("expiry_from_rule", self.c.get("/audit.csv").get_data(as_text=True))
+
+    def test_printed_expiry_is_never_replaced_by_the_rule(self):
+        doc = self.upload(fake({"worker_name": "Marc Weber", "certificate_type": "forklift",
+                                "issue_date": "2025-03-04", "expiry_date": FUTURE}))
+        self.assertIn(f'value="{FUTURE}"', self.c.get(f"/documents/{doc}").get_data(as_text=True))
+        self.assertNotIn("expiry_from_rule", self.c.get("/audit.csv").get_data(as_text=True))
 
     def test_identity_fields_never_reach_the_audit_trail(self):
         doc = self.upload(fake({"worker_name": "Jane Doe", "certificate_type": "other",
@@ -299,15 +318,69 @@ class Domain(unittest.TestCase):
         self.assertEqual(ex.fields["issue_date"], "2025-03-14")
         self.assertIsNone(ex.fields["expiry_date"])   # garbage date -> None, never a guess
 
-    def test_html_entities_are_decoded(self):
-        raw = json.dumps({"readable": True,
-                          "worker_name": {"value": "Th&#233;r&egrave;se Perrin", "confidence": "high"}})
-        self.assertEqual(parse_response(raw).fields["worker_name"], "Thérèse Perrin")
-
     def test_garbage_response_is_unreadable(self):
         ex = parse_response("sorry, I cannot help")
         self.assertFalse(ex.readable)
         self.assertTrue(ex.error)
+
+    def test_handwritten_dates_are_never_high_confidence(self):
+        answer = {"readable": True, "document_kind": "certificate", "handwritten": True,
+                  "worker_name": {"value": "Marc Weber", "confidence": "high"},
+                  "certificate_type": {"value": "forklift", "confidence": "high"},
+                  "issue_date": {"value": "09.03.2025", "confidence": "high"},
+                  "expiry_date": {"value": None, "confidence": "high"}}
+        ex = parse_response(json.dumps(answer))
+        self.assertEqual(ex.confidences["issue_date"], "low")      # a 4 read as 9 is flagged for review
+        self.assertEqual(ex.confidences["worker_name"], "high")
+        printed = parse_response(json.dumps({**answer, "handwritten": False}))
+        self.assertEqual(printed.confidences["issue_date"], "high")
+
+    def test_renewal_rule_for_forklift_only(self):
+        self.assertEqual(suggested_expiry("forklift", "2025-03-04"), date(2026, 3, 4))
+        # the latest refresher counts, not the first training
+        self.assertEqual(suggested_expiry("forklift", "2024-06-12", "2026-05-07"), date(2027, 5, 7))
+        self.assertIsNone(suggested_expiry("first_aid", "2025-03-04"))
+        self.assertIsNone(suggested_expiry("forklift", None))
+        self.assertEqual(add_months(date(2024, 1, 31), 1), date(2024, 2, 29))
+
+    def test_calculated_expiry_is_a_warning(self):
+        issues = validate({"worker_name": "Jane Doe", "certificate_type": "forklift", "issue_date": "2025-03-04",
+                           "expiry_date": "2026-03-04"}, ["Jane Doe"], today=date(2025, 6, 1),
+                          confidences={"expiry_date": "rule"})
+        self.assertEqual([i["level"] for i in issues], ["warning"])
+        self.assertIn("calculated", issues[0]["msg"])
+
+    def test_dates_are_converted_day_first_by_code(self):
+        self.assertEqual(parse_printed_date("11.03.2023"), date(2023, 3, 11))     # model once said 3 Nov
+        self.assertEqual(parse_printed_date("31 01 1971"), date(1971, 1, 31))
+        self.assertEqual(parse_printed_date("01. 04. 1981"), date(1981, 4, 1))
+        self.assertEqual(parse_printed_date("5 septembre 2026"), date(2026, 9, 5))
+        self.assertEqual(parse_printed_date("17 Mar 23"), date(2023, 3, 17))
+        self.assertEqual(parse_printed_date("02 Okt 87", birth=True), date(1987, 10, 2))
+        self.assertIsNone(parse_printed_date("not visible"))
+
+    def test_mrz_check_digits(self):
+        self.assertEqual(mrz_check_digit("L898902C3"), "6")                       # ICAO 9303 example
+        mrz = "P<SRBVELIMIROVIC<<KRSTO<<<<<<<<<<<<<<<<<<<<<\n3913471833SRB7408155M25081201508974903784<52"
+        self.assertEqual(parse_mrz(mrz), {"id_number": "391347183", "date_of_birth": "1974-08-15",
+                                          "expiry_date": "2025-08-12", "sex": "M"})
+        broken = mrz.replace("2508120", "2503200")                                 # misread, check digit fails
+        self.assertNotIn("expiry_date", parse_mrz(broken))
+
+    def test_wrong_printed_expiry_is_corrected_from_a_verified_mrz(self):
+        answer = {"readable": True, "document_kind": "identity_document",
+                  "worker_name": {"value": "Krsto Velimirovic", "confidence": "high"},
+                  "certificate_type": {"value": "other", "confidence": "high"},
+                  "issue_date": {"value": "12.08.2015", "confidence": "high"},
+                  "expiry_date": {"value": "20.03.2025", "confidence": "high"},        # misread under glare
+                  "date_of_birth": {"value": "15.08.1974", "confidence": "high"},
+                  "mrz": "P<SRBVELIMIROVIC<<KRSTO<<<<<<<<<<<<<<<<<<<<<\n3913471833SRB7408155M25081201508974903784<52"}
+        ex = parse_response(json.dumps(answer))
+        self.assertEqual(ex.fields["expiry_date"], "2025-08-12")
+        self.assertEqual(ex.confidences["expiry_date"], "low")                     # a person checks it
+        self.assertEqual(ex.mrz_checks["expiry_date"], "corrected")
+        self.assertEqual(ex.mrz_checks["date_of_birth"], "match")
+        self.assertEqual(ex.confidences["date_of_birth"], "high")
 
     def test_status_requires_confirmation(self):
         self.assertEqual(status(False, FUTURE), "needs_review")

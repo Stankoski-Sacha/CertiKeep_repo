@@ -1,0 +1,26 @@
+{
+  "file": "photo_esp_id_81.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "SANTIAGO BLANCO GARCIA",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2029-11-28",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.53,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"SANTIAGO BLANCO GARCIA\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2029-11-28\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"Spanish National Identity Document (DNI)\"\n}"
+}

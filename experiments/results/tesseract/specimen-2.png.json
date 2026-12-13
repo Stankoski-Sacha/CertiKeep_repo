@@ -1,0 +1,27 @@
+{
+  "file": "specimen-2.png",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Jane Doe",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "medical_fitness",
+      "confidence": "medium"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": "2028-11-10",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 94.1,
+  "ocr_word_count": 99,
+  "latency_s": 1.38,
+  "raw": "Example Occupational Health Clinic\n4 Sample Street, L-0000 Testville\nPhone +352 00 00 00 01\nCERTIFICATE OF\nFITNESS FOR WORK\nThis is to certify that Jane Doe, employed by Example Construction S.A.,\nwas examined by the undersigned occupational physician on 10 November 2026\nfor the position of scaffolder (work at height).\nRESULT\nFit for work in the position stated above, without restrictions.\nThis certificate is valid until 10 November 2028.\nTestville, 10 November 2026\nDr B. Sample\nOccupational physician - signature & stamp\nSPECIMEN - fictional document created to test the CertiKeep project - no legal or medical value\n"
+}

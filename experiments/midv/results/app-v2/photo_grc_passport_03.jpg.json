@@ -1,0 +1,26 @@
+{
+  "file": "photo_grc_passport_03.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "IOANNIDIS TELEMACHOS",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2016-04-24",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2021-04-24",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.99,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"IOANNIDIS TELEMACHOS\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2016-04-24\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2021-04-24\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The uploaded document is a Greek passport, not a worker training or medical certificate.\"\n}"
+}

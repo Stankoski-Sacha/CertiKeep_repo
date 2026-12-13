@@ -1,0 +1,26 @@
+{
+  "file": "scan_est_id_70.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "KRISTO VALK",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2020-08-02",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.31,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"KRISTO VALK\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2020-08-02\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The document is an Estonian Identity Card, not a worker training or fitness certificate.\"\n}"
+}

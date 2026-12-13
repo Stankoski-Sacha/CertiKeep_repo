@@ -1,0 +1,26 @@
+{
+  "file": "scan_fin_id_30.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "RANTALA HANNES",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2017-04-27",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2022-04-27",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.37,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"RANTALA HANNES\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2017-04-27\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2022-04-27\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The document is a national identity card (Finland), not a worker training or safety certificate.\"\n}"
+}

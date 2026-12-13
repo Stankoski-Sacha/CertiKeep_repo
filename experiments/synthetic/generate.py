@@ -1,515 +1,488 @@
 #!/usr/bin/env python3
-"""Generate synthetic certificates with known answers for the extraction experiment.
+"""Generate synthetic certificates with known answers, then damage them like real scans and phone photos.
 
-Fills our own certificate templates (6 types x EN/FR/DE, two layouts) and, if the blank
-BG ETEM S271 form is present, that form too, with random names (Faker) and random dates.
-Every file gets a row in ground_truth.csv, so evaluate.py can score it.
+    python experiments/synthetic/generate.py            # -> experiments/synthetic/out/*.jpg (git-ignored)
+                                                        #    experiments/synthetic/ground_truth.csv (committed)
+    python experiments/synthetic/generate.py --count-forms 60 --count-templates 70 --seed 2026
 
-    python experiments/synthetic/generate.py                 # 120 documents, seed 2026
-    python experiments/synthetic/generate.py --count 200 --seed 7
+Needs Pillow, numpy, opencv and Augraphy (https://github.com/sparkfish/augraphy). Augraphy has no wheels for
+Python 3.15 yet; use a 3.12 environment:  uv venv -p 3.12 .venv-synth && uv pip install augraphy pillow
 
-Re-running with the same seed gives the same files. A new run first removes the files and
-ground-truth rows of the previous run (everything named synth_*).
+Two kinds of document:
+  bgetem_*   the official blank BG ETEM forklift card (S271, Stand 07/23, downloaded on first run), filled in with
+             handwriting fonts: name, birth date (distractor), training place/duration, training date (= issue
+             date), sometimes refresher dates ("Fortbildung/Unterweisung", = renewal_date) and an additional
+             training. The card prints NO expiry date: the correct expiry answer is empty.
+  cert_*     printed certificates from three layouts (classic, form table, wallet card) in EN/FR/DE, nine
+             certificate types, varied date formats, distractor dates (birth, signing), sometimes no expiry,
+             sometimes handwritten dates. Issuers are invented.
 
-Tricky cases are mixed in on purpose and listed in each row's `notes`:
-day <= 12 dates (04.03 vs 03.04), several date formats, a birth date and a signing date as
-distractors, the job title as a distractor on medical certificates, no printed expiry date,
-handwriting-style values, and names in "SURNAME, Given" order.
+Defects (column `defects`, 0-3 per document, ~15% stay clean): blur, rotation (skew, 90°, 180°), shadow, glare,
+low resolution, stamp over the dates or name, JPEG compression, photocopy noise. The same --seed gives the same
+documents with the same Augraphy version (recorded in ground_truth.csv's header comment... see README).
 """
 from __future__ import annotations
 
 import argparse
 import csv
-import json
 import random
-import shutil
 import subprocess
-import sys
-import tempfile
-from dataclasses import dataclass, field
+import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
 
-from faker import Faker
-from PIL import Image, ImageDraw, ImageFont
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
-EXPERIMENTS = HERE.parent
-SCANS = EXPERIMENTS / "scans"
-GROUND_TRUTH = EXPERIMENTS / "ground_truth.csv"
-WORKERS = EXPERIMENTS / "workers.csv"
-LAST_RUN = HERE / "last_run.json"
-BGETEM_BLANK = HERE / "bgetem_s271_blank.pdf"
+OUT = HERE / "out"
+FONTS = HERE / "fonts"
+FORMS = HERE / "forms"
+GROUND_TRUTH = HERE / "ground_truth.csv"
+S271_URL = "https://medien.bgetem.de/medienportal/artikel/UzI3MQ--/@@download/download"
+DPI = 200
+PT = DPI / 72                      # PDF points -> pixels
+HAND_FONTS = ["Caveat.ttf", "Kalam.ttf", "IndieFlower.ttf", "ShadowsIntoLight.ttf", "NothingYouCouldDo.ttf"]
+SANS = "/usr/share/fonts/liberation-sans-fonts/LiberationSans-Regular.ttf"
+SANS_BOLD = "/usr/share/fonts/liberation-sans-fonts/LiberationSans-Bold.ttf"
+SERIF = "/usr/share/fonts/liberation-serif-fonts/LiberationSerif-Regular.ttf"
+SERIF_BOLD = "/usr/share/fonts/liberation-serif-fonts/LiberationSerif-Bold.ttf"
+COLUMNS = ["file", "worker_name", "certificate_type", "issue_date", "expiry_date", "renewal_date", "readable",
+           "source", "kind", "language", "layout", "handwritten_dates", "defects", "notes"]
 
-PREFIX = "synth_"
-GT_COLUMNS = ["file", "worker_name", "certificate_type", "issue_date", "expiry_date", "readable", "source", "notes"]
-PAGE = (1240, 1754)          # A4 at 150 dpi
-TODAY = date(2026, 12, 1)    # fixed, so a seed always gives the same dates
+FIRST = ["Marc", "Sophie", "Jonas", "Lea", "Luca", "Emma", "Noah", "Mia", "Paul", "Laura", "Tom", "Julie", "Ana",
+         "Pedro", "Inês", "Karim", "Yasmin", "Jan", "Petra", "Mehmet", "Elif", "Lukas", "Chloé", "Hugo", "Nina",
+         "Felix", "Sara", "Tiago", "Olga", "Igor", "Marta", "Jakub", "Zoé", "Rui", "Lena", "Max", "Clara", "David"]
+LAST = ["Weber", "Martin", "Schmit", "Muller", "Hoffmann", "Dubois", "Lambert", "Silva", "Ferreira", "Costa",
+        "Kowalski", "Nowak", "Yilmaz", "Demir", "Rossi", "Bianchi", "Becker", "Wagner", "Klein", "Thill", "Reuter",
+        "Faber", "Kremer", "Schneider", "Fischer", "Bernard", "Petit", "Moreau", "Santos", "Pereira", "Novak",
+        "Horvat", "Jansen", "Peeters", "Meyer", "Wolff", "Schroeder", "Leclerc"]
+PLACES = ["Luxembourg", "Esch-sur-Alzette", "Bettembourg", "Differdange", "Ettelbruck", "Trier", "Saarbrücken",
+          "Metz", "Thionville", "Arlon", "Mersch", "Wiltz"]
+FORKLIFTS = [("Linde", "H25"), ("Jungheinrich", "EFG 216"), ("Still", "RX 20"), ("Toyota", "8FBE15"),
+             ("Hyster", "H3.0FT"), ("Crown", "FC 5200")]
 
-LOCALES = {"en": "en_GB", "fr": "fr_FR", "de": "de_DE"}
-
-TYPES = {   # title per language, validity periods in years
-    "first_aid": ({"en": "First Aid Certificate",
-                   "fr": "Attestation de formation aux premiers secours",
-                   "de": "Bescheinigung Erste-Hilfe-Ausbildung"}, [2]),
-    "working_at_height": ({"en": "Working at Height - Training Certificate",
-                           "fr": "Attestation de formation - Travail en hauteur",
-                           "de": "Schulungsnachweis Arbeiten in der Höhe"}, [1, 3]),
-    "scaffolding": ({"en": "Scaffold Erection - Training Certificate",
-                     "fr": "Attestation de formation - Montage d'échafaudages",
-                     "de": "Befähigungsnachweis Gerüstbau"}, [3]),
-    "crane": ({"en": "Crane Operator Certificate",
-               "fr": "Certificat de conducteur de grue",
-               "de": "Befähigungsnachweis Kranführer"}, [5]),
-    "electrical": ({"en": "Electrical Safety Clearance",
-                    "fr": "Titre d'habilitation électrique",
-                    "de": "Nachweis Elektrotechnische Unterweisung"}, [1, 3]),
-    "medical_fitness": ({"en": "Medical Fitness for Work Certificate",
-                         "fr": "Fiche d'aptitude médicale",
-                         "de": "Arbeitsmedizinische Bescheinigung"}, [1, 2, 3]),
+# Certificate types with their titles, training wording and usual validity in years (None = no expiry printed).
+TYPES = {
+    "first_aid": {"en": "First Aid Certificate", "fr": "Certificat de Secourisme", "de": "Erste-Hilfe-Bescheinigung",
+                  "years": [2, 3]},
+    "working_at_height": {"en": "Working at Height", "fr": "Travail en Hauteur", "de": "Arbeiten in der Höhe",
+                          "years": [3]},
+    "scaffolding": {"en": "Scaffolding Inspection", "fr": "Montage d'Échafaudages", "de": "Gerüstbau-Befähigung",
+                    "years": [3, 5]},
+    "crane": {"en": "Crane Operator Licence", "fr": "Conduite de Grue", "de": "Kranführerschein", "years": [5]},
+    "electrical": {"en": "Electrical Safety Clearance", "fr": "Habilitation Électrique",
+                   "de": "Elektrotechnisch unterwiesene Person", "years": [3]},
+    "asbestos": {"en": "Asbestos Awareness", "fr": "Sensibilisation Amiante", "de": "Asbest-Sachkunde",
+                 "years": [1, 3]},
+    "safety_training": {"en": "VCA Basic Safety", "fr": "VCA Sécurité de Base", "de": "SCC Sicherheitsschulung",
+                        "years": [10]},
+    "medical_fitness": {"en": "Medical Fitness for Work", "fr": "Certificat d'Aptitude Médicale",
+                        "de": "Arbeitsmedizinische Tauglichkeit", "years": [1, 2]},
+    "forklift": {"en": "Forklift Operator Training", "fr": "CACES R489 Chariot Élévateur",
+                 "de": "Gabelstaplerfahrer-Ausbildung", "years": [5]},
 }
-
-JOBS = {"en": ["Crane operator", "Scaffolder", "Site electrician", "Mason", "Forklift driver"],
-        "fr": ["Grutier", "Échafaudeur", "Électricien de chantier", "Maçon", "Cariste"],
-        "de": ["Kranführer", "Gerüstbauer", "Baustellenelektriker", "Maurer", "Staplerfahrer"]}
-
-L = {   # labels and sentences per language
-    "en": {"name": "Name", "birth": "Date of birth", "employer": "Employer", "job": "Job",
-           "issue": "Date of training", "issue_med": "Date of examination", "expiry": "Valid until",
-           "expiry_med": "Next examination due", "result": "RESULT",
-           "passed": "The participant successfully completed the training and the final test.",
-           "fit": "No health concerns for the job named above.",
-           "no_expiry": "Validity: {years} years from the date of training.",
-           "no_expiry_med": "Next examination: on invitation by the occupational health service.",
-           "prose": "This is to certify that {name}, born on {birth}, successfully completed the training "
-                    "\"{title}\" on {issue}.",
-           "prose_med": "{name}, born on {birth}, was examined on {issue} and found fit for the job "
-                        "of {job}.",
-           "prose_expiry": "This certificate is valid until {expiry}.",
-           "prose_expiry_med": "The next examination is due on {expiry}.",
-           "place": "{city}, {date}", "signature": "Signature and stamp",
-           "issuer": "Example Safety Training Centre", "issuer_med": "Example Occupational Health Centre",
-           "footer": "SPECIMEN - synthetic test document generated for the CertiKeep project, no legal validity",
-           "months": ["January", "February", "March", "April", "May", "June", "July", "August",
-                      "September", "October", "November", "December"], "long": "{d} {m} {y}"},
-    "fr": {"name": "Nom et prénom", "birth": "Date de naissance", "employer": "Employeur", "job": "Poste",
-           "issue": "Date de la formation", "issue_med": "Date de l'examen", "expiry": "Valable jusqu'au",
-           "expiry_med": "Prochain examen", "result": "RÉSULTAT",
-           "passed": "Le stagiaire a suivi la formation avec succès et réussi l'évaluation finale.",
-           "fit": "Apte au poste de travail mentionné ci-dessus.",
-           "no_expiry": "Durée de validité : {years} ans à compter de la date de formation.",
-           "no_expiry_med": "Prochain examen : sur convocation du service de santé au travail.",
-           "prose": "Nous certifions que {name}, né(e) le {birth}, a suivi avec succès la formation "
-                    "« {title} » le {issue}.",
-           "prose_med": "{name}, né(e) le {birth}, a été examiné(e) le {issue} et déclaré(e) apte au poste "
-                        "de {job}.",
-           "prose_expiry": "La présente attestation est valable jusqu'au {expiry}.",
-           "prose_expiry_med": "Le prochain examen est prévu le {expiry}.",
-           "place": "Fait à {city}, le {date}", "signature": "Signature et cachet",
-           "issuer": "Centre de Formation Sécurité Exemple", "issuer_med": "Service de Santé au Travail Exemple",
-           "footer": "SPÉCIMEN - document de test synthétique créé pour le projet CertiKeep, sans valeur légale",
-           "months": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
-                      "septembre", "octobre", "novembre", "décembre"], "long": "{d} {m} {y}"},
-    "de": {"name": "Name, Vorname", "birth": "Geburtsdatum", "employer": "Arbeitgeber", "job": "Tätigkeit",
-           "issue": "Datum der Schulung", "issue_med": "Datum der Untersuchung", "expiry": "Gültig bis",
-           "expiry_med": "Nächste Untersuchung", "result": "ERGEBNIS",
-           "passed": "Die Schulung und die Abschlussprüfung wurden erfolgreich abgeschlossen.",
-           "fit": "Keine gesundheitlichen Bedenken für die genannte Tätigkeit.",
-           "no_expiry": "Gültigkeit: {years} Jahre ab dem Schulungsdatum.",
-           "no_expiry_med": "Nächste Untersuchung: nach Aufforderung durch den Betriebsarzt.",
-           "prose": "Hiermit wird bescheinigt, dass {name}, geboren am {birth}, am {issue} die Schulung "
-                    "„{title}“ erfolgreich abgeschlossen hat.",
-           "prose_med": "{name}, geboren am {birth}, wurde am {issue} untersucht. Für die Tätigkeit als "
-                        "{job} bestehen keine gesundheitlichen Bedenken.",
-           "prose_expiry": "Diese Bescheinigung ist gültig bis {expiry}.",
-           "prose_expiry_med": "Die nächste Untersuchung ist fällig am {expiry}.",
-           "place": "{city}, den {date}", "signature": "Unterschrift und Stempel",
-           "issuer": "Beispiel Sicherheitsschulungszentrum", "issuer_med": "Arbeitsmedizinisches Beispielzentrum",
-           "footer": "MUSTER - synthetisches Testdokument für das Projekt CertiKeep, ohne rechtliche Gültigkeit",
-           "months": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August",
-                      "September", "Oktober", "November", "Dezember"], "long": "{d}. {m} {y}"},
+ISSUERS = {"en": ["Northgate Safety Academy", "Riverside Training Centre", "Atlas Work Safety Ltd"],
+           "fr": ["Centre de Formation Alzette", "Institut Sécurité Moselle", "Formapro Sud"],
+           "de": ["Sicherheitsschule Mosel", "Bildungszentrum Saar-West", "Arbeitsschutz Akademie Trier"]}
+WORDS = {
+    "en": {"certify": "This is to certify that", "born": "born on", "completed": "has successfully completed the training",
+           "fit": "has been examined and found fit for work as", "issue": "Date of training", "expiry": "Valid until",
+           "next": "Next examination", "place": "Issued in", "on": "on", "name": "Name", "type": "Training",
+           "sign": "Trainer", "doctor": "Occupational physician"},
+    "fr": {"certify": "Nous certifions que", "born": "né(e) le", "completed": "a suivi avec succès la formation",
+           "fit": "a été examiné(e) et déclaré(e) apte au poste de", "issue": "Date de formation",
+           "expiry": "Valable jusqu'au", "next": "Prochaine visite", "place": "Fait à", "on": "le", "name": "Nom",
+           "type": "Formation", "sign": "Formateur", "doctor": "Médecin du travail"},
+    "de": {"certify": "Hiermit wird bescheinigt, dass", "born": "geboren am", "completed": "die Schulung erfolgreich abgeschlossen hat",
+           "fit": "untersucht wurde und tauglich ist als", "issue": "Schulungsdatum", "expiry": "Gültig bis",
+           "next": "Nächste Untersuchung", "place": "Ausgestellt in", "on": "am", "name": "Name", "type": "Schulung",
+           "sign": "Ausbilder", "doctor": "Betriebsarzt"},
 }
-
-# Fonts: first one found is used. Pass --font / --hand-font to use others.
-REGULAR_FONTS = ["/System/Library/Fonts/Helvetica.ttc", "/System/Library/Fonts/Supplemental/Arial.ttf",
-                 "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "C:/Windows/Fonts/arial.ttf"]
-BOLD_FONTS = ["/System/Library/Fonts/Supplemental/Arial Bold.ttf",
-              "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/arialbd.ttf"]
-HAND_FONTS = ["/System/Library/Fonts/Supplemental/Bradley Hand Bold.ttf",
-              "/System/Library/Fonts/Supplemental/Chalkboard.ttc", "C:/Windows/Fonts/segoepr.ttf",
-              "/usr/share/fonts/truetype/comic-neue/ComicNeue-Regular.ttf"]
-
-# BG ETEM S271 (07/23) field positions as fractions of the page (x, text baseline y), measured
-# on the form. Only the left part ("Ausbildung") is filled; the right part stays empty except
-# for later instruction dates ("Fortbildung/Unterweisung am:"), which are distractors.
-BGETEM_FIELDS = {
-    "holder_name": (0.034, 0.686), "birth": (0.034, 0.797), "holder_signature": (0.051, 0.925),
-    "frau_herr": (0.303, 0.140), "hersteller": (0.316, 0.353), "typ": (0.423, 0.353),
-    "ort": (0.295, 0.592), "dauer": (0.363, 0.688), "datum": (0.282, 0.918), "ausbilder": (0.389, 0.918),
-}
-BGETEM_INSTRUCTION_DATES = [(0.782, 0.239), (0.782, 0.473), (0.782, 0.708), (0.782, 0.940)]
-FORKLIFT_MAKERS = [("Linde", ["H25", "E20", "T16"]), ("Jungheinrich", ["EFG 216", "ETV 214"]),
-                   ("Still", ["RX 20", "FM-X 14"]), ("Toyota", ["8FBE15", "Traigo 48"])]
+MONTHS = {"en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+                 "November", "December"],
+          "fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
+                 "novembre", "décembre"],
+          "de": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
+                 "November", "Dezember"]}
+JOBS = {"en": "crane operator", "fr": "grutier", "de": "Kranführer"}
 
 
-# --------------------------------------------------------------------------- fonts
-def find_font(candidates: list[str], override: str | None) -> str | None:
-    for path in ([override] if override else []) + candidates:
-        if path and Path(path).exists():
-            return path
-    return None
+# --------------------------------------------------------------------------- helpers
+def font(path: str | Path, size_px: float) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(str(path), int(size_px))
 
 
-class Fonts:
-    def __init__(self, regular: str | None, bold: str | None, hand: str | None):
-        self.regular = find_font(REGULAR_FONTS, regular)
-        if not self.regular:
-            raise SystemExit("No TrueType font found. Pass one with --font /path/to/font.ttf")
-        self.bold = find_font(BOLD_FONTS, bold) or self.regular
-        self.hand = find_font(HAND_FONTS, hand)
-        self._cache: dict = {}
-
-    def get(self, kind: str, size: int) -> ImageFont.FreeTypeFont:
-        path = {"regular": self.regular, "bold": self.bold, "hand": self.hand or self.regular}[kind]
-        if (path, size) not in self._cache:
-            self._cache[(path, size)] = ImageFont.truetype(path, size)
-        return self._cache[(path, size)]
+def rand_date(rng: random.Random, start: date, end: date) -> date:
+    return start + timedelta(days=rng.randint(0, (end - start).days))
 
 
-# --------------------------------------------------------------------------- dates
 def add_years(d: date, years: int) -> date:
     try:
         return d.replace(year=d.year + years)
-    except ValueError:            # 29 February
+    except ValueError:                       # 29 February
         return d.replace(year=d.year + years, day=28)
 
 
-def random_date(rng: random.Random, start: date, end: date, ambiguous: bool) -> date:
-    """A date between start and end; ambiguous=True picks one whose day is <= 12 (03.04 vs 04.03)."""
-    for _ in range(200):
-        d = start + timedelta(days=rng.randrange((end - start).days + 1))
-        if not ambiguous or (d.day <= 12 and d.day != d.month):
-            return d
-    return d
-
-
-def fmt_date(d: date, style: str, lang: str) -> str:
+def fmt_date(d: date, lang: str, rng: random.Random, numeric_only: bool = False) -> str:
+    """A date the way it is written in that language: always day first."""
+    styles = ["dot", "slash", "dash"] if numeric_only else ["dot", "slash", "dash", "words", "words"]
+    style = rng.choice(styles)
     if style == "dot":
         return d.strftime("%d.%m.%Y")
     if style == "slash":
         return d.strftime("%d/%m/%Y")
     if style == "dash":
         return d.strftime("%d-%m-%Y")
-    return L[lang]["long"].format(d=d.day, m=L[lang]["months"][d.month - 1], y=d.year)
+    month = MONTHS[lang][d.month - 1]
+    return {"en": f"{d.day} {month} {d.year}", "fr": f"{d.day} {month} {d.year}",
+            "de": f"{d.day}. {month} {d.year}"}[lang]
 
 
-# --------------------------------------------------------------------------- one document
-@dataclass
-class Doc:
-    file: str
-    template: str            # "table" | "prose" | "bgetem"
-    lang: str
-    ctype: str
-    name: str                # canonical "Given Surname", as in workers.csv
-    printed_name: str
-    birth: date
-    issue: date
-    expiry: date | None      # None: no expiry printed
-    hand: bool
-    notes: list[str] = field(default_factory=list)
-
-    def gt_row(self, seed: int) -> dict:
-        return {"file": self.file, "worker_name": self.name, "certificate_type": self.ctype,
-                "issue_date": self.issue.isoformat(), "expiry_date": self.expiry.isoformat() if self.expiry else "",
-                "readable": "yes",
-                "source": f"synthetic (experiments/synthetic/generate.py, seed {seed}, template {self.template}, {self.lang})",
-                "notes": "; ".join(self.notes)}
+def hand(draw: ImageDraw.ImageDraw, xy, text: str, fnt, rng: random.Random, color=None) -> None:
+    """Write text like a pen: blue/black ink, slight jitter per character."""
+    ink = color or rng.choice([(20, 30, 120), (25, 25, 30), (10, 50, 140)])
+    x, y = xy
+    for ch in text:
+        draw.text((x, y + rng.uniform(-1.5, 1.5)), ch, font=fnt, fill=ink)
+        x += draw.textlength(ch, font=fnt) * rng.uniform(0.97, 1.05)
 
 
-def printed_name(rng: random.Random, given: str, surname: str, notes: list[str]) -> str:
-    style = rng.choice(["given_surname", "SURNAME_given", "SURNAME, Given", "Given SURNAME"])
-    if style != "given_surname":
-        notes.append(f"name printed as '{style}'")
-    return {"given_surname": f"{given} {surname}", "SURNAME_given": f"{surname.upper()} {given}",
-            "SURNAME, Given": f"{surname.upper()}, {given}", "Given SURNAME": f"{given} {surname.upper()}"}[style]
+def text_width(draw, text, fnt) -> float:
+    return draw.textlength(text, font=fnt)
 
 
-def wrap(draw: ImageDraw.ImageDraw, text: str, font, width: int) -> list[str]:
-    lines, line = [], ""
-    for word in text.split():
-        trial = f"{line} {word}".strip()
-        if draw.textlength(trial, font=font) <= width:
-            line = trial
-        else:
-            lines.append(line)
-            line = word
-    return lines + [line]
-
-
-def render_own(doc: Doc, rng: random.Random, fonts: Fonts, extra: dict) -> Image.Image:
-    lang, t = doc.lang, L[doc.lang]
-    med = doc.ctype == "medical_fitness"
-    title = TYPES[doc.ctype][0][lang]
-    style = extra["date_style"]
-    issue_s, birth_s = fmt_date(doc.issue, style, lang), fmt_date(doc.birth, style, lang)
-    expiry_s = fmt_date(doc.expiry, style, lang) if doc.expiry else None
-
-    img = Image.new("RGB", PAGE, "white")
+def footer(img: Image.Image) -> None:
     d = ImageDraw.Draw(img)
-    ink, grey, blue = (25, 25, 25), (110, 110, 110), (25, 45, 120)
-    x0, x1 = 140, PAGE[0] - 140
+    f = font(SANS, 16)
+    d.text((20, img.height - 26), "Synthetic test document - CertiKeep experiment - not a real certificate",
+           font=f, fill=(150, 150, 150))
 
-    d.text((x0, 130), t["issuer_med"] if med else t["issuer"], font=fonts.get("bold", 40), fill=ink)
-    d.text((x0, 190), f"{extra['street']}, {extra['city']}", font=fonts.get("regular", 22), fill=grey)
-    d.line([(x0, 250), (x1, 250)], fill=ink, width=3)
-    y = 310
-    for line in wrap(d, title.upper(), fonts.get("bold", 36), x1 - x0):
-        d.text(((PAGE[0] - d.textlength(line, font=fonts.get("bold", 36))) / 2, y), line,
-               font=fonts.get("bold", 36), fill=ink)
-        y += 50
-    y += 60
 
-    if doc.template == "table":
-        rows = [(t["name"], doc.printed_name)]
-        if extra["birth_shown"]:
-            rows.append((t["birth"], birth_s))
-        rows.append((t["employer"], extra["employer"]))
-        if med:
-            rows.append((t["job"], extra["job"]))
-        rows.append((t["issue_med"] if med else t["issue"], issue_s))
-        if expiry_s:
-            rows.append((t["expiry_med"] if med else t["expiry"], expiry_s))
-        for label, value in rows:
-            d.text((x0, y), f"{label}:", font=fonts.get("regular", 26), fill=grey)
-            if doc.hand:
-                d.text((x0 + 430, y - 12), value, font=fonts.get("hand", 36), fill=blue)
+def person(rng: random.Random) -> tuple[str, date]:
+    name = f"{rng.choice(FIRST)} {rng.choice(LAST)}"
+    birth = rand_date(rng, date(1960, 1, 1), date(2004, 12, 31))
+    return name, birth
+
+
+# --------------------------------------------------------------------------- BG ETEM S271 forms
+def blank_s271() -> Image.Image:
+    png = FORMS / "s271_p2.png"
+    if not png.exists():
+        FORMS.mkdir(parents=True, exist_ok=True)
+        pdf = FORMS / "s271_blank.pdf"
+        if not pdf.exists():
+            urllib.request.urlretrieve(S271_URL, pdf)
+        subprocess.run(["pdftoppm", "-r", str(DPI), "-png", "-f", "2", "-l", "2", "-singlefile", str(pdf),
+                        str(png.with_suffix(""))], check=True)
+    return Image.open(png).convert("RGB")
+
+
+def bgetem_form(rng: random.Random, idx: int) -> tuple[Image.Image, dict]:
+    img = blank_s271()
+    # Leave room around the card so rotations and photos look like paper on a table.
+    canvas = Image.new("RGB", (img.width + 120, img.height + 160), (255, 255, 255))
+    canvas.paste(img, (60, 60))
+    ox, oy = 60, 60
+    d = ImageDraw.Draw(canvas)
+    hf = FONTS / rng.choice(HAND_FONTS)
+    size = rng.uniform(17, 22) * PT
+    fnt = font(hf, size)
+    ink = rng.choice([(20, 30, 120), (25, 25, 30), (10, 50, 140)])
+
+    def at(x_pt, baseline_pt, text, scale=1.0, max_pt=None):
+        """Write on a form line; shrink to fit when the line is max_pt points long."""
+        f = font(hf, size * scale)
+        if max_pt and text_width(d, text, f) > max_pt * PT:
+            f = font(hf, size * scale * max_pt * PT / text_width(d, text, f) * 0.95)
+        hand(d, (ox + x_pt * PT, oy + baseline_pt * PT - f.size * 0.95), text, f, rng, ink)
+
+    name, birth = person(rng)
+    trained = rand_date(rng, date(2019, 1, 1), date(2026, 10, 31))
+    dur_days = rng.choice([1, 2, 3, 5])
+    place = rng.choice(PLACES)
+    maker, model = rng.choice(FORKLIFTS)
+    numeric = lambda dd: fmt_date(dd, "de", rng, numeric_only=True)  # noqa: E731
+    # left column: holder
+    nm_w = text_width(d, name, fnt) / PT
+    at(105 - nm_w / 2, 203, name)
+    b = numeric(birth)
+    at(105 - text_width(d, b, fnt) / PT / 2, 239, b)
+    at(rng.uniform(40, 90), 275, name.split()[0][0] + ". " + name.split()[1], 0.9)       # holder's signature
+    # Ausbildung
+    at(262, 43, name, max_pt=152)
+    at(262, 107, maker, 0.95, max_pt=64)
+    at(350, 107, model, 0.95, max_pt=64)
+    at(245, 178, place, max_pt=168)
+    dur = f"{dur_days} Tage" if dur_days > 1 else "1 Tag"
+    if rng.random() < 0.3 and dur_days > 1:
+        dur = f"{numeric(trained - timedelta(days=dur_days - 1))} - {numeric(trained)}"   # period as distractor
+    at(292, 205, dur, 0.9, max_pt=122)
+    issue_txt = numeric(trained)
+    at(rng.uniform(228, 245), 274, issue_txt)
+    at(rng.uniform(345, 370), 274, rng.choice(["K. Becker", "M. Schuler", "P. Thill", "A. Roth"]), 0.85)
+    notes = ["handwritten (" + hf.stem + ")", f"birth {birth.isoformat()} as distractor"]
+    # Zusatzausbildung (distractor date)
+    if rng.random() < 0.35:
+        extra = rand_date(rng, trained + timedelta(days=30), min(trained + timedelta(days=700), date(2026, 11, 30)))
+        at(470, 43, rng.choice(["Schubmaststapler", "Seitenstapler", "Teleskopstapler"]), 0.9, max_pt=150)
+        at(440, 132, numeric(extra), 0.95)
+        notes.append(f"extra training {extra.isoformat()} as distractor")
+    # Fortbildung/Unterweisung (renewal dates)
+    renewals = []
+    r = trained
+    for baseline in (75, 142, 206, 273):
+        r = r + timedelta(days=rng.randint(330, 400))
+        if r > date(2026, 11, 30) or rng.random() < 0.35:
+            break
+        renewals.append(r)
+        at(rng.uniform(660, 690), baseline, numeric(r), 0.95)
+    if renewals:
+        notes.append("refresher dates " + ", ".join(x.isoformat() for x in renewals))
+    footer(canvas)
+    truth = {"file": f"bgetem_{idx:03d}.jpg", "worker_name": name, "certificate_type": "forklift",
+             "issue_date": trained.isoformat(), "expiry_date": "",
+             "renewal_date": renewals[-1].isoformat() if renewals else "", "readable": "yes",
+             "source": "synthetic: official blank form BG ETEM S271 (07/23) filled by script",
+             "kind": "bgetem_form", "language": "de", "layout": "s271", "handwritten_dates": "yes",
+             "notes": "; ".join(notes) + "; no expiry field on this form"}
+    return canvas, truth
+
+
+# --------------------------------------------------------------------------- printed templates
+def cert_template(rng: random.Random, idx: int) -> tuple[Image.Image, dict]:
+    lang = rng.choice(["en", "fr", "de"])
+    ctype = rng.choice(list(TYPES))
+    layout = rng.choice(["classic", "table", "card"])
+    w = WORDS[lang]
+    name, birth = person(rng)
+    issue = rand_date(rng, date(2018, 1, 1), date(2026, 11, 30))
+    years = rng.choice(TYPES[ctype]["years"])
+    has_expiry = rng.random() > 0.15
+    expiry = add_years(issue, years) if has_expiry else None
+    handwritten = rng.random() < 0.25
+    signed = issue + timedelta(days=rng.randint(0, 20))
+    issuer = rng.choice(ISSUERS[lang])
+    title = TYPES[ctype][lang]
+    hf = FONTS / rng.choice(HAND_FONTS)
+
+    landscape = layout == "card" or (layout == "classic" and rng.random() < 0.4)
+    W, H = (2339, 1654) if landscape else (1654, 2339)
+    img = Image.new("RGB", (W, H), (255, 255, 255))
+    d = ImageDraw.Draw(img)
+    accent = rng.choice([(20, 60, 120), (120, 30, 30), (20, 100, 60), (60, 60, 60)])
+    issue_txt = fmt_date(issue, lang, rng, numeric_only=handwritten)
+    expiry_txt = fmt_date(expiry, lang, rng, numeric_only=handwritten) if expiry else ""
+    birth_txt = fmt_date(birth, lang, rng)
+    signed_txt = fmt_date(signed, lang, rng)
+    medical = ctype == "medical_fitness"
+    expiry_label = w["next"] if medical else w["expiry"]
+
+    def value(x, y, txt, size, bold=False):
+        """Print a date value, or write it by hand if this document has handwritten dates."""
+        if handwritten:
+            hand(d, (x, y - size * 0.15), txt, font(hf, size * 1.35), rng)
+        else:
+            d.text((x, y), txt, font=font(SANS_BOLD if bold else SANS, size), fill=(20, 20, 20))
+
+    if layout == "classic":
+        d.rectangle([40, 40, W - 40, H - 40], outline=accent, width=10)
+        d.rectangle([62, 62, W - 62, H - 62], outline=accent, width=2)
+        y = 150
+        d.text((W / 2, y), issuer, font=font(SANS_BOLD, 46), fill=accent, anchor="mm")
+        y += 150
+        d.text((W / 2, y), title.upper(), font=font(SERIF_BOLD, 84 if not landscape else 90), fill=(20, 20, 20),
+               anchor="mm")
+        y += 170
+        d.text((W / 2, y), w["certify"], font=font(SERIF, 46), fill=(40, 40, 40), anchor="mm")
+        y += 120
+        d.text((W / 2, y), name, font=font(SERIF_BOLD, 80), fill=(10, 10, 10), anchor="mm")
+        y += 95
+        d.text((W / 2, y), f"{w['born']} {birth_txt}", font=font(SERIF, 38), fill=(60, 60, 60), anchor="mm")
+        y += 110
+        line = f"{w['fit']} {JOBS[lang]}" if medical else w["completed"]
+        d.text((W / 2, y), line, font=font(SERIF, 44), fill=(40, 40, 40), anchor="mm")
+        y += 70
+        if not medical:
+            d.text((W / 2, y), f"« {title} »" if lang == "fr" else f"“{title}”", font=font(SERIF, 44),
+                   fill=(40, 40, 40), anchor="mm")
+        y += 140
+        lx = W / 2 - 520
+        d.text((lx, y), f"{w['issue']}:", font=font(SANS, 42), fill=(40, 40, 40))
+        value(lx + 520, y, issue_txt, 42, bold=True)
+        if expiry:
+            y += 80
+            d.text((lx, y), f"{expiry_label}:", font=font(SANS, 42), fill=(40, 40, 40))
+            value(lx + 520, y, expiry_txt, 42, bold=True)
+        sy = H - 300
+        d.text((140, sy), f"{w['place']} {rng.choice(PLACES)}, {w['on']} {signed_txt}", font=font(SANS, 36),
+               fill=(60, 60, 60))
+        d.line([W - 700, sy + 60, W - 160, sy + 60], fill=(80, 80, 80), width=2)
+        d.text((W - 700, sy + 72), w["doctor"] if medical else w["sign"], font=font(SANS, 30), fill=(90, 90, 90))
+        hand(d, (W - 660, sy - 40), rng.choice(LAST), font(FONTS / rng.choice(HAND_FONTS), 80), rng)
+    elif layout == "table":
+        d.rectangle([0, 0, W, 190], fill=accent)
+        d.text((80, 95), issuer, font=font(SANS_BOLD, 52), fill=(255, 255, 255), anchor="lm")
+        d.text((80, 300), title, font=font(SANS_BOLD, 72), fill=(20, 20, 20))
+        rows = [(w["name"], name, False), (w["born"].capitalize(), birth_txt, False), (w["type"], title, False),
+                (w["issue"], issue_txt, True)]
+        if expiry:
+            rows.append((expiry_label, expiry_txt, True))
+        rows.append((w["place"], f"{rng.choice(PLACES)}, {signed_txt}", False))
+        y = 480
+        for label, val, is_date in rows:
+            d.rectangle([80, y, W - 80, y + 110], outline=(150, 150, 150), width=2)
+            d.line([620, y, 620, y + 110], fill=(150, 150, 150), width=2)
+            d.text((110, y + 35), label, font=font(SANS, 40), fill=(70, 70, 70))
+            if is_date:
+                value(650, y + 32, val, 44, bold=True)
             else:
-                d.text((x0 + 430, y), value, font=fonts.get("bold", 26), fill=ink)
-            d.line([(x0 + 430, y + 38), (x1, y + 38)], fill=(200, 200, 200), width=2)
-            y += 75
-        y += 30
-        d.text((x0, y), t["result"], font=fonts.get("bold", 24), fill=ink)
-        y += 45
-        box_top = y
-        text = t["fit"] if med else t["passed"]
-        if not expiry_s:
-            text += " " + (t["no_expiry_med"] if med else t["no_expiry"].format(years=extra["years"]))
-        y += 25
-        for line in wrap(d, text, fonts.get("regular", 26), x1 - x0 - 50):
-            d.text((x0 + 25, y), line, font=fonts.get("regular", 26), fill=ink)
-            y += 40
-        d.rounded_rectangle([(x0, box_top), (x1, y + 20)], radius=12, outline=(200, 200, 200), width=2)
-        y += 80
-    else:
-        sentence = (t["prose_med"] if med else t["prose"]).format(
-            name=doc.printed_name, birth=birth_s, title=title, issue=issue_s, job=extra["job"])
-        if expiry_s:
-            sentence += " " + (t["prose_expiry_med"] if med else t["prose_expiry"]).format(expiry=expiry_s)
-        else:
-            sentence += " " + (t["no_expiry_med"] if med else t["no_expiry"].format(years=extra["years"]))
-        for line in wrap(d, sentence, fonts.get("regular", 30), x1 - x0):
-            d.text((x0, y), line, font=fonts.get("regular", 30), fill=ink)
-            y += 50
-        y += 80
-
-    signed = fmt_date(extra["signed"], style, lang)
-    d.text((x0, y), t["place"].format(city=extra["city"], date=signed), font=fonts.get("regular", 26), fill=ink)
-    d.line([(x1 - 420, y + 140), (x1, y + 140)], fill=ink, width=2)
-    d.text((x1 - 420, y + 150), extra["signer"], font=fonts.get("hand", 30), fill=blue)
-    d.text((x1 - 420, y + 195), t["signature"], font=fonts.get("regular", 20), fill=grey)
-    d.text((x0, PAGE[1] - 110), t["footer"], font=fonts.get("regular", 18), fill=grey)
-    return img
+                d.text((650, y + 32), val, font=font(SANS_BOLD, 44), fill=(20, 20, 20))
+            y += 110
+        hand(d, (W - 700, y + 140), rng.choice(LAST), font(FONTS / rng.choice(HAND_FONTS), 80), rng)
+        d.text((W - 700, y + 260), w["doctor"] if medical else w["sign"], font=font(SANS, 30), fill=(90, 90, 90))
+    else:  # wallet card printed in the middle of a landscape page, as when a card is scanned on A4
+        cx, cy, cw, ch = 520, 380, 1300, 820
+        d.rounded_rectangle([cx, cy, cx + cw, cy + ch], radius=40, outline=accent, width=6, fill=(250, 250, 245))
+        d.rectangle([cx + 6, cy + 6, cx + cw - 6, cy + 130], fill=accent)
+        d.text((cx + 40, cy + 68), issuer, font=font(SANS_BOLD, 44), fill=(255, 255, 255), anchor="lm")
+        d.rectangle([cx + 50, cy + 180, cx + 330, cy + 540], outline=(160, 160, 160), width=3)
+        d.text((cx + 190, cy + 360), "PHOTO", font=font(SANS, 34), fill=(180, 180, 180), anchor="mm")
+        tx = cx + 380
+        d.text((tx, cy + 170), title, font=font(SANS_BOLD, 50), fill=(20, 20, 20))
+        d.text((tx, cy + 260), name.upper(), font=font(SANS_BOLD, 54), fill=(10, 10, 10))
+        d.text((tx, cy + 340), f"{w['born']} {birth_txt}", font=font(SANS, 34), fill=(60, 60, 60))
+        d.text((tx, cy + 430), f"{w['issue']}:", font=font(SANS, 36), fill=(60, 60, 60))
+        value(tx + 400, cy + 430, issue_txt, 38, bold=True)
+        if expiry:
+            d.text((tx, cy + 500), f"{expiry_label}:", font=font(SANS, 36), fill=(60, 60, 60))
+            value(tx + 400, cy + 500, expiry_txt, 38, bold=True)
+        d.text((tx, cy + 640), f"N° {rng.randint(100000, 999999)}", font=font(SANS, 32), fill=(90, 90, 90))
+    footer(img)
+    notes = [f"{lang.upper()} {layout}", f"birth {birth.isoformat()} and signing {signed.isoformat()} as distractors"]
+    if not expiry:
+        notes.append("no expiry printed - correct answer is empty")
+    truth = {"file": f"cert_{idx:03d}.jpg", "worker_name": name, "certificate_type": ctype,
+             "issue_date": issue.isoformat(), "expiry_date": expiry.isoformat() if expiry else "",
+             "renewal_date": "", "readable": "yes", "source": "synthetic: CertiKeep template filled by script",
+             "kind": "template", "language": lang, "layout": layout,
+             "handwritten_dates": "yes" if handwritten else "no", "notes": "; ".join(notes)}
+    return img, truth
 
 
-def render_bgetem(doc: Doc, rng: random.Random, fonts: Fonts, blank: Image.Image, extra: dict) -> Image.Image:
-    img = blank.copy()
-    d = ImageDraw.Draw(img)
-    w, h = img.size
-    size = int(h * 0.042)
-    hand, blue = fonts.get("hand", size), (25, 40, 110)
-
-    def put(pos, text):
-        x, y = pos
-        d.text((x * w + rng.randint(-4, 4), y * h - size + rng.randint(-3, 2)), text, font=hand, fill=blue)
-
-    maker, models = extra["maker"]
-    values = {"holder_name": doc.printed_name, "birth": doc.birth.strftime("%d.%m.%Y"),
-              "holder_signature": doc.name.split()[-1], "frau_herr": doc.printed_name,
-              "hersteller": maker, "typ": rng.choice(models), "ort": extra["city"],
-              "dauer": (lambda n: f"{n} Tag" if n == 1 else f"{n} Tage")(rng.choice([1, 2, 3, 5])), "datum": doc.issue.strftime("%d.%m.%Y"),
-              "ausbilder": extra["signer"].split()[-1]}
-    for key, text in values.items():
-        put(BGETEM_FIELDS[key], text)
-    for pos, when in zip(BGETEM_INSTRUCTION_DATES, extra["instructions"]):
-        put(pos, when.strftime("%d.%m.%Y"))
-    return img
+# --------------------------------------------------------------------------- defects
+def stamp(img: Image.Image, rng: random.Random) -> Image.Image:
+    """Round ink stamp, half transparent, placed over the middle-lower part where dates and names are."""
+    over = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(over)
+    r = int(min(img.size) * rng.uniform(0.10, 0.16))
+    cx = int(img.width * rng.uniform(0.3, 0.7))
+    cy = int(img.height * rng.uniform(0.45, 0.8))
+    col = rng.choice([(180, 30, 40), (30, 50, 160), (90, 30, 140)])
+    a = rng.randint(120, 190)
+    for k in (0, int(r * 0.12)):
+        d.ellipse([cx - r + k, cy - r + k, cx + r - k, cy + r - k], outline=col + (a,), width=max(4, r // 18))
+    d.text((cx, cy), rng.choice(["GEPRÜFT", "APPROVED", "VALIDÉ", "ORIGINAL"]), font=font(SANS_BOLD, r * 0.32),
+           fill=col + (a,), anchor="mm")
+    over = over.rotate(rng.uniform(-30, 30), center=(cx, cy))
+    return Image.alpha_composite(img.convert("RGBA"), over).convert("RGB")
 
 
-def load_bgetem_blank(path: Path, page: int) -> Image.Image | None:
-    if not path.exists():
-        return None
-    if not shutil.which("pdftoppm"):
-        raise SystemExit("pdftoppm (poppler) is needed to read the BG ETEM form; install poppler or drop the form")
-    with tempfile.TemporaryDirectory() as tmp:
-        out = Path(tmp) / "blank"
-        subprocess.run(["pdftoppm", "-r", "200", "-png", "-singlefile", "-f", str(page), "-l", str(page),
-                        str(path), str(out)],
-                       check=True)
-        return Image.open(out.with_suffix(".png")).convert("RGB")
+def glare(img: Image.Image, rng: random.Random) -> Image.Image:
+    """A bright elliptical highlight, like a lamp reflected on glossy paper."""
+    arr = np.asarray(img).astype(np.float32)
+    h, w = arr.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    cx, cy = rng.uniform(0.25, 0.75) * w, rng.uniform(0.3, 0.7) * h
+    sx, sy = rng.uniform(0.08, 0.2) * w, rng.uniform(0.06, 0.15) * h
+    g = np.exp(-(((xx - cx) / sx) ** 2 + ((yy - cy) / sy) ** 2))[..., None]
+    arr = arr + (255 - arr) * g * rng.uniform(0.75, 0.95)
+    return Image.fromarray(arr.clip(0, 255).astype(np.uint8))
 
 
-# --------------------------------------------------------------------------- ground truth / workers
-def read_gt(path: Path = GROUND_TRUTH) -> list[dict]:
-    with path.open(newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+def augraphy_aug(img: Image.Image, name: str) -> Image.Image:
+    import augraphy as ag
+    aug = {"shadow": lambda: ag.ShadowCast(shadow_side="random", shadow_opacity_range=(0.4, 0.7), p=1),
+           # BadPhotoCopy crashes inside numba for some random settings; DirtyDrum = photocopier drum streaks.
+           "photocopy": lambda: ag.DirtyDrum(p=1),
+           "lighting": lambda: ag.LightingGradient(p=1)}[name]()
+    arr = np.asarray(img)[..., ::-1].copy()            # RGB -> BGR for Augraphy/OpenCV
+    try:
+        out = aug(arr)
+    except Exception:                                  # noqa: BLE001 - fall back to plain paper noise
+        out = ag.NoiseTexturize(p=1)(arr)
+    if isinstance(out, tuple):
+        out = out[0]
+    if out.ndim == 2:
+        out = np.stack([out] * 3, axis=-1)
+    return Image.fromarray(np.ascontiguousarray(out[..., ::-1]))
 
 
-def drop_gt_rows(drop, path: Path = GROUND_TRUTH) -> None:
-    """Remove the rows whose file name matches drop(file). Other lines are kept byte for byte."""
-    lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
-    path.write_text("".join(lines[:1] + [ln for ln in lines[1:] if not drop(ln.split(",", 1)[0])]),
-                    encoding="utf-8")
-
-
-def append_gt_rows(rows: list[dict], path: Path = GROUND_TRUTH) -> None:
-    text = path.read_text(encoding="utf-8")
-    with path.open("a", newline="", encoding="utf-8") as f:
-        if text and not text.endswith("\n"):
-            f.write("\n")
-        csv.DictWriter(f, fieldnames=GT_COLUMNS, extrasaction="ignore", lineterminator="\n").writerows(rows)
-
-
-def update_workers(pool: list[str], previous: list[str]) -> None:
-    with WORKERS.open(newline="", encoding="utf-8") as f:
-        names = [r["worker_name"] for r in csv.DictReader(f) if r.get("worker_name")]
-    kept = [n for n in names if n not in previous]
-    names = kept + [n for n in pool if n not in kept]
-    with WORKERS.open("w", newline="", encoding="utf-8") as f:
-        f.write("worker_name\n" + "".join(f"{n}\n" for n in names))
-
-
-def clean_previous_run() -> list[str]:
-    """Remove synth_* scans and ground-truth rows; return the worker names the last run added."""
-    for p in SCANS.glob(f"{PREFIX}*"):
-        p.unlink()
-    drop_gt_rows(lambda file: file.startswith(PREFIX))
-    if LAST_RUN.exists():
-        return json.loads(LAST_RUN.read_text(encoding="utf-8")).get("worker_pool", [])
-    return []
+def apply_defects(img: Image.Image, rng: random.Random) -> tuple[Image.Image, list[str], int]:
+    """Return damaged image, the list of defects and the JPEG quality to save with."""
+    pool = ["blur", "rotation", "shadow", "glare", "low_resolution", "stamp", "jpeg", "photocopy"]
+    n = 0 if rng.random() < 0.15 else rng.choice([1, 1, 2, 2, 3])
+    chosen = rng.sample(pool, n)
+    quality = 90
+    order = ["stamp", "photocopy", "shadow", "glare", "blur", "low_resolution", "rotation", "jpeg"]
+    applied = []
+    for name in sorted(chosen, key=order.index):
+        if name == "stamp":
+            img = stamp(img, rng)
+        elif name == "photocopy":
+            img = augraphy_aug(img, "photocopy")
+        elif name == "shadow":
+            img = augraphy_aug(img, "shadow")
+        elif name == "glare":
+            img = glare(img, rng)
+        elif name == "blur":
+            img = img.filter(ImageFilter.GaussianBlur(rng.uniform(1.5, 3.5)))
+        elif name == "low_resolution":
+            f = rng.uniform(0.25, 0.4)                 # 200 dpi -> 50-80 dpi
+            small = img.resize((int(img.width * f), int(img.height * f)), Image.BILINEAR)
+            img = small
+        elif name == "rotation":
+            kind = rng.choice(["skew", "skew", "90", "180"])
+            if kind == "skew":
+                img = img.rotate(rng.uniform(-6, 6), expand=True, fillcolor=(60, 60, 65), resample=Image.BICUBIC)
+            else:
+                img = img.rotate(int(kind) * rng.choice([1, -1]) if kind == "90" else 180, expand=True)
+            name = f"rotation_{kind}"
+        elif name == "jpeg":
+            quality = rng.randint(12, 25)
+        applied.append(name)
+    return img, applied, quality
 
 
 # --------------------------------------------------------------------------- main
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--count", type=int, default=120, help="number of documents (default 120)")
+    ap.add_argument("--count-forms", type=int, default=60)
+    ap.add_argument("--count-templates", type=int, default=70)
     ap.add_argument("--seed", type=int, default=2026)
-    ap.add_argument("--pool", type=int, default=20, help="size of the fake company's worker list (default 20)")
-    ap.add_argument("--bgetem-share", type=float, default=0.2,
-                    help="share of documents on the BG ETEM form, if the blank form is present (default 0.2)")
-    ap.add_argument("--hand-share", type=float, default=0.4,
-                    help="share of table-layout documents with handwriting-style values (default 0.4)")
-    ap.add_argument("--bgetem-form", default=str(BGETEM_BLANK), help="blank BG ETEM S271 PDF")
-    ap.add_argument("--bgetem-page", type=int, default=2,
-                    help="page of that PDF with the 'Ausbildung' side (default 2; page 1 is the cover)")
-    ap.add_argument("--font", help="regular TrueType font")
-    ap.add_argument("--bold-font", help="bold TrueType font")
-    ap.add_argument("--hand-font", help="handwriting-style TrueType font")
     args = ap.parse_args()
-
-    rng = random.Random(args.seed)
-    Faker.seed(args.seed)
-    fakers = {lang: Faker(loc) for lang, loc in LOCALES.items()}
-    fonts = Fonts(args.font, args.bold_font, args.hand_font)
-    if not fonts.hand:
-        print("warning: no handwriting font found (--hand-font); handwriting-style values use the regular font")
-    blank = load_bgetem_blank(Path(args.bgetem_form), args.bgetem_page)
-    if blank is None:
-        print(f"note: {args.bgetem_form} not found, so no BG ETEM forms are generated (see experiments/README.md)")
-
-    previous_pool = clean_previous_run()
-
-    # The fake company: a fixed list of workers. ~10% of documents name someone outside it.
-    pool, people = [], {}
-    while len(pool) < args.pool:
-        lang = rng.choice(list(LOCALES))
-        given, surname = fakers[lang].first_name(), fakers[lang].last_name()
-        name = f"{given} {surname}"
-        if name not in people:
-            pool.append(name)
-            people[name] = (given, surname, lang)
-
-    rows, docs = [], []
-    for i in range(1, args.count + 1):
-        notes: list[str] = []
-        if rng.random() < 0.1:
-            lang = rng.choice(list(LOCALES))
-            given, surname = fakers[lang].first_name(), fakers[lang].last_name()
-            notes.append("worker not in workers.csv")
-        else:
-            given, surname, lang = people[rng.choice(pool)]
-        name = f"{given} {surname}"
-        lang = lang if rng.random() < 0.7 else rng.choice(list(LOCALES))   # mostly the worker's language
-        use_bgetem = blank is not None and rng.random() < args.bgetem_share
-        ctype = "forklift" if use_bgetem else rng.choice(list(TYPES))
-        ambiguous = rng.random() < 0.4
-        if ambiguous:
-            notes.append("day <= 12 dates")
-        birth = random_date(rng, date(1962, 1, 1), date(2004, 12, 31), ambiguous=False)
-        issue = random_date(rng, TODAY - timedelta(days=4 * 365), TODAY - timedelta(days=5), ambiguous)
-        years = rng.choice(TYPES[ctype][1]) if ctype in TYPES else 0
-        no_expiry = use_bgetem or rng.random() < 0.12
-        expiry = None if no_expiry else add_years(issue, years)
-        if no_expiry:
-            notes.append("no expiry date printed" + ("" if use_bgetem else f" (validity {years} years in text)"))
-        template = "bgetem" if use_bgetem else rng.choice(["table", "prose"])
-        hand = use_bgetem or (template == "table" and rng.random() < args.hand_share)
-        if hand:
-            notes.append("handwriting-style values")
-        shown = printed_name(rng, given, surname, notes)
-        file = f"{PREFIX}{i:03d}_{ctype}_{'de' if use_bgetem else lang}.png"
-        doc = Doc(file, template, "de" if use_bgetem else lang, ctype, name, shown, birth, issue, expiry,
-                  hand, notes)
-
-        signer = fakers[lang].name()
-        if use_bgetem:
-            instructions = sorted({add_years(issue, k) for k in range(1, 4) if add_years(issue, k) < TODAY})
-            if instructions:
-                notes.append("later instruction dates as distractors")
-            notes.append("birth date as distractor")
-            img = render_bgetem(doc, rng, fonts, blank, {"maker": rng.choice(FORKLIFT_MAKERS),
-                                                         "city": fakers["de"].city(), "signer": signer,
-                                                         "instructions": instructions})
-        else:
-            birth_shown = template == "prose" or rng.random() < 0.6
-            if birth_shown:
-                notes.append("birth date as distractor")
-            signed = issue + timedelta(days=rng.choice([0, 0, 1, 2, 3, 7]))
-            if signed != issue:
-                notes.append("signing date differs from issue date")
-            job = rng.choice(JOBS[lang])
-            if ctype == "medical_fitness":
-                notes.append(f"job '{job}' printed (not the certificate type)")
-            img = render_own(doc, rng, fonts, {
-                "date_style": rng.choice(["dot", "slash", "dash", "long"]), "birth_shown": birth_shown,
-                "employer": fakers[lang].company(), "job": job, "city": fakers[lang].city(),
-                "street": fakers[lang].street_address(), "signed": min(signed, TODAY), "signer": signer,
-                "years": years})
-        img.save(SCANS / file)
-        rows.append(doc.gt_row(args.seed))
-        docs.append(doc)
-
-    append_gt_rows(rows)
-    update_workers(pool, previous_pool)
-    LAST_RUN.write_text(json.dumps({"seed": args.seed, "count": args.count, "worker_pool": pool,
-                                    "bgetem": blank is not None, "files": [d.file for d in docs]},
-                                   indent=2, ensure_ascii=False), encoding="utf-8")
-    by_type: dict[str, int] = {}
-    for doc in docs:
-        by_type[doc.ctype] = by_type.get(doc.ctype, 0) + 1
-    print(f"Wrote {len(docs)} documents to {SCANS} (seed {args.seed}): "
-          + ", ".join(f"{k} {v}" for k, v in sorted(by_type.items())))
-    print(f"Added {len(rows)} rows to {GROUND_TRUTH.name} and {len(pool)} workers to {WORKERS.name}.")
+    OUT.mkdir(parents=True, exist_ok=True)
+    rows = []
+    jobs = [("form", i) for i in range(1, args.count_forms + 1)] + \
+           [("cert", i) for i in range(1, args.count_templates + 1)]
+    for kind, i in jobs:
+        # One generator per document: changing one document never changes the others.
+        rng = random.Random(f"{args.seed}-{kind}-{i}")
+        np.random.seed(rng.randint(0, 2**31 - 1))
+        random.seed(rng.randint(0, 2**31 - 1))         # Augraphy uses the global generators
+        img, truth = bgetem_form(rng, i) if kind == "form" else cert_template(rng, i)
+        img, defects, quality = apply_defects(img, rng)
+        truth["defects"] = " ".join(defects) or "none"
+        img.save(OUT / truth["file"], quality=quality)
+        rows.append(truth)
+        print(f"{truth['file']}: {truth['certificate_type']}, defects={truth['defects']}")
+    with GROUND_TRUTH.open("w", newline="", encoding="utf-8") as fh:
+        wr = csv.DictWriter(fh, fieldnames=COLUMNS)
+        wr.writeheader()
+        wr.writerows(rows)
+    print(f"{len(rows)} documents -> {OUT.relative_to(HERE.parents[1])}, ground truth -> "
+          f"{GROUND_TRUTH.relative_to(HERE.parents[1])}")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

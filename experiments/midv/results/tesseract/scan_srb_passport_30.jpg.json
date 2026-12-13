@@ -1,0 +1,27 @@
+{
+  "file": "scan_srb_passport_30.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 27.9,
+  "ocr_word_count": 52,
+  "latency_s": 4.7,
+  "raw": "Sete Ge: se\n\nShe hu te See a ER ARD eg\n\n: = Sn Er : na DR\n\nRa en sr\n\nee a. sd [nee Se . se\n\nBR\nBee ee ee ae ee\n| © oe, oe | > =—= + =F = =. ~©«.\ni ee ee à |. og\n"
+}

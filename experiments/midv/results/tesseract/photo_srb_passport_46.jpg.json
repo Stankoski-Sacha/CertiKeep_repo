@@ -1,0 +1,27 @@
+{
+  "file": "photo_srb_passport_46.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 39.5,
+  "ocr_word_count": 105,
+  "latency_s": 4.87,
+  "raw": "A 44\n> a t\n\\\nÀ\nke REPARIERT N USE ra 2\nORT Bo Le ye |\nSe ou |\npe te\nne ea |. ı\njig | eH D 2 mr eeLoR Rs ae ae |\nA ON TER RN\n> ds | SES ee ne u DANSE ee PP WED A)\nee . MUPRSE SR AN RT zu) |\n2 ” ee ie | un ee |\n4 m 700 FEELS igi \\\n4 ro ee nest 00<62 |\ni en «sANJA n998616h 8\" )\n4 2 we\nba a\n4 à ++ M ' #\na | | 8, = oT\n"
+}

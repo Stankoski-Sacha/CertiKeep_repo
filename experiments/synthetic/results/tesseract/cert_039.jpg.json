@@ -1,0 +1,27 @@
+{
+  "file": "cert_039.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "first_aid",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": "2028-04-24",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 95.0,
+  "ocr_word_count": 25,
+  "latency_s": 0.74,
+  "raw": "Atlas Work Safety Ltd\nFirst Aid Certificate\nFELIX SCHNEIDER\nborn on 30 December 1973\nDate of training: 24 April 2025\nValid until: 24/04/2028\nN° 513920\n"
+}

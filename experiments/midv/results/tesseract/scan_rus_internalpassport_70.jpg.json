@@ -1,0 +1,27 @@
+{
+  "file": "scan_rus_internalpassport_70.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 48.9,
+  "ocr_word_count": 17,
+  "latency_s": 3.89,
+  "raw": "ni  SYEKOB cs ie\ned BCECNAB 4\n= m MYK. = 24.10.1984 =\nees Mere Pr. YENABUHCK\n"
+}

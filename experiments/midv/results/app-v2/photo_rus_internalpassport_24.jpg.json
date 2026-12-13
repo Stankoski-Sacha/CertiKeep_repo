@@ -1,0 +1,26 @@
+{
+  "file": "photo_rus_internalpassport_24.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "ШИШЛОВ СТАНИСЛАВ ПАНКРАТИЕВИЧ",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "latency_s": 1.72,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"ШИШЛОВ СТАНИСЛАВ ПАНКРАТИЕВИЧ\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": null,\n    \"confidence\": \"low\"\n  },\n  \"expiry_date\": {\n    \"value\": null,\n    \"confidence\": \"low\"\n  },\n  \"notes\": \"The document is an identity document (passport or ID card), not a worker training or fitness certificate.\"\n}"
+}

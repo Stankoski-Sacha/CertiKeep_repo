@@ -1,0 +1,27 @@
+{
+  "file": "photo_alb_id_81.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 46.7,
+  "ocr_word_count": 86,
+  "latency_s": 3.96,
+  "raw": "mbremridsurrarne 1\n2 Brozi |\n2 “ einrögwen name\nWW Betim\n‘ ee. À ‘ WS pias nawonaliy écraser ward no\n. > - Shqiptare/Albanian 153668777 = |\n7 2 + Roma place at Birth +\nEr à Vlorë, ALB :\n‘ ‘ ied dite dt borch Eu sex % 4\n> : 31-03-1054 M Ce\nPs | a & = Gate © Mshimitiéate of issue GS Skate of expires \\\ncies 04-03-2017 04-03-2027 |\nRS soe dorer Ieshwew/auchority Ht. Pervonaiperteiad inn ;\na MPB F403315760\n"
+}

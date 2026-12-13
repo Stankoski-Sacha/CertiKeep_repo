@@ -1,0 +1,27 @@
+{
+  "file": "scan_lva_passport_30.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 38.3,
+  "ocr_word_count": 59,
+  "latency_s": 3.71,
+  "raw": "P LA Us S\n| KUNDZINS à =. = # y oF a\nJS 4 a Se\ni ee & i ro ee 5 On’ Sex Sen Fe. 3 = en =\nEd LATVIJAS 184 vim Me |\nwis 30.03.1989. 300389-17707 Pa\nRe Vins ans Pants Malers su “cho titulaire: Ah = 1\nP<LVAKUNDZINS<<ANDREJ S<<<<<<K<ccccceeccc: fee\nLV44649351LVA8903303M2204064300389<17 { 7<<16\n"
+}

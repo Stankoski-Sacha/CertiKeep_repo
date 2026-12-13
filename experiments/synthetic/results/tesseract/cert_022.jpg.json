@@ -1,0 +1,27 @@
+{
+  "file": "cert_022.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Mehmet Peeters",
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "scaffolding",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2022-02-12",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2025-01-23",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 93.8,
+  "ocr_word_count": 33,
+  "latency_s": 0.89,
+  "raw": "Atlas Work Safety Ltd\nScaffolding Inspection\nName Mehmet Peeters\nBorn on 27 July 2000\nTraining Scaffolding Inspection\nDate of training 23 January 2022\nValid until 23/01/2025\nissued in Thionville, 12 February 2022\nMeyer\n"
+}

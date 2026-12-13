@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_026.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 76.2,
+  "ocr_word_count": 133,
+  "latency_s": 2.29,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\n8 « b\nà Frau/Herr. Fahrzeug:\nz istals Gabelstaplerfahrer(in) nachden Vorgaben des DGUV\n& Grundsatzes 308-001 „Ausbildung und Beauftragung derFahrer\nI von Flurforderzeugen mit Fahrersitz und Fahrerstand“ ausgebildet Anbaugerat /Anhanger: _\n2 und mit der bestimmungsgemäßen Bedienung des Gabelstaplers au =\n” Datum Stempel und Unterschrift\na\nBetriebsbereich:\n5 “ere Crown yp, ÆC_S200\n2\n2\nci Hersteller: Typ: 22 OS. 202 0\n8 ———n es Datum\n8 Datum Ausbilder am: ll\nvertraut gemacht worden, Datum Stempel und Unterschrift\non: DAO DY ths «en\n\\ Fahrzeug:\nD\nNina Leclerc atnpno2-1hoe m 03/01/2023\nVor- und Zuname dijew Datum) PR _______ SE\n-0 = Betriebsbereich:\nGeburtsdatum\n10.12.2019 À, Roth am: 01.02.2024\nUnterschriftdes Inhabers Datum Ausbilder Datum Ausbilder Datum Stempelund Unterschrift\n>YNiNetic test document - Cer Keep exper ment - not a eal certificate\n"
+}

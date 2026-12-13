@@ -1,0 +1,27 @@
+{
+  "file": "cert_049.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 42.8,
+  "ocr_word_count": 39,
+  "latency_s": 1.44,
+  "raw": "Japligsny\nTUE M 2202 Judy 'z we ‘Bınoqwanag ul JleIsaßsny\nce0z zieN “VT :sıq Bnind\n2202 ZIeN “VT ‘:unyepsfuninyos\n«BUNNUPSSHAHOUIS DIS,\nyey usssofy>sagge Yotels[ojiea SUNNUDS sip\n796T'60°07 We u210q08\nA3P301YIS qnyer\nssep ‘YSTULayosaq PALM NULISIH\nONNINHOSSLIYHHAAIHDIS OOS\nIsaM-IeeS wniuszsBunplig\n"
+}

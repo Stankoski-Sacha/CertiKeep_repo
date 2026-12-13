@@ -1,0 +1,27 @@
+{
+  "file": "scan_lva_passport_50.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 39.0,
+  "ocr_word_count": 105,
+  "latency_s": 5.01,
+  "raw": "SR Coke ee ee 3 oe\nPCS pa Ne cite | ae ee\nPASSPORT Tipe Type Type: Valtshod/Cède oFlnuing State Code du pays Pines tt. /Passport No. Panseportl kos OD oe oo\nPASSEPORT P LVA LV6655891 7222 |\nVILKS MB |\n~— JEVGENEIS um à nmutngfhiéigee Taie | 5 Orlane Sex Tene: ao oe =\na LATVIJAS 182 vim Tal\nk ; 4 re WH, 15.09.1990.  150990-16829 | ER\nei ds homes me, ie ae\nm a à Sauce anand rane vraie + palats/ Holders signature ‘Signature du titulaire: UO ye\nme pore, RU:\nEs = A ESS a SE.\nP<LVAVILKS<<JEVGENIJS<<<<cccccccccccedcc: <<<\nLV66558912LVA9009154M2801094150990<1682 < <22\n"
+}

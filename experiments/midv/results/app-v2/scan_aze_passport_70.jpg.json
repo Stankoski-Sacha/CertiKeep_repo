@@ -1,0 +1,26 @@
+{
+  "file": "scan_aze_passport_70.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "ELARIZ AQIL OGLU",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2011-08-07",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2021-08-06",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.7,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"ELARIZ AQIL OGLU\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2011-08-07\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2021-08-06\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The uploaded document is a passport of the Republic of Azerbaijan, not a worker training, licence, or medical certificate.\"\n}"
+}

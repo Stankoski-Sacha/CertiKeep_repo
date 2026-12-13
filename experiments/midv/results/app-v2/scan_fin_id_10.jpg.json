@@ -1,0 +1,26 @@
+{
+  "file": "scan_fin_id_10.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "VUORINE EERO",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2015-05-11",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2020-05-11",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.33,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"VUORINE EERO\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2015-05-11\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2020-05-11\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The document is a Finnish identity card, not a worker training or fitness certificate.\"\n}"
+}

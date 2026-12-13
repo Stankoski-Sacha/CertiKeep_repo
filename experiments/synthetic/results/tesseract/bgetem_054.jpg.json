@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_054.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Fischer  M Schuler be",
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 78.9,
+  "ocr_word_count": 128,
+  "latency_s": 2.04,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\nag\n& .\n> Frau/Herr. Mehmet Fischer Fahrzeug: Schubmaststa oler\n2 ist als Gabelstaplerfahrer(in) nach den Vorgaben des DGUV\n& Grundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer\n! von Flurförderzeugen mit Fahrersitz und Fahrerstand“ ausgebildet Anbaugerät/Anhänger:\nLa R i = : am:\noy und mit der bestimmungsgemäßen Bedienung des Gabelstaplers\na\nBetriebsbereich:\n5S Hersteller: ( COUT Typ: i ( j 5200\nge\n2\n5 Hersteller; Tps ——— 28062009 TE\n8 Datum Ausbilder am: O:\nvertraut gemacht worden. Datum\nom TR\nFahrzeug:\n____ Mehmet Fischer Ausbildungsdauer: 1 | as\nVor- und Zuname (Tage bzW/Datum) Anbaugerät/Anhänger:\n2 542 Ds 1172 Betriebsbereich:\nGeburtsdatum\nM. Fischer 46/04/2022 M. Schuler be\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum\nSynthetic test document - CertiKeep experiment - not a real certificate\n"
+}

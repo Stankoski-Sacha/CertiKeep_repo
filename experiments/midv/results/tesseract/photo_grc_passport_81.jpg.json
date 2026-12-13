@@ -1,0 +1,27 @@
+{
+  "file": "photo_grc_passport_81.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 63.6,
+  "ocr_word_count": 97,
+  "latency_s": 4.14,
+  "raw": "Türroc/’Type Xwpa/Country Ap. diafarnpiou/Passport No\nPAS ; A ; EANIGRC AM4716149\n/ wvupo/Sumame\n= PORT KONETANTONOYAOE\nen CONSTANTOPOULOS\n2... 2 Ovoua/Name\nae m AEONAPAOZ\nYi - LEONARD\n‘is ee. | 3 @ayévad/Nationality. EAAHNIKH / HELLENIC\nI’. Fu ” 4 @vAo/Sex M\nx 5 5. Hy yévynong/Date of birth 26 Jan 51\noo C3 6 Tonos yévynons TEAAKA GEO\not. a) we Piece of birth TSALKA\na | 7. Hp. éxboongiss. date 27 Jun 15\n( ru 8. Hy. Anéqc/Date of expiry 27 Jun 20\nr 9 Exd Apxiiss office A.E.A.IA.A.- N.P.C. 10 Ywoo/Heignt 1,78\nP<GRCCONSTANTOPOULOS<<LEONARD<<<<<<<<<<<<<<<\nAM47161496GRC5101267M200627 9<<<<<<<<<<<e<<<D4\n"
+}

@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_004.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 45.0,
+  "ocr_word_count": 149,
+  "latency_s": 5.12,
+  "raw": "yuyasıajun pun jadwiays unjeq Japııqsny unjeq Japııgsny wnjeg Siaqeuu] sap yuydsıajun\nTU TI SO Uk Til IAA oo EN IT\nJUS \"U BOT /h0/LO UN \"oO\nwnepsungseg\nTT 491919 45 9 19 OEL ‘LOT\nwuypsiajunpunjedwars  umeq \"we nn yaupyuy/Jeladnequy (umeqmzq age) aweunz punyrpA\n: — dee “ uanepssunpyiqsny UT e |S\nSOU\nAyo *\nyuyasıaJun pun Jadwalg wnjeq \"uspJomysewas neuen 7\nbCoc-9 1-90 swe Japyiqsny wnjeg 8\nTe? Im 7 mn dh 2181] Es\nOTOT-FO-HT :\nun\nOC xa RS ee S\n Ulelaqsqaen}og .\nn\nyuypsiaqun pun adways wineg sı3]dejsjageg sap Sunuaipag uagewasssunwiwijsaq Jap jw pun id\nwe w\n_ ing uasueyuy /jesasnequy Jepliqagsne „puejsiasye4 pun zyIsI81ye4 JW U28N2Z12P10JAN]4 UOA 1\nOTOT-TO-hO Sueyuy /18185 5 5\nJaiyej Jap Sunsesyneag pun Sunpliqsny“ L00-80€ SazJespung 2\nAND Sap uaqesio, Uap y2eu (uI)1a1yegreidezs1aqe) sje js! a\nJo] OS OFSOpOL :Snaziyey CE © |S aH /nery 8\n. S\n>\nSunsjomisjun/Sunp]iq}104 äunpjigsnezjesnz Sunpliqsny\n"
+}

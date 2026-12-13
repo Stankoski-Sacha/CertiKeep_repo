@@ -1,0 +1,27 @@
+{
+  "file": "photo_esp_id_62.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 32.9,
+  "ocr_word_count": 174,
+  "latency_s": 6.59,
+  "raw": "ee nn ai a ’ ;\nae em 1 2 er 3\nà COS ABA * :\na USERS ER\nN Na I Te = x\nRE\n4 de “s: =\n\\ a\" N\nLu 3\n— ee ll ae Sr 4\na 3 a VOR U Ban RL A N =\nà Pa ei CAR IM Ye, À ER) be we\nee he P'TIT Aa Uf fae ‘Sie\nbE TRS era 7 af. ERS Br EN ge: 4 PETER ie ee fe RR is\ner RER: A 1, N = EN ee\nBe OT ee 0S RGR 3S SR ee ts Case ‘es 4 es\noe pe. Ut Re ON 24 BE Ce > à eS\noe TIERE SG 5 ee, Ses 13 Be i dan ne 3 a ne es NES\nPP i a au Se x, eee Mi PR Br, a | Le © En BE:\nà Be; à à dé \"M Cees AR 2 oe a oes\nhe D À + 4 ae\nA a 4 *\nsa ae A\n"
+}

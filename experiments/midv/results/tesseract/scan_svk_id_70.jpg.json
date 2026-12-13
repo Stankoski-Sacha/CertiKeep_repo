@@ -1,0 +1,27 @@
+{
+  "file": "scan_svk_id_70.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 30.5,
+  "ocr_word_count": 22,
+  "latency_s": 2.79,
+  "raw": "= ee\n3 RP\n= rie\noe an nn 2 É\n3 ee + ort: ER\nae = | a J\nwe\n"
+}

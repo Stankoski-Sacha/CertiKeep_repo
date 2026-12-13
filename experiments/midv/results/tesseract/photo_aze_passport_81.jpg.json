@@ -1,0 +1,27 @@
+{
+  "file": "photo_aze_passport_81.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 34.8,
+  "ocr_word_count": 154,
+  "latency_s": 6.65,
+  "raw": "r eet ae é + à # sé i i ER De, a os\nCo 2 = RN ga Ry . Fee ae su na\nER 2 SS SS U _ —_—\noe NER A BEDE ies iR mouse de 0\n\nee à ze Padoue er nr En ae RENÉE E2 ae\n\n| Faser pr AFE a NEN D ie\n% & ABADOV Be\nJ 5 Se Re ee ce ER\n\nee = ELIA CINGIZ Oi\nM. | ELMIF à\nne . AZGABAYCAN/AZERBAL Ary an |\nyet 15.08.1956 SLSÉ2OF Ka €) 4\n| Pm  AZORBAYCAN/AZE is\ninte aie sail Ben ha SU UE\nà 15.09.2018 14.09.2026 ;\n® 4 aa DAXILI ISLOR NAZIAL IV Hark |\nMINISTRY OF INTERNAL AFFAIRS\nPCAZEASADOV<<ELMIR<<<<<<ree<<e race eee eee\nCa T2É4BS44SAZES608157M26091425LS820F<<ccec<22\nww... Ss\nBee ete Oe Re eo ee BR\nee ne\nER Re NS ES en BF\nà : EN ON ee 7 re ont : Fe ie\n"
+}

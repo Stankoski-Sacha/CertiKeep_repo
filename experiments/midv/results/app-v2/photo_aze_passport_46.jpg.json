@@ -1,0 +1,26 @@
+{
+  "file": "photo_aze_passport_46.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "AGAYEVA AGHAYEVA AYSEL ADIL QIZI",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2016-06-30",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2026-06-29",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 2.01,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"AGAYEVA AGHAYEVA AYSEL ADIL QIZI\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2016-06-30\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2026-06-29\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"This document is a passport, not a training, medical, or work certificate.\"\n}"
+}

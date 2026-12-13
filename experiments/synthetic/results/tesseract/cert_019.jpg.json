@@ -1,0 +1,27 @@
+{
+  "file": "cert_019.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "scaffolding",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 78.2,
+  "ocr_word_count": 24,
+  "latency_s": 1.07,
+  "raw": "i\ni\n)\nInstitut sécurité Moselle\nMontage d'Echafaudages |\nCLARA KREMER\nné(e) le 01/08/1988\npate de formation: 1110112018\n| Valable jusqu'au: 1110112023\nn° 192876\n"
+}

@@ -1,0 +1,26 @@
+{
+  "file": "scan_aze_passport_90.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "ELNUR QAUK",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2018-03-22",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2023-03-21",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.8,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"ELNUR QAUK\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2018-03-22\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2023-03-21\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The document is an Azerbaijani passport, not a worker training or safety certificate.\"\n}"
+}

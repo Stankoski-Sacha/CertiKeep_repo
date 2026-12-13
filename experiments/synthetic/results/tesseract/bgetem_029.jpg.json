@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_029.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 51.3,
+  "ocr_word_count": 218,
+  "latency_s": 4.03,
+  "raw": "&: LA Ausbildung REN: Zus tzausbildung Fortbildung/Unterweisung +\n+ RR. SE; Frau/Herr_ \\ME AR Alas BS Fahreug; aay &\n% { = ist als GabelStaplerfahrer(in) nach den Vorgaben des Deu = HS: “\nAS ue 8 Grundsatzes 308-001 „Ausbildung und Beauftragung der. Raber.” Er M oa 38 x\nES ei Ki von Flurforderzeugen mit Fahrersitz und Fahrerstand“ ausgebiidet Anbaugerat /Anhanger: = a am a nz\na und mit der bestimmungsgemäßen Bedienung des Gabe SE GES & Datum N Stempel undUnterschlift\nMe = a. Betriebsbereich: we & ae Fd\n& N tester UN GEE — Typ: HOO A Bi: as 8 = * SR a\nae Be $ D ag = oF $\nSR = Hersteller: Typ: Bes = + nos *\nR ES ge x a ey <= Datum = Ausbilder am: > N Lf)\na FR: 4 vertraut gemacht worden. Beet ieee as Datum 8% ef Stempel und Untersclfift\nae ont: e Be ae 2 # ae *\ni “as ER gic Fahrzeug: se 2 \" CS\nF \"= Vor- und Zuname Det a re; =\" ugerät/Anhänger: ‘ aE 20 CAE 02 =\n= FRÈRE TRE ee à\nog a F = :\nbs Geburtsdatum “Se. tyes ti\n= “nterschrift des Inhabers À Stempelund Unterschrift\nSynthetic test'deument - Br experiment - not a real certificate l we\n"
+}

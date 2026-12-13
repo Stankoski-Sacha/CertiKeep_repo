@@ -1,0 +1,27 @@
+{
+  "file": "cert_004.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "scaffolding",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 75.6,
+  "ocr_word_count": 19,
+  "latency_s": 0.94,
+  "raw": "Northgate Safety Academy\nScaffolding Inspection\nJAN KREMER\nhorn. on 16/05/1500\nDita of training 11 December 2022\nalle unm 11/12/2025\n"
+}

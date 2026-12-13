@@ -1,0 +1,27 @@
+{
+  "file": "cert_035.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 44.7,
+  "ocr_word_count": 72,
+  "latency_s": 2.76,
+  "raw": "C ABELSTAPLERFAHRER-AUSBILDUN [\nee ee DE ea a ie\neinig EMI wird bescheinigt, dass; i..;; à\nJana Be, u\n\nlara Lambert\ndie Schulung erfolgreich abgeschlossen hat\n“Gabelstaplerfahrer-Ausbildung”\nSchulungsdatum: 08-05-2021\n\nEee + AGalitig bis: #* #4: SBÉMar2026 + tt ii + ren\n> 4 + 4 4 4 ‘ 5 * + * ; ‘ *\nax warte SET WEITE ee\n\nAusgestellt in D | eva\nRi a es Svea mee al Hl\n"
+}

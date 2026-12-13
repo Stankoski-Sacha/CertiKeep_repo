@@ -1,0 +1,27 @@
+{
+  "file": "specimen_05_first_aid_EN.pdf",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Marc Weber",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "first_aid",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2024-12-10",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2026-12-10",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 94.4,
+  "ocr_word_count": 67,
+  "latency_s": 1.82,
+  "raw": "Example First Aid Academy : 9 Training Road, L-0000 Testville\nof successful completion awarded to\nMarc Weber\nfor the 16-hour course First Aid at Work (theory and practical assessment).\nCourse held on 9-10 December 2024.\nDate of issue: 10 December 2024\nValid until: 10 December 2026 E. Trainer - Course instructor\nSPECIMEN - fictional document created to test the CertiKeep project - no legal or medical value\n"
+}

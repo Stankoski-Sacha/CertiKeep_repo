@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_047.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 70.6,
+  "ocr_word_count": 110,
+  "latency_s": 2.46,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/ Unterweisung\nQ :\n5 Frau/Herr. Mac { à Dub o\\S En\nalc Gabelstaplerfahrerl in) nach den Vorgaben des DGUV\ng und Be auftragung der Fahrer\nhrersta nd“ ausgebildet lan ——— 77 mi fe) / oO\ndienuns des Gabelstaplers Datum Stempelund Unterschrift\naf‘ Betriebsbereich:\nSS M ——— ous\nDatum Ausbilder am: 26 ‚4.2022\nht worden. Datum Stempel und Unterschrift\nNe Fahrzeug:\nNET — UND Ausbildungsdauer: | \\ AO ‘ i am: 44/05/2023\nor- und Zuname (Tage bz Datum) Tr ES Datum Stempelund Unterschrift\nBetriebsbereich: u\n9863-2020 Schuler nm a 40/ 06/2024\nDatum Ausbilder Datum Ausbilder Datum Stempelund Unterschrift\nsynthetic test document > Cerikeep experiment not are x1 certificate\n"
+}

@@ -1,0 +1,27 @@
+{
+  "file": "cert_005.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 71.8,
+  "ocr_word_count": 27,
+  "latency_s": 1.03,
+  "raw": "Atlas Work Safety Ltd „\nAsbes areness\nCLARA MARTIN\n> ) born on 17-04-1975\nDate of Mans, — 0b.1202b\nValid until: A. . DEL 2.024\nn°19724 VALIDE\n"
+}

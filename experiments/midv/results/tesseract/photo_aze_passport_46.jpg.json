@@ -1,0 +1,27 @@
+{
+  "file": "photo_aze_passport_46.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 39.6,
+  "ocr_word_count": 564,
+  "latency_s": 14.4,
+  "raw": "ay kl; 4 Le oF ee LE\nBo Aaa FE Hd |\nN 7 ir Gr END FA Qt if x\nae | . ‘| Rete” ; 1 We à: ee dt FR | MN à\nPR EST EN, RS: Ke ARTS\nEEE Aha RT PL, IHRE ASS\n£4 NEN a PLAT ? Si UE\nvf a nN ee a N, (oo ’ un Rs N ioe | AY | à ñ ae RR \\ -\n« dr tf a » 3,00 UE x À” TAN AR, MM ‘ ss ai EAN | Le. 1\na Mages à m te \\ | de wr \"eer f WEN | 47 di je à\n0 RN DAS PAS Mine és\n(Para sy a A Se EN ER eh\nnip er ER AU LAS\nLE be, A | £ FE Nei ü / ae 4 fio, Sin, ne 4 = *.# , \\ '% 4 eel nz gr F In \"A\nmoe ee BAER\nŒ A TARBANS AN aesPUBUKAS an pus a An) ei FR 1 A „3 a\n| _— AGEN A it ma (2%\nx 4 f on SEL on ol! es ae\nnn» er N pYSEL wi\n‚u dd” PE ie nier 4 £ ji Ge 3\n= Le TS pus NP ent RE persons #9 te IR.\nhe as \\ g 20.06.2018 oe 2000202? ly ES >> N\n: SM j paxil igLOR NaziAU C a A de\nN af MINISTRY oF INTERNAL AFFAIRS Ve hy ee\ned £ PCAZEAGHAYEY mL EIS\n> ’ | 629907737 168101 ee a ls DES\n| = - Yes a\n& a } ons\n| à de AR Be BIBI. * ao\ni. a ce 4 Gags one PE\nANS TR. | SRE whe Di Fe N\na he er oS d eal a\" 3 Mor a ar = NE { cre à\nNE es ART NE RO Se #\nee 4 37 W on 4 À i “ = iy 4 ir . N N J ru ¥ 9 i ‘4 tee L hi a? , a Pi:\nBe» 7/1 EN %y a S if a AM ALS = + Ut oS D 5 % N a\nRone F7 rar Pa Te Re) CR >\ni ver >; eo ae x Mf ere > A 2. # + on >, SN ER | ~~ Pr %\n“a 4 tw OT ee a ' Ng à 7 à — er ur 4 A ee #7; à cw 5)\n€ r = o 7 Ir x A ~~ 4 a Fa, “ui “à IN ey ,& e - * | . +\na af x \"7. ‘En oe 1 as FAN Fa rs ee oo?\noy. ft A “à. fj go DA F. ie | 4 ie LE : I CM\nSRG Pak i BR ARTE. u\n| ee V4 u NON ™, » Sp ER\n7 tae I | re A Wr; \\ Em «4 L\nay ‘hel 1 Y Su m: N ® he PR sagt à $ \\ u ne tA : i ii x‘. . nr\n= N TURN Gh ; Are Nee: Par y' N ms\nLI AN x ER LEA\nby AN ARSIET PE i. . ¥ at, Le sa À\nx. Be is ea wh / a, \\ 7” a\" \"ta a ANGE 1\nWu te N Zee\ndé eS |\n"
+}

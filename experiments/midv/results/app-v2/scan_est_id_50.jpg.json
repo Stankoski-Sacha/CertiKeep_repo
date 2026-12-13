@@ -1,0 +1,26 @@
+{
+  "file": "scan_est_id_50.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "KAUR KALLASTE",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2021-03-02",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.37,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"KAUR KALLASTE\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2021-03-02\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The document is an Estonian Republic Identity Card, not a worker training or fitness certificate.\"\n}"
+}

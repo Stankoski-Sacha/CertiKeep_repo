@@ -1,0 +1,27 @@
+{
+  "file": "cert_037.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 53.2,
+  "ocr_word_count": 196,
+  "latency_s": 3.46,
+  "raw": "+ = * “= Formapro Sud = ‘\n' TRAVAIL EN HAUTEUR  # |:\n\n: BR ws: . # SB\n\n! 3 & * & ae * * Pr es\n= + 5 LA £\n\n4 oY : a suivi avec succès la formation A | =\nà * À > « Travail en Hauteur » * ° = F\nRn ‘ ® + * « Ei ¥\ne pik | +\nu. ss à igh Si ir vice se ee\nIE: ae er. ormatign: al janvier 2023 * + ea iid 4\n= Valable juga 19-01-2026, Se %\n\nBe ee. “ ® | Hs\ni. : = hee xe x MT 8 tert ee td 3\nAR IN Im me AY RMR MA: Agee\n= x 8 * = 3\n= M # € 3 3 de k\n7 * : + ¢ ; ! : . | 5\nu Fit AWjltz, le 24/01/2823 u; à Pur Mor gay ses à su [Ee\n\n2 ps Formateur * =\n2 * os + * ‘ u . & ‘\nSyntheti Bocument - CigriKeep expament - not a real certificate # # Fi 27 > Be à\n"
+}

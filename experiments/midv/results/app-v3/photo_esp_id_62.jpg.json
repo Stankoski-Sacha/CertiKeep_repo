@@ -1,0 +1,60 @@
+{
+  "file": "photo_esp_id_62.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "fields": {
+    "worker_name": {
+      "value": "FRANCISCO",
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "id_type": {
+      "value": "id_card",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "AVC106750",
+      "confidence": "low"
+    },
+    "issuing_country": {
+      "value": "Spain",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "ESP",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "1985-02-14",
+      "confidence": "low"
+    },
+    "sex": {
+      "value": null,
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 3.23,
+  "usage": {
+    "prompt_token_count": 2125,
+    "candidates_token_count": 341,
+    "total_token_count": 2466
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"worker_name\": {\n    \"value\": \"FRANCISCO\",\n    \"confidence\": \"low\"\n  },\n  \"certificate_type\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"id_card\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"AVC106750\",\n    \"confidence\": \"low\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Spain\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"ESP\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"1985-02-14\",\n    \"confidence\": \"low\"\n  },\n  \"sex\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

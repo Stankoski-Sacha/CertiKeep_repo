@@ -1,0 +1,27 @@
+{
+  "file": "photo_esp_id_24.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 64.7,
+  "ocr_word_count": 596,
+  "latency_s": 11.64,
+  "raw": "ur ened\n“Varies Coordinates and\n\"13 “OOrdinates, with additional margins\npn. “Ch side “qual to 10% Of the SMallest dimension of\nta. lation the text field. AS in the Previous ©Xperiment, each text\n> ‚Me datases have field “ropping Size “rresponded fo 300 Dp] resolution. |\nUS Sake of SiMmplicity wi be The Tecognition was Performed using ©Pen-source li-\nfen ee braries Tesseract 3.05.0) [31] ang GNU Ocrad 0.26 [32]\nth the describeg Noise #PPlied to the document Using defaut Parameters for English language. À relaxed\nres, fective eStoration or Focumen, images CValuation Metric in form Of a Normalized Levenshtejn\nOrmed as before, for à range fo Values (See ex. Distance [33] Was used to demonstrate the relative\nFig. N. Then, the face detection lorithm. Were 4Mount of OCR errors:\ned Using the Metrie described above 2. levenshteine rw) 5\n- Vir. w) = - : : (2)\n| ms CH I+] +d + levenshteingy, w)\niz “Doone Where ,;- IS the recognition result String, and W IS the Cor-\nŒ . ne _ rect text field Value Provided in the &Tound truth,\nSes R Alan oe The Character COMparison Was “sc-insensitive and\nEn ri, —— latin letter G Was treated 48 equal to the digit 0. Table 4\nHts 3 FÜHRERSCHE, 1 Summarizes the Obtained results,\n=, ee\n. , en i * Table 4. Tex; field € ICR \"Valuation results\nHET De :\n= oe Field group Unique Images\n‘A fields in total |_Ocrad\nf + +\nESOrE docu images Jon Padma eee\namd emi Pring comand, San He\nSe (rea, ge ee = =:\nfates the face detection Tesults With __ In or der to Valuate the r Obustness of the ext extrac.\nTectificatjon tion algorithms We used the same technique aS With face\n%) detection ©XPeriment, Using document boundaries detec.\ntion Noise Mode] (1). Fig. 6 demonstrates the TéCOgnition\nIrene Es rer Tesults under MOisy prior Testoration Of the document Im-\nSTE SN cre) a8es from each frame.\nI OT = I ___ As it Can be Seen from the Staphs us 3.6, text\n1 un TeCognition accuracy — ©;\n=f SES lions, and ever, With paddaag Nak aa omg.\nPSS ing boxes, Usine _— — en\nRE au, ——— SN LE ve ES ID SER FRERE Si\nf ] à PIDV.500 Et m? SS ge a lyze\nÎ ; mee © ner ES ne ES SE ie ENT gy FE rn Sic\na eo FIR ER: ut. e-\nCoordinare UN RE Er ee HS D À |\nandar deviation (2x) - pANA N _ BEE ZI N e\n7 NOIsy Prior Tocumeny : ES SER u, SN ES Te ; ie: el go En 2 s À\n‘ion —— a oe Tk Je 0. % Po\nfronta] face detectors Cha RKG8! an?! er et à 43 \\\nTe detecteg IN rectifieg i Ce ‘10 08 © i BER, Se te lenge à bes\nOriginal frames. Both LE Ar EEE 4 ee wee Peau\na: A Se: Aa eee Cader\nf document bounda- 32 pee ; on #£ [25]\nen input frames res. | : GEBEN Ae Res i\nre using \"out Of the box\nSn wig 382R Tation Without additional] Parame.\nont : :\nter | 404 Of 500 Video Clips Was Passed to the Sys-\n€ have Séparate]y fem asap Ordered séries of frames and then the final\nOups: document Tecognition Tesult was taken for Evaluation. Moreover, for\nUS (Which Cone if each of the video Clips we Specified à document type\nComputer Optics 201 9, 43( 5)\nax\n|\n"
+}

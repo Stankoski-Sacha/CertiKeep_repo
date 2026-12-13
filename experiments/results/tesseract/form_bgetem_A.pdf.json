@@ -1,0 +1,27 @@
+{
+  "file": "form_bgetem_A.pdf",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 76.9,
+  "ocr_word_count": 126,
+  "latency_s": 2.85,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\na\n5 Frau /Herr M are Weber Fahrzeug:\n2 ist als Gabelstaplerfahrer(in) nach den Vorgaben des DGUV\n& Grundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer\nAN von Flurförderzeugen mit Fahrersitz und Fahrerstand“ ausgebildet Anbaugerät/Anhänger: am:\na und mit der bestimmungsgemafen Bedienung des Gabelstaplers Datum Stempel und Unterschrift\n=\n. Betriebsbereich:\nR Hersteller: Linde Typ: H 2 5\n4\n2\n2 Hersteller: Typ:\n8 Datum Ausbilder am:\nvertraut gemacht worden. Datum Stempel und Unterschrift\nOrt: — Defembony\nFahrzeug: a\nMar Weber 0000000 Ausbildungsdauer: 3 Tage am:\nVor- undZuname (Tage bzw. Datum) Anbaugerät/Anhänge: _ _—————— j Datum  StempelundUnterschrift\nl 4 : 0 Le A 4 88 Betriebsbereich:\nGeburtsdatum\nMerWlper MORE K Bpeker & sm\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempel und Unterschrift\n"
+}

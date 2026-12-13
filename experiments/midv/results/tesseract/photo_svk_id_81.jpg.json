@@ -1,0 +1,27 @@
+{
+  "file": "photo_svk_id_81.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 35.2,
+  "ocr_word_count": 33,
+  "latency_s": 3.97,
+  "raw": "Er À\n.-”\n3: à\nRE : ” en i sé ; q\nre Rae : =\ner SORE RE, Br\n‘ a Pi Se À\n4 tie\n? +4\nas\nBe\nPME\n"
+}

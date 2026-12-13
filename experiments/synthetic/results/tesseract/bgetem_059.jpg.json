@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_059.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 28.6,
+  "ocr_word_count": 45,
+  "latency_s": 2.26,
+  "raw": "Austin > Bunte Furth Tine\nMR EN eee EE\n> (eh fot th engere he ds Lan is — a\nEle Linde wH25S ee\ni “ 22.06.2026 ____ _\n— enter PP Te\nwe Trier ———_—\n21/03/1974 is\na s.r 28-04-2026 __K. Becker i a\n"
+}

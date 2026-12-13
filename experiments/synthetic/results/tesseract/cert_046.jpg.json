@@ -1,0 +1,27 @@
+{
+  "file": "cert_046.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "crane",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2026-05-07",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 92.4,
+  "ocr_word_count": 35,
+  "latency_s": 1.09,
+  "raw": "| Bildungszentrum Saar-West |\nRBEITSMEDIZINISCHE TAUGLICHKEFI\nHiermit wird bescheinigt, dass\nMax Jansen\ngeboren am 18. April 1963\nuntersucht wurde und tauglich ist als Kranführer\nSchulungsdatum: 24.09.2026\nAusgestellt in Luxembourg, am 7. Mai 2026 Fischer\nBetriebsarzt\n"
+}

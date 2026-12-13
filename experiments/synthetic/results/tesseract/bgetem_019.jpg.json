@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_019.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "medium"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 71.8,
+  "ocr_word_count": 145,
+  "latency_s": 2.74,
+  "raw": "Ausbildung Zusatzausbildung Fortbildung/Unterweisung\n\nS A A\n\n5 mue Ara ScAroeder rare SChubmaststapler\n\n3 ist als Gabelstaplerfahrer(in) nach den Vorgaben des DGUV\n\n& Grundsatzes 308-001 „Ausbildung und Beauftragung der Fahrer\n\nam RAT ER mit ee ern Anbaugerät/Anhänger: ams 12-05-2020\n\na und mit der bestimmungsgemäßen Bedienung des Gabelstaplers un nn ee Tons an URIOIRGHTTTE Stempel und Unterschrift\n\na\n\nia Betriebsbereich: ——_\n\n5S Hersteller: © Typ: L L 5200\n\n5 AD\n\n2\n\nz= Hersteller: Typ: 1504. I 08-06-20 /\n\n8 Datum Ausbilder am: UETUGTLOU\nvertraut gemacht worden. Datum Stempel und Unterschrift\non Arlon\n\nFahrzeug: A\nSth A —\nna C. roeder Ausbildungsdauer: Z: 70 é ai\nVor- und Zuname (Tage bzw. Datum) Anbaugerät/Anhänger: 2 Datum StempelundUnterschrift\n041011979 Betriebsbereich: —\nGeburtsdatum\nA. Schroeder 06/06/2019 BP. Till om\nUnterschrift des Inhabers Datum Ausbilder Datum Ausbilder Datum Stempel und Unterschrift\nSynthetic test document - CertiKeep experiment - not a real certificate\n"
+}

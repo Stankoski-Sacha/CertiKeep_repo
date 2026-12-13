@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_025.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 56.2,
+  "ocr_word_count": 112,
+  "latency_s": 2.34,
+  "raw": "f Ausbildung Zusatzausbildung fortblidung/Usterweisung\nR ere\n5 feau/ Heer Clabé. Yılmaz fahrzeug:\n€ ist als Gabelstaplerfahren(in] nach cen Vorgaben des DGUV\na Grundsatzes 308-001 „Austiktung und Beauftragung der Fahrer\na wen Flurfünderzeugen mit Fahrersitz und Fabrerstand™ ausgebidet — Anbasgerit//Ashanger: m 3\n2 und me des bestinmungsgernäition Bedienung des Gabelstapler, UNE i me\nBetiebsäereich\nMente Toyota m SERED.\n2\n5 Hersteiher- Ip: Al 04 4\n| Datem Ausbilder am 1022\n> : n vertraut gemacht worden Datum 6 ‘Stempel und Umterschritt\no- Bettembou —\nbeitembiurg ee\n2 }\nClare Yilmaz asttrestnver 05.2530 wm __ 23042023\nVee- und Zuname . Datum) Anbasgerit/Anhanger — Dazum Stempel und Unterschrift\ndasereich\nGebartidanum\nAusbilder Datum Stempel und Umterschrit\n"
+}

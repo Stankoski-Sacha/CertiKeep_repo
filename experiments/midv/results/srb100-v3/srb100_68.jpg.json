@@ -1,0 +1,61 @@
+{
+  "file": "srb100_68.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "fields": {
+    "worker_name": {
+      "value": "ANA ANTIĆ",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2019-03-22",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2029-03-21",
+      "confidence": "high"
+    },
+    "id_type": {
+      "value": "passport",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "816252718",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Republic of Serbia",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "SRB",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "1999-05-22",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "F",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 5.36,
+  "usage": {
+    "prompt_token_count": 2080,
+    "candidates_token_count": 360,
+    "total_token_count": 2440
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"worker_name\": {\n    \"value\": \"ANA ANTIĆ\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2019-03-22\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2029-03-21\",\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"passport\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"816252718\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Republic of Serbia\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"SRB\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"1999-05-22\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"F\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  }\n}",
+  "source_file": "instance/ids/68.jpg"
+}

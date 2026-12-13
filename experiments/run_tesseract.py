@@ -43,9 +43,13 @@ def main() -> None:
     ap.add_argument("--scans", default=str(SCANS_DIR))
     ap.add_argument("--lang", default="fra+deu+eng", help="Tesseract languages (default: fra+deu+eng)")
     ap.add_argument("--psm", type=int, default=6, help="Tesseract page segmentation mode (default 6: one block of lines)")
+    ap.add_argument("--out", help="folder for the results (default: experiments/results/tesseract)")
+    ap.add_argument("--no-workers", action="store_true",
+                    help="do not give the known-workers list to the name rules (ID documents of strangers)")
     args = ap.parse_args()
+    out_dir = Path(args.out) if args.out else None
 
-    workers = load_workers()
+    workers = [] if args.no_workers else load_workers()
     files = list_scans(Path(args.scans))
     if not files:
         raise SystemExit(f"No scans found in {args.scans}")
@@ -66,7 +70,7 @@ def main() -> None:
                 "latency_s": round(time.perf_counter() - start, 2),
                 "raw": text,
             }
-            save_record(record, "tesseract")
+            save_record(record, "tesseract", out_dir)
             summary = ", ".join(f"{k}={v['value']}" for k, v in fields.items())
             print(f"[tesseract] {f.name}: readable={readable} conf={mean_conf:.0f} | {summary}")
 

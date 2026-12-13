@@ -1,0 +1,27 @@
+{
+  "file": "cert_042.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 43.0,
+  "ocr_word_count": 171,
+  "latency_s": 3.17,
+  "raw": "— ee + ¥ + À = #\nLÉ = 8; *. ä :- à a ® ;\n+ LES = & ® Se ‘ z ‘\n16 Sr * + a à <\n® ä a Arbeitsschutz Akademie Trier . .\nat ne ; t ¢Erste-Hilfe-Bescheinigung \"à x\nP ; = | & | *RUIMULLER ® :\nis * 2.8 a : geßßren am 27. Februar 4 $ A #\n15 ae ÿ = u; 4 2 .\n2: oe » a ä $Schulungsdatum: 29.01.2019 4 ’\nu un & ee sc bis: % Januar 2022 +\nSe > Zi Zi 54 u. ‘\nie Met % à * 2 = s ‘\n<2 2 € , N° 486708 Rg € :\n2e Gye Cg ‘>: 7 . À ,\nJE @ + & jf : ;\nFR MT %* i ME; Li $ :\nLe gs & + + = bi\nie & be + * ra i\n—— Pen a acc en + % a : m *\n"
+}

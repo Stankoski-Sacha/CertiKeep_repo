@@ -1,0 +1,27 @@
+{
+  "file": "cert_054.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "safety_training",
+      "confidence": "medium"
+    },
+    "issue_date": {
+      "value": "2018-11-30",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2028-11-25",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 94.2,
+  "ocr_word_count": 38,
+  "latency_s": 0.89,
+  "raw": "Centre de Formation Alzette\n\nNous certifions que\n\nIgor Reuter\nné(e) le 2 janvier 1984\n\na suivi avec succès la formation\n« VCA Sécurité de Base »\nDate 25/11/2018\nValable jusqu'au: 25.11.2028\nFait à Arlon, le 30-11-2018 Weber\nFormateur\n"
+}

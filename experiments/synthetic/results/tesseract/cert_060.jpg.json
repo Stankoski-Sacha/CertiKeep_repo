@@ -1,0 +1,27 @@
+{
+  "file": "cert_060.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Chlo Bernard",
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "working_at_height",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2020-09-04",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2023-03-25",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 88.4,
+  "ocr_word_count": 41,
+  "latency_s": 1.1,
+  "raw": "Bildungszentrum Saar-West\nArbeiten in der Höhe\nName | Chlo& Bernard\nGeboren am | 15-04-1973\nSchulung | Arbeiten in der Höhe\nSchulungsdatum 25.03.2020 |\nGültig bis | 25-03-2023\nAusgestellt in VA —Seuxembourg, 04-09-2020\n(| SPp “ \\\\\nK |\n——G Bernard\nAusbilder\n"
+}

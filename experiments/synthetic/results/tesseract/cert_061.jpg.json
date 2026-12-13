@@ -1,0 +1,27 @@
+{
+  "file": "cert_061.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "asbestos",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 92.7,
+  "ocr_word_count": 22,
+  "latency_s": 0.95,
+  "raw": "Arbeitsschutz Akademie Trier\nAsbest-Sachkun\nPHOTO\nSchulungsdatu\nGültig bis: 07.06.\nN° 240311\nSynthetic test document - CertiKeep experiment - not a real certificate\n"
+}

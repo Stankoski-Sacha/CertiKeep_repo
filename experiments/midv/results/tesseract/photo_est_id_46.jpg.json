@@ -1,0 +1,27 @@
+{
+  "file": "photo_est_id_46.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 38.7,
+  "ocr_word_count": 357,
+  "latency_s": 9.91,
+  "raw": "EA en ‘= ST we — G = RS à | \"st = fare\nKo Cee AY wur -2 e A irn an N \\r.#\n“> | % Pr. AN, ; >. D a 2 Al ” 4 be : eg 4 2 win > ee, > a i El,\nEHER be Ye ae ur a en ee ED N ey\ngies: me \"2 N! Ses À at Fe A Pe a FIT NEIN IE\n| Pr N RE AR EN.\n\\ D Vi SS NS + Le Ey U ms en } 5 he\n\nBN WE ‘walk PRE. a) ere\ner ae Bed Seas co oh AN\n3 du Be MAD ART PET Ten\n\niv u a pet D LR Se ee ae . ee a\n1 I 7 TR Fin y\nN 4 \\ a ENS > N va ¥ ww L i hi 4 ws : ; ; . Ww\n\né. «1 ey . N ; eo Se An 2 4 Fr . arr aa?\n—~ tha RN N EI BITTEN EFT TR ID.\n4 RL PA UN y\nà 1 2 Fa MS or | : | = ua VV. 3 = % en hid, va “fat à Pr 1\n4 a à | “saa à\n/ WE «un U à\n, An | . V Je zT\nThy ‘à ANS |\nA » 4 >. ex dr ey ae ' \"= 4%\n2 | Ü on MN‘ ‘ i at h,\"\nu VE\n\"} , fF er 3 . à\n* te À\n\n» } ¥ @\n\n7 me ‘ ¥ a é ‘ „ ¥\n: f eo we SS À\n\nys Bi um i n. of ww. “ PI” ‘ a\n\neee Ve ee ee\n\n#3 ns. de a, 3 a es aed je ar 4 u % +\nRE PE NT à we er nk «! PE\n\n# ra = ds D ei er » CE 3 m ris a — ime\na 7, REA EE Slt Noé NT\n\neS * rs ee , \". Pr“ =. 2 3\" * vod , Me ‘ig er dr à dé: em\n"
+}

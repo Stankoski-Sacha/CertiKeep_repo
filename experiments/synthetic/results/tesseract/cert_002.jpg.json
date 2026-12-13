@@ -1,0 +1,27 @@
+{
+  "file": "cert_002.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Sophie Kremer",
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "medical_fitness",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2019-11-07",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2021-11-06",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 89.0,
+  "ocr_word_count": 25,
+  "latency_s": 0.99,
+  "raw": "Sicherheitsschule Mosel\nArbeitsmedizinische Tauglichkeit\n\nName Sophie Kremer\n\nGeboren am 03/02/1963\n\nSchulung Arbeitsmedizinische Tauglichkeit\n\nSchulungsdatum 06.11.2019\n\nNächste Untersuchung 06-11-2021\n\nAusgestellt in Mersch/7. November 2019\n\nSantos\nBetnebsarzt\n"
+}

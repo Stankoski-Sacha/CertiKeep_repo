@@ -19,19 +19,23 @@ import argparse
 import json
 import re
 from datetime import date
+from pathlib import Path
 
 from common import (EXPERIMENT_DIR, FIELDS, RESULTS_DIR, canonical_cert_type, load_ground_truth,
                     load_records, load_workers, name_key, normalize_date)
-
-from certikeep.domain import validate  # noqa: E402
+from validation import check_record
 
 # "app" = the CertiKeep app's own extraction (run_app.py); the other two are the M2 comparison.
-METHODS = ["app", "gemini", "tesseract"]
-METHOD_NAMES = {"app": "App (CertiKeep)", "gemini": "Gemini (M2 script)", "tesseract": "Tesseract"}
+# "app-before" = the app before a change, run from a git worktree into results/app-before/ (before/after).
+METHODS = ["app-before", "app", "gemini", "tesseract"]
+METHOD_NAMES = {"app-before": "App before fixes", "app": "App (CertiKeep)", "gemini": "Gemini (M2 script)",
+                "tesseract": "Tesseract"}
 RUNS_DIR = EXPERIMENT_DIR / "runs"
 UNREADABLE = "unreadable"
 DANGEROUS = {"wrong", "invented"}
 OK = {"correct", "abstained_ok"}
+# Gemini 3.5 Flash-Lite, standard paid tier (https://ai.google.dev/gemini-api/docs/pricing, checked 05 Dec 2026)
+PRICE_IN, PRICE_OUT = 0.30 / 1e6, 2.50 / 1e6
 LABELS = {"worker_name": "Name", "certificate_type": "Type", "issue_date": "Issue date",
           "expiry_date": "Expiry date"}
 
@@ -60,29 +64,23 @@ def classify(field: str, truth, pred) -> str:
     return "correct" if same(field, truth, pred) else "wrong"
 
 
-def validation_issues(rec: dict, workers: list[str]) -> list[str]:
-    """Run the app's own validation (domain.validate) on an experiment record, as the review page does."""
-    fields = {f: rec["fields"][f]["value"] for f in FIELDS}
-    confidences = {f: rec["fields"][f].get("confidence") for f in FIELDS}
-    issues = validate(fields, workers, confidences=confidences, readable=rec.get("readable", False))
-    return [i["msg"].split(". ")[0].rstrip(".") for i in issues]   # first sentence keeps RESULTS.md readable
-
-
 def evaluate(gt: dict, records: dict, workers: list[str]) -> dict:
     rows, per_field = [], {f: {} for f in FIELDS}
     per_type: dict[str, dict] = {}      # document type -> {"docs": n, "ok": {field: n}}
     unreadable_total = unreadable_flagged = 0
     dangerous_total = dangerous_caught = 0
     latencies = []
-    models, prompts = set(), set()
+    usages = []        # token counts saved by run_app.py --track-usage
+    models = set()
     for file, truth in gt.items():
         rec = records.get(file)
         if rec is None:
             continue
         latencies.append(rec.get("latency_s", 0))
+        if rec.get("usage"):
+            usages.append(rec["usage"])
         if rec.get("model"):
             models.add(rec["model"])
-        prompts.add(rec.get("prompt") or "not recorded")
         truly_unreadable = truth.get("readable", "yes").lower() in {"no", "n", "false", "0"}
         doc_type = UNREADABLE if truly_unreadable else (canonical_cert_type(truth.get("certificate_type")) or "other")
         bucket = per_type.setdefault(doc_type, {"docs": 0, "ok": {f: 0 for f in FIELDS}})
@@ -91,7 +89,7 @@ def evaluate(gt: dict, records: dict, workers: list[str]) -> dict:
             unreadable_total += 1
             nothing = all(v["value"] is None for v in rec["fields"].values())
             unreadable_flagged += int(not rec["readable"] or nothing)
-        issues = validation_issues(rec, workers)
+        issues = check_record(rec, workers, today=date.today())
         doc_dangerous = False
         for f in FIELDS:
             t = None if truly_unreadable else truth_value(f, truth.get(f, ""))
@@ -114,14 +112,28 @@ def evaluate(gt: dict, records: dict, workers: list[str]) -> dict:
     overall = sum(sum(per_field[f].get(o, 0) for o in OK) for f in FIELDS) / (n * len(FIELDS)) if n else 0
     return {
         "documents": n, "accuracy": acc, "overall": overall, "per_field": per_field, "rows": rows,
-        "per_type": per_type, "models": sorted(models), "prompts": sorted(prompts),
+        "per_type": per_type, "models": sorted(models),
         "correct_fields": sum(sum(per_field[f].get(o, 0) for o in OK) for f in FIELDS),
         "total_fields": n * len(FIELDS),
         "dangerous": dangerous_total, "dangerous_caught": dangerous_caught,
         "expiry_dangerous": sum(per_field["expiry_date"].get(o, 0) for o in DANGEROUS),
         "unreadable_total": unreadable_total, "unreadable_flagged": unreadable_flagged,
         "avg_latency": sum(latencies) / len(latencies) if latencies else 0,
+        "usage": usage_stats(usages),
     }
+
+
+def usage_stats(usages: list[dict]) -> dict | None:
+    """Sum Gemini's token counts and price them (output includes thinking tokens when reported)."""
+    if not usages:
+        return None
+    ins = [u.get("prompt_token_count", 0) for u in usages]
+    outs = [u.get("candidates_token_count", 0) + u.get("thoughts_token_count", 0) for u in usages]
+    cost = sum(ins) * PRICE_IN + sum(outs) * PRICE_OUT
+    return {"calls": len(usages), "input_tokens": sum(ins), "output_tokens": sum(outs),
+            "mean_input": round(sum(ins) / len(ins), 1), "mean_output": round(sum(outs) / len(outs), 1),
+            "max_total": max(i + o for i, o in zip(ins, outs)),
+            "cost_usd": round(cost, 6), "cost_per_doc_usd": round(cost / len(usages), 6)}
 
 
 def mask(field: str, value):
@@ -225,6 +237,57 @@ def runs_section(runs: list[dict]) -> list[str]:
     return out
 
 
+GROUP_COLUMNS = {"kind": "Kind of document", "defects": "Defect", "handwritten_dates": "Handwritten dates",
+                 "language": "Language"}
+
+
+def group_sections(gt: dict, results: dict, methods: list[str]) -> list[str]:
+    """Accuracy per value of extra ground-truth columns (synthetic set: defect, kind, handwriting...).
+    A document with several defects counts once in each of its defects' rows."""
+    out = []
+    for col, title in GROUP_COLUMNS.items():
+        if not any(row.get(col) for row in gt.values()):
+            continue
+        groups: dict[str, set] = {}
+        for file, row in gt.items():
+            for v in (row.get(col) or "–").split():
+                groups.setdefault(v, set()).add(file)
+        out += [f"## Accuracy per {title.lower()}", "",
+                "| " + title + " | Docs | " + " | ".join(f"{METHOD_NAMES[m]}: fields correct | {METHOD_NAMES[m]}: wrong/invented"
+                                                     for m in methods) + " |",
+                "|---|---|" + "---|---|" * len(methods)]
+        for v in sorted(groups):
+            cells = []
+            for m in methods:
+                rows = [r for r in results[m]["rows"] if r["file"] in groups[v]]
+                ok = sum(r["outcome"] in OK for r in rows)
+                bad = sum(r["outcome"] in DANGEROUS for r in rows)
+                cells += [frac(ok, len(rows)), str(bad)]
+            out.append(f"| {v} | {len(groups[v])} | " + " | ".join(cells) + " |")
+        out.append("")
+    return out
+
+
+def usage_section(results: dict, methods: list[str]) -> list[str]:
+    with_usage = [m for m in methods if results[m].get("usage")]
+    if not with_usage:
+        return []
+    out = ["## Token counts and cost", "",
+           "Summed from the `usage` block saved in every raw result (`run_app.py --track-usage`, Gemini's "
+           "`usage_metadata`); the raw results are committed in `experiments/results/app/`. "
+           f"Price: ${PRICE_IN * 1e6:.2f} per 1M input and ${PRICE_OUT * 1e6:.2f} per 1M output tokens "
+           "(Gemini 3.5 Flash-Lite, standard paid tier, [pricing](https://ai.google.dev/gemini-api/docs/pricing), "
+           "checked 05 Dec 2026). The runs used the free tier (actual charge $0).", "",
+           "| Method | Calls | Input tokens | Output tokens | Mean in / out per doc | Max per doc | Cost | Cost per doc |",
+           "|---|---|---|---|---|---|---|---|"]
+    for m in with_usage:
+        u = results[m]["usage"]
+        out.append(f"| {METHOD_NAMES[m]} | {u['calls']} | {u['input_tokens']:,} | {u['output_tokens']:,} | "
+                   f"{u['mean_input']:,.0f} / {u['mean_output']:,.0f} | {u['max_total']:,} | "
+                   f"${u['cost_usd']:.4f} | ${u['cost_per_doc_usd']:.5f} |")
+    return out + [""]
+
+
 def write_report(gt: dict, results: dict, runs: list[dict]) -> str:
     methods = [m for m in METHODS if m in results]
     info = dataset_info(gt)
@@ -276,13 +339,11 @@ def write_report(gt: dict, results: dict, runs: list[dict]) -> str:
             out += [f"> ⚠️ **{METHOD_NAMES[m]}: documents were read by different models** "
                     f"({', '.join(results[m]['models'])}), because the backup model took over when the main one "
                     "was busy. Don't compare this run with others; re-run with `run_app.py` (no fallback by default).", ""]
-        if len(results[m]["prompts"]) > 1:
-            out += [f"> ⚠️ **{METHOD_NAMES[m]}: documents were read with different prompts** "
-                    f"({', '.join(results[m]['prompts'])}), usually because a run stopped at the daily limit. "
-                    "Finish it with `run_app.py --resume` before comparing.", ""]
 
     out += per_type_section(results, methods)
+    out += group_sections(gt, results, methods)
     out += runs_section(runs)
+    out += usage_section(results, methods)
 
     # M2 decision (Gemini vs Tesseract). The team still writes the final decision in docs/.
     if "gemini" in results and "tesseract" in results:
@@ -317,7 +378,7 @@ def write_report(gt: dict, results: dict, runs: list[dict]) -> str:
     out.append("")
 
     out += ["## Validation flags per document", "",
-            "Issues found by the app's validation (`certikeep/domain.py`; any issue → status *needs review*).", "",
+            "Issues found by `validation.py` (any issue → status *needs review*).", "",
             "| File | " + " | ".join(METHOD_NAMES[m] for m in methods) + " |",
             "|---|" + "---|" * len(methods)]
     for file in gt:
@@ -343,24 +404,22 @@ def save_run(label: str, note: str, gt: dict, results: dict) -> None:
     """Store this run's scores (no names, no raw text) so later runs can be compared with it."""
     if not re.fullmatch(r"[A-Za-z0-9._-]+", label):
         raise SystemExit("--save-run label may only contain letters, digits, '.', '_' and '-'")
-    keep = ("documents", "models", "prompts", "accuracy", "overall", "correct_fields", "total_fields", "per_type",
+    keep = ("documents", "models", "accuracy", "overall", "correct_fields", "total_fields", "per_type",
             "expiry_dangerous", "dangerous", "dangerous_caught", "unreadable_total", "unreadable_flagged",
-            "avg_latency")
+            "avg_latency", "usage")
     from datetime import datetime
     run = {"label": label, "date": date.today().isoformat(), "saved_at": datetime.now().isoformat(timespec="seconds"),
            "note": note, "dataset": dataset_info(gt),
-           "methods": {m: {k: r[k] for k in keep} for m, r in results.items()}}
+           "methods": {m: {k: r[k] for k in keep if k in r} for m, r in results.items()}}
     for m, r in results.items():
         if len(r["models"]) > 1:
             print(f"warning: {m} mixes models ({', '.join(r['models'])}) — this run is not comparable with others")
-        if len(r["prompts"]) > 1:
-            print(f"warning: {m} mixes prompts ({', '.join(r['prompts'])}) — finish the run with run_app.py --resume")
     RUNS_DIR.mkdir(parents=True, exist_ok=True)
     path = RUNS_DIR / f"{label}.json"
     if path.exists():
         print(f"(overwriting existing run {path.name})")
     path.write_text(json.dumps(run, indent=2), encoding="utf-8")
-    print(f"Saved run '{label}' to experiments/runs/{path.name}")
+    print(f"Saved run '{label}' to {path}")
 
 
 def main() -> None:
@@ -368,11 +427,25 @@ def main() -> None:
     ap.add_argument("--save-run", metavar="LABEL",
                     help="save this run's scores in experiments/runs/LABEL.json for before/after comparison")
     ap.add_argument("--note", default="", help="short note stored with --save-run (what changed)")
+    ap.add_argument("--dataset", metavar="DIR",
+                    help="evaluate another document set laid out as DIR/ground_truth.csv, DIR/out/ (documents), "
+                         "DIR/results/<method>/, DIR/runs/ -> DIR/RESULTS.md (e.g. experiments/synthetic)")
+    ap.add_argument("--common", action="store_true",
+                    help="score only documents that every method has a result for (fair before/after when a run "
+                         "was cut short, e.g. by the daily API limit)")
     args = ap.parse_args()
+    global RUNS_DIR, RESULTS_DIR
+    report_path = EXPERIMENT_DIR / "RESULTS.md"
+    if args.dataset:
+        import common
+        base = Path(args.dataset).resolve()
+        common.GROUND_TRUTH, common.SCANS_DIR = base / "ground_truth.csv", base / "out"
+        common.RESULTS_DIR = RESULTS_DIR = base / "results"
+        RUNS_DIR, report_path = base / "runs", base / "RESULTS.md"
     from common import GROUND_TRUTH
     if not GROUND_TRUTH.exists():
         raise SystemExit("Create experiments/ground_truth.csv first (copy ground_truth.example.csv)")
-    gt = load_ground_truth()
+    gt = load_ground_truth(GROUND_TRUTH)
     if not gt:
         raise SystemExit("ground_truth.csv has no rows (rows starting with # are ignored). Add one row per scan.")
     from common import SCANS_DIR
@@ -381,6 +454,13 @@ def main() -> None:
         print(f"warning: no scan file for {', '.join(absent)} — left out of the evaluation")
         gt = {f: row for f, row in gt.items() if f not in absent}
     workers = load_workers()
+    if args.common:
+        have = [set(load_records(m)) for m in METHODS if load_records(m)]
+        keep = set.intersection(*have) if have else set()
+        dropped = [f for f in gt if f not in keep]
+        if dropped:
+            print(f"--common: {len(dropped)} document(s) left out because a method has no result for them")
+        gt = {f: row for f, row in gt.items() if f in keep}
     results = {}
     for m in METHODS:
         records = load_records(m)
@@ -390,7 +470,8 @@ def main() -> None:
             print(f"warning: {m} failed (API/network error) on {', '.join(errored)} — left out; re-run that file")
             records = {f: rec for f, rec in records.items() if f not in errored}
         if not records:
-            print(f"(no results for {m} — run run_{m}.py first)")
+            if m != "app-before":
+                print(f"(no results for {m} — run run_{m}.py first)")
             continue
         missing = [f for f in gt if f not in records]
         if missing:
@@ -410,11 +491,11 @@ def main() -> None:
     if args.save_run:
         save_run(args.save_run, args.note, gt, results)
     report = write_report(gt, results, load_runs())
-    (EXPERIMENT_DIR / "RESULTS.md").write_text(report, encoding="utf-8")
+    report_path.write_text(report, encoding="utf-8")
     summary = {m: {k: v for k, v in r.items() if k not in {"rows", "records"}} for m, r in results.items()}
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     (RESULTS_DIR / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    print("Wrote experiments/RESULTS.md and experiments/results/summary.json")
+    print(f"Wrote {report_path} and {RESULTS_DIR / 'summary.json'}")
 
 
 if __name__ == "__main__":

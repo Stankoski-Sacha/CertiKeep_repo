@@ -1,0 +1,66 @@
+{
+  "file": "bgetem_029.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "certificate",
+  "handwritten": true,
+  "mrz_checks": {},
+  "fields": {
+    "worker_name": {
+      "value": "Julie Pereira",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2019-01-09",
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": "2022-11-25",
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_number": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country_code": {
+      "value": null,
+      "confidence": "low"
+    },
+    "date_of_birth": {
+      "value": null,
+      "confidence": "low"
+    },
+    "sex": {
+      "value": null,
+      "confidence": "low"
+    },
+    "address": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "latency_s": 1.3,
+  "usage": {
+    "prompt_token_count": 2288,
+    "candidates_token_count": 234,
+    "total_token_count": 2522
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"certificate\",\n  \"handwritten\": true,\n  \"mrz\": null,\n  \"worker_name\": {\n    \"value\": \"Julie Pereira\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"forklift\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"09/01/2019\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"renewal_date\": {\n    \"value\": \"25-11-2022\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"30-11-1975\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

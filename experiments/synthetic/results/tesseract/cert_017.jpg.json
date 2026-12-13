@@ -1,0 +1,27 @@
+{
+  "file": "cert_017.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "first_aid",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": "2020-03-08",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 93.7,
+  "ocr_word_count": 20,
+  "latency_s": 0.85,
+  "raw": "Riverside Training Centre\nFirst Aid Certificate\nMEHMET SANTOS\nm on 30/04/1999\nDate of training: 08.03.2018\nValid until: 08/03/2020\nN° 818378\n"
+}

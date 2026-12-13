@@ -1,0 +1,27 @@
+{
+  "file": "cert_024.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 54.9,
+  "ocr_word_count": 161,
+  "latency_s": 2.74,
+  "raw": "+ a» m. Bildungszentrum Saar-West ©\nx 2 a + + + nr\n7 = + : . 4\nROTEEHNISCH UNTERWEBSENE PER\n=, | 2‘ Hiermit wird bescheinigt, dass WE |\n| 5 Elif Rossi.\n1 \\ « geboren am 06/07 1971 di\n* 4 5 die Schulung erfolgreich abgeschlossen ae *\n— 4 “Elektrotechnisch unterwieséne Person >\nI À : ! 4\n7 + 1 u\n* % “ Sc iosdaum, ae 271209. + tr + à tu oie\nia A 11102 ‘à\na” er H . a.\nFH | : à 4 . i\nLi : + : . =\n* à. = y Dot! um sin à en « ee : Li N ee we\n} 2 * 4 a . . .ı 5 ”\n; . | : - 3 | +\n|. . . * ’ ++\n+ u } + !\nAUS él inilMmmbruck, am 16/12/2019 Petit, |\n; 3 R \" Ausbilder # 3\n"
+}

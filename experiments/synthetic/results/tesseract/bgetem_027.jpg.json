@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_027.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 39.5,
+  "ocr_word_count": 358,
+  "latency_s": 8.71,
+  "raw": "ze à é Pr a\n+ ® Es : Ausbildung Zusatzausbildung Fortbildung /Unterweisun gr =\n4 nn nn ee SS Frau Herr = LÉ OF. 4 O3- LEE FM Fahrzeug: “See Sore - ee EA RT A ee. Pr Far\n4 _ tg: en vents er ee  --moistals Gabelstaplerfakrer(inknach den Vorgaben des DGUV = ren ee ; een. nenn ni one ee ee STE ay aoa\nae: a ae Xe & ~~ **Ciundsatzé¥ 308-007 Ausbildung uréBéauftragung derFahrer“ “= ARE RE nn a nie\n5 En ee = re à von Flurförderzeugen mit Fahrersitz und Fahrerstand“ ausgebildet  Aribaugerät/ Anhänger. — = = —~30-— b= 0 CO Be. Inn\n‘ u; = EES ERP RE EEE NE Se Te a a u u De TER Tempel dühterschrift ~~\nao N * x * ge ae\n- Re | SS z 2 ’ Betriebsbereich: . oe Et ARE TRI\né * = Fee 5 . rence Ste Typ: 20. T= “a : ; oo dos nt Fo eee\n# x we 2 Herstelle: Typs a RS\n+ AA 8 % Datum . Ausbilder am: \"ee Re\nx Fe . * vertrautgemachtworden. … ® Sp Datum 5 Sep: Stempéll Untétschrift\na ER * où Metz 4 RES\na ae PR Fahrzeug: = RE BS 3\nww Leura. Santos sss tential SRY AOE ica acs pt a rect cag Mises a es\nSe a ee ace A ee\nRE Se ae RÉ a ARS DAME DRE NE a SEE MS ee ee ES eS CCC\nge ee a ~ =~ Lu . u mee se the u Ei ee Sa RR a ee\nie a 31.07.1981 _ + 5 = . ~ Betriebsbereich: #7 ~ . ts Fa Oe Pa.\nRe Geburtsdatum u an on 2 ere nn - ane w a mn en es er ne ae RR SB\nte ER Santos + 06-04-2019 K Banker ae ae = —\na FA 7° Unterschrift des Inhabers Datum = r Ausbilder Datum ®# Ausbilder Datum Es Stempe tind ‘Untexschrift\n4g. Synthetic t68t docugerte Bicep experiment- not a real certificate —- ae se ~~ .ä ~ — «= 7 - SER oe = aah\n"
+}

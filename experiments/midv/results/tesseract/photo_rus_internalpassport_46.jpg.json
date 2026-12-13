@@ -1,0 +1,27 @@
+{
+  "file": "photo_rus_internalpassport_46.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 41.3,
+  "ocr_word_count": 622,
+  "latency_s": 8.32,
+  "raw": "fé eo # em, 2 7\na . -\na ; 7 Pr ‘\n7, \\\n- J uf oo. iu\n¥ a . Pa : * = ~ 2\nie ae >\nae\n+ = .\n5 Sea tt u i\nmé ™ > IL “a „oc we :\n| Ti 60 ~~\na Des” BR car ere \"\nVE gh QE, 3980 > Qa\n= ah Br yt 0: 52 €\nA 70 . 0 P\nSS ov” me\n= Ss à * tg\nee OL 7 +\n2 N f a “>\nvy * .\naf , & € N *\n+\nN - | €” é \\ a i w . ‘ 2 + vr \\\nA % - > :\nLi ‘ Er N EN ‘ ww > e; v\nè ’ % x find +\na. ee f » ® x * = 5 £ f % . ‘ 4\n5 + N TU. 2 . * ’\n> * à mee N : $ € k\n: > a. +.\n. 2 | h, p + Pa „> x x N C : ’ + * ©\n. > À u ) a F + « 4 2\nI + Re y 4 4 , eg, “2 ae ‘ an\n! N + j 4 et iD N ; er m ya a\n» ‘ ‘ ‘ abe TY . . x u 6 = , .\na : } . « n. © . N a‘ à , ay\nà A ‘ ‘ — . . A N à x\n> à he \" |\nri \" Malte ds 4 : cg 4 . + * En ole à\n| # à j Ri 3 . “à » yo ; . , , es > By A\n* . we k ace + à‘ x * \" \" . + x 2\nÿ ue %, a, N a ie. à\n% “ 4 4 “ ar et a ae a À\nÀ 4 \"a FR, en PAL. em ua t* i a .\n“à 4 4 « tak on at * o* À * N ‘ À : x 5 ré ' ; x à\n\\ * In \" & Ÿ bs ’ 3 > + : ie à rh » « ty iH\n4 3 + ' 4 €” + D \" * «in i À h ne Y\nÀ « be m ; y an, ‘ e\n° a J s 4 Br) & $ 6\n/ 3 u. 1e i aS De +m % k a à |\n4 4 . u > M au { à .\nN |’ a à . à 4 * k à x 4 i” * &\n. % ; Mc ay N . \" w RW Le\nm : ” a N 4 % “ x\nà \" és, © té “4, . x ® & y .\nLt Ks 7 ‘ Va 4 iy x . a r \" = a. à\nNON ER « * : ds 7 ha à a D 5 ‘ tm\" ee\nN en sa Ne \\ # \\ a : = ® BR : EN » 4 * ou wi\nRUN | N u” ¥ 4 as = i a ® % ie wa 3 ae Wr à Ss\n' Le x Pty NEL a” ue A + N u un a ù u ny \\ à wi SR, fe oy == toes N =\n| UN St bib à N a Ce er er . Se tao 4 ee\nSR NS \"a + X né à i N M : a . ae » Wr x\n"
+}

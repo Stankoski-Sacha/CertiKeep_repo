@@ -1,0 +1,27 @@
+{
+  "file": "scan_est_id_90.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 30.6,
+  "ocr_word_count": 24,
+  "latency_s": 2.83,
+  "raw": "aa. . Le es Pe ao eee\nee ee a + Cc. r es\na : se oe\n+\nA :\n‘ .\n:\n"
+}

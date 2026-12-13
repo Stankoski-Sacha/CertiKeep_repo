@@ -1,0 +1,27 @@
+{
+  "file": "cert_056.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "crane",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2025-02-15",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 93.1,
+  "ocr_word_count": 41,
+  "latency_s": 0.99,
+  "raw": "Centre de Formation Alzette\nNous certifions que\nPaul Martin\nné(e) le 22 juin 2002\na suivi avec succès la formation\n« Conduite de Grue »\nDate de formation: évrier 2025\nValable &)\nFait à Esch-sur-Alzette, le 15 février 2025 Santos\nFormateur\n"
+}

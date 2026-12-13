@@ -1,0 +1,27 @@
+{
+  "file": "cert_008.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "crane",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2021-01-18",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 94.5,
+  "ocr_word_count": 34,
+  "latency_s": 0.84,
+  "raw": "Formapro Sud\nNous certifions que\nMehmet Moreau\nné(e) le 18 janvier 2004\na suivi avec succès la formation\n« Conduite de Grue »\nDate de formation: 18-01-2021\nFait à Esch-sur-Alzette, le 01-02-2021 Bianchi\nFormateur\n"
+}

@@ -1,0 +1,27 @@
+{
+  "file": "scan_alb_id_90.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 41.8,
+  "ocr_word_count": 9,
+  "latency_s": 2.9,
+  "raw": "‘ es\nlee\n: ioe a\nNS &\na\n"
+}

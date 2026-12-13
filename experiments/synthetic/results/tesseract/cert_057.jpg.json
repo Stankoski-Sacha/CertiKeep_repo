@@ -1,0 +1,27 @@
+{
+  "file": "cert_057.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "electrical",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 89.8,
+  "ocr_word_count": 24,
+  "latency_s": 0.97,
+  "raw": "Atlas Work Safety Ltd\n\nElectrical Safety Clearance\n\nTIAGO MEYER\n\nborn on 03-11-1967\n\nDate of training: 0412018\n\nValid until: /-04-2021\n\nN° 689337 VALI DE\n=\n"
+}

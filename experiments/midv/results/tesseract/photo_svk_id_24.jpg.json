@@ -1,0 +1,27 @@
+{
+  "file": "photo_svk_id_24.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 73.6,
+  "ocr_word_count": 665,
+  "latency_s": 10.74,
+  "raw": ".. „ he\nnent boundaries detection, the PONowing covrdirste mined only Latin et Pa ét BE / stra, my\nmodelling has been performed, Bis aTIAtS normal chine-re ndabie : u (MRZ men re yg poires “eng dt ©\nruth = document boundarten quadrangle from Visible were « onsidered An an input to the ox FR autre . . te,\n\n> = - tem, cach field was cropped acc ordin o the combined Hoy ‘ ary\nRX; X, W, (0,0°1 Ji Vie {1,2,3, 4), «1» ground truth of déc nem er y coordinates and Penge s\ndenotes a normal] distributio template text field coordinates, with additional Mar gine gs Pi,\n11 identity matrix, and Cisa mn, Wu two- on each side equal to 10% of the smallest dimension of Meta ha\ndistribution. As all frames Standard deviation the text field. As in the previous experiment, each text \"hey fi\nsolution, for the sake m . in the dataset have field cropping size corresponded to 300 DPI resolution “Ve, h\nixels. ‘ mplicity OS will be The recognition was performed using open-source li- Mary, li\ndescribed noise applied braries Tesseract 3.05.01 [31] and GNU Ocrad 0.26 [32] be 2\nrojective restoration” or fo the document using default parameters for English language. A relaxed \"eg 4\nas before, for rns y OCument images evaluation metric in form of a Normalized Levenshtein : Vie,\n). Then, the face deteetlon aes (See ex- Distance [33] was used to demonstrate the relative Zeh\nng the mens, en na lgorithms were amount of OCR errors: es\nwi = vo,w)= 2- Ievenchtein(r, w) : (2) co,\na ne & |7|+|]+ levenshteiner. w) ess\n; re < = where r is the recognition result string, and w is the cor- a;\n: 2 À fu SET rect text field value provided in the ground truth. ns\nA Se _The character Comparison was case-insensitive and u\n= mu, latin letter O was treated as equal to the digit 0. Table 4 y\nae > ne € ARTE ibe obtained results. |\n£ i= = able 4. Text field OCR evaluation results\neee : Field group | Unique | Images\nLu je ae fields _|_in total\n= [Num. dates [91 | 17735 | 03598 | 0.5856\nored document images for the ground [Doc. num. | a8] 9329 0.4222 0.6769\n7 ON) and after unplying eoordimare | Meines N sel une zes\n(red, o=50 px) [Latin names 1777 79 | 15587 | 0.4433 | 0.506\n>S the face detection results with In order to evaluate the robustness of the text extrac-\ncufication. ane technique as with face\n: tt ‘te... u 2 “4 10n\n/ — dlib | … 23: 9° 77 Yeseend _ + ¥<\n/ --- OpenCV mn © à — im-\nnn r iz ? on = — : stor-\nee = OS 2 Te — #0}\nSa —f . eo NT299371 vo D cote lyze\n| ih - Kosice” ss 4 1 ccu-\n60 SY 10 . en N\nstandard deviation (px en Per F7 > va\nth noisy prior document : = —\ntion The aim of the last series of experiments was to eval-\n1: :\nfrontal face detectors uate a full document recognition system's accuracy on\nire detected in rectified | Original MIDV-500 video clips, which are also provided\noriginal frames. Both along with extracted frames. For this purpose, a commer-\nor document bounda- | Cial Video stream recognition system Smart IDReader\nven input frames res 2.1.0 was used that is described in detail in [25].\nFe : \" \"\nThe recognition was performed using \"out of the box\nSmart IDReader configuration without additional parame-\nter tuning. Each of 500 video clips was passed to the sys-\nwe have separately | tem as an ordered series of frames and then the final\ngroups: document recognition result was taken for evaluation. Moreover, for\nnents (which con- | each of the video clips we specified a document type\nComputer Optics 2019, 43(5)\n"
+}

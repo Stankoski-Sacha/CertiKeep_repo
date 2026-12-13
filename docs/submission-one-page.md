@@ -36,15 +36,19 @@
 
 **What the experiment does not show.** [N] documents is a small sample; one document can change the result. We tested only the layouts we had access to.
 
-## Cost estimate — 30 Nov 2026
+## Cost estimate — updated 12 Dec 2026
 Experiment: €0 (Gemini free tier, Tesseract is open source, Apache-2.0: https://github.com/tesseract-ocr/tesseract/blob/main/LICENSE).
 
-**Per document (measured).** We measured the tokens Gemini reports for every call on our 12 test documents, with
-the app's model `gemini-3.5-flash-lite` and the app's prompt: on average **1,310 input and 142 output tokens** per
-document (max 1,783 in total; the 2-page letter used 1,752). At the paid-tier price of $0.30 per 1M input and
-$2.50 per 1M output tokens ([Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), checked 30 Nov 2026):
+**Per document (measured, checkable).** Every Gemini call saves the token counts Gemini reports (`usage` in each raw
+result, committed in `experiments/*/results/`). The app as it ships (model `gemini-3.5-flash-lite`, prompt with
+the December fixes) used on average **2,286 input and 258 output tokens** per document over 96 synthetic
+certificates (max 2,679 in total). At the paid-tier price of $0.30 per 1M input and $2.50 per 1M output tokens
+([Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), checked 05 Dec 2026):
 
-- 1,310 × $0.30 / 1M = $0.00039 input + 142 × $2.50 / 1M = $0.00036 output → **≈ $0.00075 per document** (max $0.00086)
+- 2,286 × $0.30 / 1M = $0.00069 input + 258 × $2.50 / 1M = $0.00065 output → **≈ $0.0013 per document**
+
+Other runs, same price: team certificates $0.0010, ID documents $0.0015 per document. All figures are computed
+from the raw outputs by `experiments/final_report.py`; see [`docs/final-results.md`](final-results.md).
 
 **Per company per year.** A company with 100 workers tracks about 300 certificates; most are valid 2–5 years,
 so it uploads roughly 60–150 documents a year (assumption, to confirm in interviews). The last row is a heavy case
@@ -52,16 +56,16 @@ so it uploads roughly 60–150 documents a year (assumption, to confirm in inter
 
 | Documents | Input tokens | Output tokens | Cost per year |
 |---|---:|---:|---:|
-| 60 / year | 78,600 | 8,520 | $0.05 |
-| 150 / year | 196,500 | 21,300 | $0.11 |
-| 2,400 / year (200 / month) | 3,144,000 | 340,800 | $1.80 |
+| 60 / year | 137,160 | 15,480 | $0.08 |
+| 150 / year | 342,900 | 38,700 | $0.20 |
+| 2,400 / year (200 / month) | 5,486,400 | 619,200 | $3.19 |
 
 AI cost is negligible. Hosting (≈ €7/month for one small server with backups, shared by many customers) and support
 are the real costs. Full costs, price and data protection: [`docs/m4-summary.md`](m4-summary.md).
 
-Earlier version (28 Nov): 1,700 input / 700 output tokens were estimated, with the price of Gemini 3.6 Flash (the
-app's backup model). Measured output is 5× smaller and the main model is cheaper, so the cost per document dropped
-about 5×; the conclusion (AI cost is negligible) is unchanged.
+History: 28 Nov estimate 1,700 / 700 tokens (backup model's price); 30 Nov measurement 1,310 / 142 tokens on 12
+documents (raw data not committed). The prompt has grown since (ID documents, handwriting, refresher dates), so a
+document now costs about 1.8× the 30 Nov figure; the conclusion (AI cost is negligible) is unchanged.
 
 ## Architecture
 
@@ -81,7 +85,7 @@ flowchart TD
     DB --> X[Reminders + audit export]
 ```
 
-Rules implemented in `certikeep/domain.py` (the experiment uses the same code): a certificate never turns green on the model's word alone; it needs no validation issues **and** a person's confirmation, which is recorded with name and time.
+Rules implemented in `experiments/validation.py`: a certificate never turns green on the model's word alone; it needs no validation issues **and** a person's confirmation, which is recorded with name and time.
 
 ## Limitations and when we would switch
 1. Small sample of real documents; layouts from other training providers may behave differently.

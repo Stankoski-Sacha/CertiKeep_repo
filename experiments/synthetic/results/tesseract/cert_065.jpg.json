@@ -1,0 +1,27 @@
+{
+  "file": "cert_065.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 50.0,
+  "ocr_word_count": 185,
+  "latency_s": 3.24,
+  "raw": "LU 1 LL: LA LA UE LA LA, | . - er“ ” LEA, 4 LA + ar. LA LA\n777 77 eee —\naa ax ‚Bildußgszentrum Saar-West © à.\n\n* * g\ni Hiermit wird bescheinigt, dass i]\nD t a M 4\n\" * * . : . * |\n| : PT die SchaluggPrfolgreich abgeschlossen hg ‘os *\"” H'\n. 1 &\n| j “Elektrot@@hnisch unterwiesene Person”, + |\në . Schuffingsdatumn: 30-03-2020 =: |\n* q q \"2 3 .\n| | ¢ 8:\n* . ‘ u\nm H > . à + 4\n[| * + f .\n* 4 :\nLA ® FA !\nN $ é h; ft\n; . + .\n: ‘ | .\n4 LA * = )\ni] * *\nME + À * +\n\naf À its ate ris 4 A LE eel\nH  Aus#estellt in To, am 02/0912 orvart 1 *\n| s ; * I Ausbilder : Le +\n\nee tee à on a Meee okt)\n4 4 : à ;\n\nf “ g ; a im,\n* .* A\n"
+}

@@ -1,0 +1,27 @@
+{
+  "file": "cert_064.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "asbestos",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": "2027-05-23",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 93.9,
+  "ocr_word_count": 24,
+  "latency_s": 0.8,
+  "raw": "Riverside Training Centre\nAsbestos Awareness\nSARA KLEIN\nborn on 10 December 1962\nDate of training: 23 May 2024\n| Valid until: 23/05/2027\nN° 486945\n"
+}

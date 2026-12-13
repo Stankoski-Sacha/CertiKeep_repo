@@ -1,0 +1,66 @@
+{
+  "file": "bgetem_010.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "certificate",
+  "handwritten": true,
+  "mrz_checks": {},
+  "fields": {
+    "worker_name": {
+      "value": "Noah Jansen",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2022-09-21",
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "renewal_date": {
+      "value": "2024-11-08",
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_number": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country_code": {
+      "value": null,
+      "confidence": "low"
+    },
+    "date_of_birth": {
+      "value": null,
+      "confidence": "low"
+    },
+    "sex": {
+      "value": null,
+      "confidence": "low"
+    },
+    "address": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "latency_s": 1.38,
+  "usage": {
+    "prompt_token_count": 2288,
+    "candidates_token_count": 234,
+    "total_token_count": 2522
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"certificate\",\n  \"handwritten\": true,\n  \"mrz\": null,\n  \"worker_name\": {\n    \"value\": \"Noah Jansen\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"forklift\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"21-09-2022\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": null,\n    \"confidence\": \"low\"\n  },\n  \"renewal_date\": {\n    \"value\": \"08/11/2024\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"24-02-1984\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

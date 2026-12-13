@@ -1,0 +1,27 @@
+{
+  "file": "cert_006.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "asbestos",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 74.0,
+  "ocr_word_count": 20,
+  "latency_s": 1.01,
+  "raw": "Northgate Safety Academy\nAsbestos Awareness\nYASMIN SANTO\nborn on O8/045\n4\n\nPp\nDate of trag Pp -N5- =)\nVahd untl\n"
+}

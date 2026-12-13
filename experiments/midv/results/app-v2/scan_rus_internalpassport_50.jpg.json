@@ -1,0 +1,26 @@
+{
+  "file": "scan_rus_internalpassport_50.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "ЯКУСИК ЭММАНУИЛ ФЕДОСИЕВИЧ",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.26,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"ЯКУСИК ЭММАНУИЛ ФЕДОСИЕВИЧ\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The document is an identification document or personal card, not a training certificate, medical fitness certificate, or licence.\"\n}"
+}

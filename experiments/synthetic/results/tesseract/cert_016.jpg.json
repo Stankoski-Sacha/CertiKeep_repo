@@ -1,0 +1,27 @@
+{
+  "file": "cert_016.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "scaffolding",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": "2027-09-20",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 89.4,
+  "ocr_word_count": 15,
+  "latency_s": 0.88,
+  "raw": "Bildungszentrum Saar-West\nGerüstbau-Befähigung\nLUCA DUBOIS\ngeboren am 17/12/1996\nSchulungsdatum: 20/09/2024\nGültig bis: 20-09-2027\nN° 994095\n"
+}

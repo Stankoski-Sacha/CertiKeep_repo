@@ -1,0 +1,27 @@
+{
+  "file": "cert_063.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "working_at_height",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2026-02-17",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 91.4,
+  "ocr_word_count": 39,
+  "latency_s": 0.95,
+  "raw": "Formapro Sud\nTRAVAIL EN HAUTEUR\nNous certifions que\nChloé Meyer\nné(e) le 14/05/1997\nivi avec succès la formation\nvail en Hauteur »\nDate de formation: 17 février 2026\nValable jusqu'au: 17102/2029\nFait à Luxembourg, le 06-03-2026 No vak\nFormateur\n"
+}

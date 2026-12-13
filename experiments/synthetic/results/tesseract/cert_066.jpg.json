@@ -1,0 +1,27 @@
+{
+  "file": "cert_066.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "medical_fitness",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2025-09-23",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2027-09-23",
+      "confidence": "high"
+    }
+  },
+  "ocr_mean_confidence": 94.0,
+  "ocr_word_count": 45,
+  "latency_s": 0.98,
+  "raw": "Centre de Formation Alzette\nERTIFICAT D'APTITUDE MEDICAL\nNous certifions que\nRui Rossi\nné(e) le 18 août 1985\na été examiné(e) et déclaré(e) apte au poste de grutier\n\nDate de formation: 23-09-2025\nProchaine visite: 23 septembre 2027\nFait à Wiltz, le 12.10.2025 Lambert\nMédecin du travail\n"
+}

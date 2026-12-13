@@ -1,0 +1,27 @@
+{
+  "file": "photo_est_id_62.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 35.9,
+  "ocr_word_count": 175,
+  "latency_s": 6.51,
+  "raw": "oe 0\n; ne\na Se\nET RS\nan\nenter eee\n[5\n0.0.\nee\nSN\nUTUNNistus À Bo a\na . i Ps —\nE.. = De u ER\nEn PRET\n— \\ vat 21 haw 01.02.1974\nVs (it RO\n5 : 2 He 37402014605\nds s A bs États\n‘3 3 AA0572682\n£4 KALS 2602 7 Aminen crime\nEt; a g ; 12.07.2024 HAWIAIA ALCOA). LDS KARATE => ==\nfee ee” eee ae fa || Chee: Pa ae ee = is\nee: ar x de tigre RCA à AT i KEANE À Ba Re CRE\nSe ı u EMA # REN ee, à\nie  e\" SE RU 2 We N an a à\ni ey 4 ie TG N A 7. Fi Wey =\na Pt ge ee Me 5 #7 ER + oo # p 2\n; + ha RS) a * \"4\nHN or ee ES eS. \"Py\nER; aa mn a Es =:\n. + F fe\n4 EF. AN = |\n; ; Een a > 5\nae pee N\n"
+}

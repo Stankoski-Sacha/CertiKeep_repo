@@ -1,0 +1,26 @@
+{
+  "file": "photo_srb_passport_81.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "RISTOVSKI RADIVOJE",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2016-12-12",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2026-12-12",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.7,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"RISTOVSKI RADIVOJE\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2016-12-12\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2026-12-12\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"The document is a Republic of Serbia passport, not a worker training or medical certificate.\"\n}"
+}

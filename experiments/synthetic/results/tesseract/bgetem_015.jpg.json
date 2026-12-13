@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_015.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 43.8,
+  "ocr_word_count": 110,
+  "latency_s": 3.17,
+  "raw": "Ausbildung Zasatzausbildung Fortbildung / Unterweisung\nBe RG TE nn —\nin als GabebstagiertannerQn) nach des angaben den DGLN\nj Geo 000 Auiktung wad Beaetragueg der Faire\nà on Pralinen mein Forez und Fabmenstnnd” ausgeben = Anbaugenät ae u 18-01-2024\n” und wi der tesbmmungspemates bedenung des Gabetilazters Datum TumpelundUnenchik\n5 unten Still m RX za nn\ni een VE 42.\nDatum kunbider Li 21 12 2024\nverras gemacht worden. Datum npelunduntenchut\non Trier\n, , DE\n‘Wor und Zurame (lage bow. Outer) (eager aE nn uu Srempel und Une\n27-02-1750 Betrababervict: Oo\nGeburts\n£. Thil! 11/01/2023 A. Roth Fr\nUnterschrift es Inhabern Dam Austen Datum hunbicer Datum Sempel und Umemchet\n"
+}

@@ -1,0 +1,27 @@
+{
+  "file": "cert_051.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "crane",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "1968-12-01",
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": "2024-01-05",
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 92.8,
+  "ocr_word_count": 16,
+  "latency_s": 0.79,
+  "raw": "Bildungszentrum Saar-West\nKranführerschein\nFELIX LECLERC\ngeboren am 1. Dezember 1968\nSchulungsdatum: 5. Januar 2024\nN° 523628\n"
+}

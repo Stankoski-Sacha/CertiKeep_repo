@@ -1,0 +1,27 @@
+{
+  "file": "cert_062.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2026-04-15",
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": "2031-04-15",
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 73.3,
+  "ocr_word_count": 46,
+  "latency_s": 1.24,
+  "raw": "Atlas Work Safety Ltd\nFORKLIFT OPERATOR TRAINING\nThis is to certify that\nPedro Hoffmann\nLeur op 22077 102\nhus sucvessfully completed the training\n“Forklift Operator Training”\nDate of traning: 15 April 2026\n‘Vailitd Until: 15 April 2031\nIsaued in Saaaltiidckien. om SAME Fe er er he\n"
+}

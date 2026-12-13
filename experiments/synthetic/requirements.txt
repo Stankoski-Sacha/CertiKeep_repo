@@ -1,0 +1,4 @@
+augraphy==8.2.6
+pillow
+numpy
+opencv-python

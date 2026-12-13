@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_012.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 39.3,
+  "ocr_word_count": 171,
+  "latency_s": 4.18,
+  "raw": "3 | Anbikung mme) L Fortbildung / Unterweisung\n< nee ne en So rm + > wiesen in Tara\n5\na. Grentsélres 108000 Autumn und Breetragung des Frs i = * +: %\n- ER, nantaise oies see vi -” = _\n| 4 wed mt de Dewimmuagugemuiies Badinoung des Gabewupies N Pt we s wr #\n: j ne Ps + *\n7 | Beratabeiche —\n. À ’ . 2\nhe = X = + “EL ._  w__ = bd . + 7 > = * 5\n4 . one L 4 a eer\nes - 7 vera gemachemunden. + RE * = - + ge ae -\nPOR te oe le eaves ” ge 2 ee |\nnn Lx - N a ee eu en . ir ee RE,\nFREE ren mae Shem: Ca ee De\nLi\nae oe 4 aa 2e war AR Pot en mm AS\ndesihuben |) . Aunbikier Datum ¥ £ , anbide À ml und Umer\n+\n| ‘ Li -* | $\n"
+}

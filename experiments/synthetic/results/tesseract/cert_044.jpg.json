@@ -1,0 +1,27 @@
+{
+  "file": "cert_044.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "medical_fitness",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 94.5,
+  "ocr_word_count": 13,
+  "latency_s": 0.82,
+  "raw": "Institut Sécurité Moselle\n\nCertificat d'Aptitude Médicale\n\nCertificat d'Aptitude Médicale\nJansen\nMédecin du travail\n"
+}

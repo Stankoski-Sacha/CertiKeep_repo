@@ -1,0 +1,27 @@
+{
+  "file": "photo_esp_id_03.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 35.6,
+  "ocr_word_count": 365,
+  "latency_s": 8.73,
+  "raw": "4% ME > .\nMs Be arte ee SUEZ\nh 4 DR if PUIS CE. M As 4. ar LP a\n\"J (ME ie 2 ER\nP's EHE FA Fos RR om\n7: FREE wa. ie chy GS Ges\nà vars + te Re EIER tly aa ite .\n‘Urs LLY, Se oe GN |\nBr So... SE x a SE SG wag Fu\n# 7 RATE à N z\nsu] 99 a),\na 69 9 EN ME AE no fe a\n«3 ie à u”\nSp; 202 Le\n: ASE AN IS, aN. a i SSL 43 ‘\nCf . Bo:\now UH Hi di! res ne D “4 Pe ne FES ER\nh Bi UN { EL 0\nVu | If: fi Ay 4) Ja BR 3 4 A N\nER Qi BRAUN, 5 A x « re sale AA EE ale er EU À a “ 7 a X A a ETES “te FE ÿ DR SON 3\ngt % fi A: yt i! rs A J Be ae FR AE en far dits fs wh ie? eye ee fs ee :\n: ny ios iN 4 ete , rh 4 4 le a fat iR HE nat a ur ‘ A 7 Ba ! FRE hs nts 7 Et FE 2\nFe Due iy ae han ne one Hu BEN A RT |\nni y 4 { iH is! fy iss a tae at a Naat lids FES Ay Var “i il (a 5 Dy \\ AE EN me ex\nei I Fl u die: Fer aad AREA ET HE AVE AE ay EE Pir #5\nCS POR “| if Fi 1} Hg it Be {re ph Py FA pe HER LH PRE La ie oF Sede at ee =. LA +\nML RE ye ee ae Bane est 4\nft HERE, RÉ en LÉ e's : ” ec rs m4 ae es 4 K ‘ +: \"fe a rd.)\nPs. RS 74 Pf 302 EEE = by À À. . i rit i f Pe *\nme 5 Jr pe By #4 | GE 2 * TA iS ha he\nPork xe au tg ;\ndj #4] EL\nvr N\n"
+}

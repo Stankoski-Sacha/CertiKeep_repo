@@ -1,0 +1,27 @@
+{
+  "file": "scan_aze_passport_90.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 33.1,
+  "ocr_word_count": 106,
+  "latency_s": 6.98,
+  "raw": ". at\nLo. > eee BEE IN Fos\n‘ ee mMmSUMmPC ME oo CO6A ne r\nie ee  —_ — — | —— oe : tee Fi\n: : ee es ee Side\nan pe linia ee es 7 Sows So\na a u nd nee\nes wi oa en een oe\nor en a oe at ex a, ;\n: ee a i Sa sis\nen a ee :\n; nn _ ae aS\na ee a = & me #\n3 ee\nen ee ee\n“\n)\n/\nÀ\n/\nf : ,\n| “\n. |\n| . :\n/ * © €\n"
+}

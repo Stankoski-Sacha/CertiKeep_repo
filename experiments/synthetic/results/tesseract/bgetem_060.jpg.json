@@ -1,0 +1,27 @@
+{
+  "file": "bgetem_060.jpg",
+  "method": "tesseract",
+  "readable": false,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 53.5,
+  "ocr_word_count": 35,
+  "latency_s": 1.33,
+  "raw": "EL Testenbädung tertbädung Unterwenung\nnn David Faber __ res\ny Stil» RX20\n} — im —\n» Ettelbruck —\nDavid Faber bitten 3 Te\n15-05-1975 —\n_D. Faber 22/01/2019 __M. Schuler _ — -o on\n"
+}

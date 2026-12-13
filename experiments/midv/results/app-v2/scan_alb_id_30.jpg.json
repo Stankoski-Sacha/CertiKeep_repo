@@ -1,0 +1,26 @@
+{
+  "file": "scan_alb_id_30.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": "Ardi Broci",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2016-08-20",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2026-08-20",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 1.49,
+  "raw": "{\n  \"readable\": true,\n  \"worker_name\": {\n    \"value\": \"Ardi Broci\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"2016-08-20\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"2026-08-20\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": \"This document is an Albanian identity card (ID card), not a training or work certificate.\"\n}"
+}

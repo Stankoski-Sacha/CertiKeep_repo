@@ -1,0 +1,27 @@
+{
+  "file": "cert_027.jpg",
+  "method": "tesseract",
+  "readable": true,
+  "fields": {
+    "worker_name": {
+      "value": null,
+      "confidence": "low"
+    },
+    "certificate_type": {
+      "value": "crane",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2020-07-28",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "ocr_mean_confidence": 86.8,
+  "ocr_word_count": 21,
+  "latency_s": 0.8,
+  "raw": "Formapro Sud\nConduite de Grue\nLUKAS JANSEN\nné(e) le 19 septembre 1997\nDate de formation: 28-07-2020\nValab or 28.07.2025\nbe\nPPROVER\n"
+}

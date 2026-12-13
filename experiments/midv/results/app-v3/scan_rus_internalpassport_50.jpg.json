@@ -1,0 +1,60 @@
+{
+  "file": "scan_rus_internalpassport_50.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "fields": {
+    "worker_name": {
+      "value": "ЭММАНУИЛ ЯКУСИК",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": "other",
+      "confidence": "medium"
+    },
+    "id_number": {
+      "value": "6812353092",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Russia",
+      "confidence": "medium"
+    },
+    "issuing_country_code": {
+      "value": "RUS",
+      "confidence": "medium"
+    },
+    "date_of_birth": {
+      "value": "1992-04-13",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": "С. РЫСЛИ МОРШАНСКОГО Р-НА ТАМБОВСКОЙ ОБЛ.",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 2.62,
+  "usage": {
+    "prompt_token_count": 2117,
+    "candidates_token_count": 380,
+    "total_token_count": 2497
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"worker_name\": {\n    \"value\": \"ЭММАНУИЛ ЯКУСИК\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": null,\n    \"confidence\": \"low\"\n  },\n  \"expiry_date\": {\n    \"value\": null,\n    \"confidence\": \"low\"\n  },\n  \"id_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"medium\"\n  },\n  \"id_number\": {\n    \"value\": \"68 12 353092\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Russia\",\n    \"confidence\": \"medium\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"RUS\",\n    \"confidence\": \"medium\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"1992-04-13\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": \"С. РЫСЛИ МОРШАНСКОГО Р-НА ТАМБОВСКОЙ ОБЛ.\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

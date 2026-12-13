@@ -1,0 +1,60 @@
+{
+  "file": "scan_rus_internalpassport_70.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "fields": {
+    "worker_name": {
+      "value": "VSESLAV IPATOVICH ZUBKOV",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "id_type": {
+      "value": "other",
+      "confidence": "medium"
+    },
+    "id_number": {
+      "value": "7104972066",
+      "confidence": "medium"
+    },
+    "issuing_country": {
+      "value": "Russia",
+      "confidence": "medium"
+    },
+    "issuing_country_code": {
+      "value": "RUS",
+      "confidence": "low"
+    },
+    "date_of_birth": {
+      "value": "1984-10-24",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": "Г. ЧЕЛЯБИНСК",
+      "confidence": "low"
+    }
+  },
+  "latency_s": 2.97,
+  "usage": {
+    "prompt_token_count": 2117,
+    "candidates_token_count": 370,
+    "total_token_count": 2487
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"worker_name\": {\n    \"value\": \"VSESLAV IPATOVICH ZUBKOV\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"medium\"\n  },\n  \"id_number\": {\n    \"value\": \"7104972066\",\n    \"confidence\": \"medium\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Russia\",\n    \"confidence\": \"medium\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"RUS\",\n    \"confidence\": \"low\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"1984-10-24\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": \"Г. ЧЕЛЯБИНСК\",\n    \"confidence\": \"low\"\n  },\n  \"notes\": \"Address field shows place of birth instead of residence.\"\n}"
+}
