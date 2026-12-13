@@ -21,6 +21,10 @@ experiments/results/*/real_*
 # Real (redacted) documents: never committed. Name them real_*.
 experiments/scans/real_*
 
+# BG ETEM forklift forms filled in by the team: the official form (BG ETEM S271) may not be redistributed, so the
+# files stay on the team's machines. Their ground truth and raw outputs are committed.
+experiments/scans/*bgetem*
+
 # Matteo's first synthetic set (7 Dec, commit 43909ba): images were written here; not committed
 experiments/scans/synth_*
 

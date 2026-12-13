@@ -449,9 +449,11 @@ def main() -> None:
     if not gt:
         raise SystemExit("ground_truth.csv has no rows (rows starting with # are ignored). Add one row per scan.")
     from common import SCANS_DIR
-    absent = [f for f in gt if not (SCANS_DIR / f).exists()]
+    # A document is scored when it has a scan or a committed result (the BG ETEM forms are not committed).
+    have_result = set().union(*(set(load_records(m)) for m in METHODS))
+    absent = [f for f in gt if not (SCANS_DIR / f).exists() and f not in have_result]
     if absent:
-        print(f"warning: no scan file for {', '.join(absent)} — left out of the evaluation")
+        print(f"warning: no scan file and no result for {', '.join(absent)} — left out of the evaluation")
         gt = {f: row for f, row in gt.items() if f not in absent}
     workers = load_workers()
     if args.common:

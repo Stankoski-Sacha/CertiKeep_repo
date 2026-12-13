@@ -47,12 +47,13 @@ def load_dir(folder: Path) -> dict[str, dict]:
 def cert_set(base: Path, gt_path: Path, scans: Path, folders: dict[str, str]) -> dict:
     """folders: method key in METHODS -> results folder name. Only documents that EVERY method has a result
     for are scored, so before/after compare the same documents even when a run was cut short."""
-    # real_* documents are personal and git-ignored: leave them out so the numbers can be rebuilt from the repo.
-    gt = {f: r for f, r in load_ground_truth(gt_path).items() if (scans / f).exists() and not f.startswith("real_")}
+    # Scored from the committed raw outputs, so the scan files themselves are not needed (the BG ETEM forms and the
+    # synthetic images are not committed). real_* documents are personal and git-ignored: always left out.
+    gt = {f: r for f, r in load_ground_truth(gt_path).items() if not f.startswith("real_")}
     loaded = {k: load_dir(base / folder) for k, folder in folders.items()}
     loaded = {k: v for k, v in loaded.items() if v}
     common = set.intersection(*(set(v) for v in loaded.values())) if loaded else set()
-    out = {"gt_all": gt, "gt": {f: r for f, r in gt.items() if f in common}, "runs": {}}
+    out = {"gt_all": {f: r for f, r in gt.items() if any(f in v for v in loaded.values())}, "gt": {f: r for f, r in gt.items() if f in common}, "runs": {}}
     gt = out["gt"]
     workers = load_workers()
     for key, recs_all in loaded.items():

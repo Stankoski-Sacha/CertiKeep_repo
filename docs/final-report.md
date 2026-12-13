@@ -168,7 +168,9 @@ number in this section from the committed raw outputs.
 | **Real documents** | 5 | typed by a person from each document, before the run | the team's own, redacted (names, photos, signatures, birth data blacked out) and used with the owners' consent: Cambridge English B2 certificate (phone photo, finger in frame), IELTS test report (scan), University of Luxembourg registration certificate (PDF, FR/EN/DE), Luxembourg driving licence (phone photo, glare), and the STM appointment letter (not a certificate, a trap) |
 
 The real documents are kept on one laptop and never committed (`real_*` is git-ignored); their raw outputs are not
-committed either, because they contain personal data. None of them is a construction training certificate: we
+committed either, because they contain personal data. The 6 BG ETEM forms the team filled in are not committed
+either: the form belongs to BG ETEM and we have no permission to redistribute it. Their correct answers and the
+model's raw outputs are committed, so their scores can still be checked. None of them is a construction training certificate: we
 could not get one in time, so they test real layouts, photos and scans, not our target document types.
 
 ### Baselines
@@ -481,8 +483,9 @@ Medium plan.
   hosting, and switching provider touches only `certikeep/extraction.py`. Without AI (Tesseract), accuracy drops to
   25–70 % (Section 4).
 - **Rights to our data:** customers own their workers' documents; we process them only under a data processing
-  agreement. Our test data is our own (synthetic and team-made), MIDV-2020 is a public research dataset, and the
-  blank BG ETEM form is downloaded from the publisher, not redistributed.
+  agreement. Our test data is our own (synthetic and team-made), MIDV-2020 is a public research dataset
+  (CC BY-SA 2.5), and the BG ETEM form is downloaded from the publisher and never redistributed: neither the blank
+  form nor the copies we filled in are in the repository. Our code is under the MIT licence.
 - **Regulation:** GDPR, including health data on medical certificates; the EU AI Act (Section 6).
 - **Single dependency:** Google Gemini for extraction. Mitigation above; a second provider would need its own
   evaluation run.
