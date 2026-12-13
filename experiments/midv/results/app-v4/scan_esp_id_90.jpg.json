@@ -1,0 +1,66 @@
+{
+  "file": "scan_esp_id_90.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "handwritten": false,
+  "mrz_checks": {},
+  "fields": {
+    "worker_name": {
+      "value": "IKER FIGUEROA GARRIDO",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2025-02-20",
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": "id_card",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "54685337J",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Spain",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "ESP",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "1969-02-16",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 3.0,
+  "usage": {
+    "prompt_token_count": 2418,
+    "candidates_token_count": 403,
+    "total_token_count": 2821
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"handwritten\": false,\n  \"mrz\": null,\n  \"worker_name\": {\n    \"value\": \"IKER FIGUEROA GARRIDO\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"20 02 2025\",\n    \"confidence\": \"high\"\n  },\n  \"renewal_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"id_card\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"54685337J\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Spain\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"ESP\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"16 02 1969\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

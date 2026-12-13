@@ -1,0 +1,71 @@
+{
+  "file": "scan_lva_passport_30.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "handwritten": false,
+  "mrz_checks": {
+    "id_number": "match",
+    "date_of_birth": "match",
+    "expiry_date": "match",
+    "sex": "match"
+  },
+  "fields": {
+    "worker_name": {
+      "value": "ANDREJS KUNDZIŅŠ",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2012-04-06",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2022-04-06",
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": "passport",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "LV4464935",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Latvia",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "LVA",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "1989-03-30",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 7.58,
+  "usage": {
+    "prompt_token_count": 2418,
+    "candidates_token_count": 471,
+    "total_token_count": 2889
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"handwritten\": false,\n  \"mrz\": \"P<LVAKUNDZINS<<ANDREJS<<<<<<<<<<<<<<<<<<<<<<\\nLV44649351LVA8903303M2204064300389<17707<<16\",\n  \"worker_name\": {\n    \"value\": \"ANDREJS KUNDZIŅŠ\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"06.04.2012.\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"06.04.2022.\",\n    \"confidence\": \"high\"\n  },\n  \"renewal_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"passport\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"LV4464935\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Latvia\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"LVA\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"30.03.1989.\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

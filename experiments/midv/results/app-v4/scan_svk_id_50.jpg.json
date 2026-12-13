@@ -1,0 +1,66 @@
+{
+  "file": "scan_svk_id_50.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "handwritten": false,
+  "mrz_checks": {},
+  "fields": {
+    "worker_name": {
+      "value": "Voja Mileusnić",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2013-05-06",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2023-05-06",
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": "id_card",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "SJ163617",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Slovakia",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "SVK",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "1980-08-17",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 3.53,
+  "usage": {
+    "prompt_token_count": 2418,
+    "candidates_token_count": 377,
+    "total_token_count": 2795
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"handwritten\": false,\n  \"mrz\": null,\n  \"worker_name\": {\n    \"value\": \"Voja Mileusnić\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"06.05.2013\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"06.05.2023\",\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"id_card\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"SJ163617\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Slovakia\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"SVK\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"17.08.1980\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  }\n}"
+}

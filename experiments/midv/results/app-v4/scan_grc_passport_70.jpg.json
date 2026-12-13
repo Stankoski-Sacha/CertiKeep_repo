@@ -1,0 +1,71 @@
+{
+  "file": "scan_grc_passport_70.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "handwritten": false,
+  "mrz_checks": {
+    "id_number": "match",
+    "date_of_birth": "match",
+    "expiry_date": "match",
+    "sex": "match"
+  },
+  "fields": {
+    "worker_name": {
+      "value": "NIKIFOROS MICHAILIDIS",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2018-04-02",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2023-04-02",
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": "passport",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "AN3902559",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Greece",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "GRC",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "1982-10-22",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 4.75,
+  "usage": {
+    "prompt_token_count": 2418,
+    "candidates_token_count": 451,
+    "total_token_count": 2869
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"handwritten\": false,\n  \"mrz\": \"P<GRCMICHAILIDIS<<NIKIFOROS<<<<<<<<<<<<<<<<<<\\nAN39025596GRC8210221M2304023<<<<<<<<<<<<<<06\",\n  \"worker_name\": {\n    \"value\": \"NIKIFOROS MICHAILIDIS\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"02 Apr 18\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"02 Apr 23\",\n    \"confidence\": \"high\"\n  },\n  \"renewal_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"passport\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"AN3902559\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Greece\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"GRC\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"22 Okt 82\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

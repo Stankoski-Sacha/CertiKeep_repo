@@ -1,0 +1,66 @@
+{
+  "file": "scan_esp_id_10.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "handwritten": false,
+  "mrz_checks": {},
+  "fields": {
+    "worker_name": {
+      "value": "ALBERTO ESCUDERO HERREROS",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2029-10-20",
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": "id_card",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "60641586E",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Spain",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "ESP",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "1998-07-22",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 8.64,
+  "usage": {
+    "prompt_token_count": 2418,
+    "candidates_token_count": 403,
+    "total_token_count": 2821
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"handwritten\": false,\n  \"mrz\": null,\n  \"worker_name\": {\n    \"value\": \"ALBERTO ESCUDERO HERREROS\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"20 10 2029\",\n    \"confidence\": \"high\"\n  },\n  \"renewal_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"id_card\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"60641586E\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Spain\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"ESP\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"22 07 1998\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

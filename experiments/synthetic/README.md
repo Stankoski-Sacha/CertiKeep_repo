@@ -30,4 +30,5 @@ random generator, so changing one document never changes the others. Raw outputs
 in `results/<method>/`.
 
 Fonts: Caveat, Kalam, Indie Flower, Shadows Into Light, Nothing You Could Do (Google Fonts, SIL Open Font
-License, `fonts/OFL.txt`).
+License, `fonts/OFL.txt`). Printed text: Liberation Sans and Serif (SIL Open Font License,
+`fonts/LICENSE-Liberation.txt`), taken from the system on Linux, else from `fonts/`.

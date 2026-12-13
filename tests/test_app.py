@@ -19,7 +19,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from certikeep import create_app  # noqa: E402
-from certikeep.domain import (add_months, mrz_check_digit, parse_mrz, parse_printed_date, status,  # noqa: E402
+from certikeep.domain import (add_months, mrz_check_digit, name_key, parse_mrz, parse_printed_date, status,  # noqa: E402
                               suggested_expiry, validate)
 from certikeep import extraction  # noqa: E402
 from certikeep.extraction import Extraction, parse_response  # noqa: E402
@@ -100,7 +100,10 @@ class AppFlow(unittest.TestCase):
         self.assertIn("calculated", page)
         self.assertIn("No expiry date is printed", page)
         self.assertIn("Needs review", page)                # still needs a person to confirm
-        self.assertIn("expiry_from_rule", self.c.get("/audit.csv").get_data(as_text=True))
+        audit = self.c.get("/audit.csv").get_data(as_text=True)
+        self.assertIn("expiry_from_rule", audit)
+        ai_row = next(line for line in audit.splitlines() if "ai_extracted" in line)
+        self.assertNotIn(expected, ai_row)                 # the AI's own answer stays as the AI gave it
 
     def test_printed_expiry_is_never_replaced_by_the_rule(self):
         doc = self.upload(fake({"worker_name": "Marc Weber", "certificate_type": "forklift",
@@ -318,6 +321,15 @@ class Domain(unittest.TestCase):
         self.assertEqual(ex.fields["issue_date"], "2025-03-14")
         self.assertIsNone(ex.fields["expiry_date"])   # garbage date -> None, never a guess
 
+    def test_html_entities_are_decoded(self):
+        raw = json.dumps({"readable": True,
+                          "worker_name": {"value": "Th&#233;r&egrave;se Perrin", "confidence": "high"}})
+        self.assertEqual(parse_response(raw).fields["worker_name"], "Thérèse Perrin")
+
+    def test_eszett_matches_capital_ss(self):
+        # German names printed in capitals write ß as SS.
+        self.assertEqual(name_key("Brita SPIESS"), name_key("Brita Spieß"))
+
     def test_garbage_response_is_unreadable(self):
         ex = parse_response("sorry, I cannot help")
         self.assertFalse(ex.readable)
@@ -356,6 +368,8 @@ class Domain(unittest.TestCase):
         self.assertEqual(parse_printed_date("01. 04. 1981"), date(1981, 4, 1))
         self.assertEqual(parse_printed_date("5 septembre 2026"), date(2026, 9, 5))
         self.assertEqual(parse_printed_date("17 Mar 23"), date(2023, 3, 17))
+        self.assertEqual(parse_printed_date("28/JAN/2023"), date(2023, 1, 28))    # IELTS form; once dropped
+        self.assertEqual(parse_printed_date("5-Sep-26"), date(2026, 9, 5))
         self.assertEqual(parse_printed_date("02 Okt 87", birth=True), date(1987, 10, 2))
         self.assertIsNone(parse_printed_date("not visible"))
 

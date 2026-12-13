@@ -1,0 +1,71 @@
+{
+  "file": "photo_grc_passport_46.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "handwritten": false,
+  "mrz_checks": {
+    "id_number": "match",
+    "date_of_birth": "corrected",
+    "expiry_date": "match",
+    "sex": "match"
+  },
+  "fields": {
+    "worker_name": {
+      "value": "POTHITI CHATZIIOANNOU",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2016-12-22",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2021-12-22",
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": "passport",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "AP0665525",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Greece",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "GRC",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "1972-02-23",
+      "confidence": "low"
+    },
+    "sex": {
+      "value": "F",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 3.52,
+  "usage": {
+    "prompt_token_count": 2426,
+    "candidates_token_count": 455,
+    "total_token_count": 2881
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"handwritten\": false,\n  \"mrz\": \"P<GRCCHATZIIOANNOU<<POTHITI<<<<<<<<<<<<<<<<<<<<\\nAP06655256GRC7202238F2112220<<<<<<<<<<<<<<08\",\n  \"worker_name\": {\n    \"value\": \"POTHITI CHATZIIOANNOU\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"22 Dec 16\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"22 Dec 21\",\n    \"confidence\": \"high\"\n  },\n  \"renewal_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"passport\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"AP0665525\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Greece\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"GRC\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"20 Feb 72\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"F\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

@@ -1,0 +1,66 @@
+{
+  "file": "scan_rus_internalpassport_30.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "handwritten": false,
+  "mrz_checks": {},
+  "fields": {
+    "worker_name": {
+      "value": "STANISLAV ALEKSANDROVICH KAZANETS",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": "other",
+      "confidence": "medium"
+    },
+    "id_number": {
+      "value": "4514806436",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Russia",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "RUS",
+      "confidence": "low"
+    },
+    "date_of_birth": {
+      "value": "2000-11-03",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 3.34,
+  "usage": {
+    "prompt_token_count": 2418,
+    "candidates_token_count": 399,
+    "total_token_count": 2817
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"handwritten\": false,\n  \"mrz\": null,\n  \"worker_name\": {\n    \"value\": \"STANISLAV ALEKSANDROVICH KAZANETS\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"renewal_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"medium\"\n  },\n  \"id_number\": {\n    \"value\": \"45 14 806436\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Russia\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"RUS\",\n    \"confidence\": \"low\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"03.11.2000\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

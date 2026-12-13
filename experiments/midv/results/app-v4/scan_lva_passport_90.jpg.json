@@ -1,0 +1,71 @@
+{
+  "file": "scan_lva_passport_90.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "handwritten": false,
+  "mrz_checks": {
+    "id_number": "match",
+    "date_of_birth": "match",
+    "expiry_date": "match",
+    "sex": "match"
+  },
+  "fields": {
+    "worker_name": {
+      "value": "OLIVJĒ LĪCIS",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2019-02-12",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2029-02-12",
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": "passport",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "LV8079914",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Latvia",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "LVA",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "2004-04-24",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 3.19,
+  "usage": {
+    "prompt_token_count": 2418,
+    "candidates_token_count": 439,
+    "total_token_count": 2857
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"handwritten\": false,\n  \"mrz\": \"P<LVALICIS<<OLIVJE<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\\nLV80799148LVA0404240M2902120240404<27655<<36\",\n  \"worker_name\": {\n    \"value\": \"OLIVJĒ LĪCIS\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"12.02.2019.\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"12.02.2029.\",\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"passport\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"LV8079914\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Latvia\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"LVA\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"24.04.2004.\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  }\n}"
+}

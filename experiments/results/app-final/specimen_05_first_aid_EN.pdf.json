@@ -1,0 +1,66 @@
+{
+  "file": "specimen_05_first_aid_EN.pdf",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "certificate",
+  "handwritten": false,
+  "mrz_checks": {},
+  "fields": {
+    "worker_name": {
+      "value": "Marc Weber",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "first_aid",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2024-12-10",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2026-12-10",
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "id_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_number": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country_code": {
+      "value": null,
+      "confidence": "low"
+    },
+    "date_of_birth": {
+      "value": null,
+      "confidence": "low"
+    },
+    "sex": {
+      "value": null,
+      "confidence": "low"
+    },
+    "address": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "latency_s": 1.62,
+  "usage": {
+    "prompt_token_count": 1858,
+    "candidates_token_count": 193,
+    "total_token_count": 2051
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"certificate\",\n  \"handwritten\": false,\n  \"mrz\": null,\n  \"worker_name\": {\n    \"value\": \"Marc Weber\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"first_aid\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"10 December 2024\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"10 December 2026\",\n    \"confidence\": \"high\"\n  },\n  \"renewal_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

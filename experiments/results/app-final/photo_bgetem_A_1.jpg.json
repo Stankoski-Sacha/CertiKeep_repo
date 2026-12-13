@@ -1,0 +1,66 @@
+{
+  "file": "photo_bgetem_A_1.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "certificate",
+  "handwritten": true,
+  "mrz_checks": {},
+  "fields": {
+    "worker_name": {
+      "value": "Marc Weber",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2025-03-04",
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "id_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_number": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country_code": {
+      "value": null,
+      "confidence": "low"
+    },
+    "date_of_birth": {
+      "value": null,
+      "confidence": "low"
+    },
+    "sex": {
+      "value": null,
+      "confidence": "low"
+    },
+    "address": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "latency_s": 2.0,
+  "usage": {
+    "prompt_token_count": 2390,
+    "candidates_token_count": 180,
+    "total_token_count": 2570
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"certificate\",\n  \"handwritten\": true,\n  \"mrz\": null,\n  \"worker_name\": {\n    \"value\": \"Marc Weber\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"forklift\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"04.03.2025\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"renewal_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  }\n}"
+}

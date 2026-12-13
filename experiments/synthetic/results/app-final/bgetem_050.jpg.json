@@ -1,0 +1,66 @@
+{
+  "file": "bgetem_050.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "certificate",
+  "handwritten": true,
+  "mrz_checks": {},
+  "fields": {
+    "worker_name": {
+      "value": "Lena Silva",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "forklift",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2026-02-19",
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "id_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_number": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country_code": {
+      "value": null,
+      "confidence": "low"
+    },
+    "date_of_birth": {
+      "value": null,
+      "confidence": "low"
+    },
+    "sex": {
+      "value": null,
+      "confidence": "low"
+    },
+    "address": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "latency_s": 6.42,
+  "usage": {
+    "prompt_token_count": 2418,
+    "candidates_token_count": 180,
+    "total_token_count": 2598
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"certificate\",\n  \"handwritten\": true,\n  \"mrz\": null,\n  \"worker_name\": {\n    \"value\": \"Lena Silva\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"forklift\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"19.02.2026\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"renewal_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  }\n}"
+}

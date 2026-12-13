@@ -1,0 +1,71 @@
+{
+  "file": "photo_lva_passport_24.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "handwritten": false,
+  "mrz_checks": {
+    "id_number": "match",
+    "date_of_birth": "match",
+    "expiry_date": "match",
+    "sex": "match"
+  },
+  "fields": {
+    "worker_name": {
+      "value": "ANDIS KRIEVINŠ",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2012-12-29",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2022-12-29",
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": "passport",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "LV5550323",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Latvia",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "LVA",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "1999-04-22",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 5.75,
+  "usage": {
+    "prompt_token_count": 2426,
+    "candidates_token_count": 437,
+    "total_token_count": 2863
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"handwritten\": false,\n  \"mrz\": \"P<LVAKRIEVINS<<ANDIS<<<<<<<<<<<<<<<<<<<<<<<<<\\nLV55503235LVA9904226M2212290220499<15462<<04\",\n  \"worker_name\": {\n    \"value\": \"ANDIS KRIEVINŠ\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"29.12.2012.\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"29.12.2022.\",\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"passport\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"LV5550323\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Latvia\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"LVA\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"22.04.1999.\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  }\n}"
+}

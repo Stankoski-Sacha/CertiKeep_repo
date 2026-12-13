@@ -1,0 +1,66 @@
+{
+  "file": "scan_rus_internalpassport_90.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "handwritten": false,
+  "mrz_checks": {},
+  "fields": {
+    "worker_name": {
+      "value": "LEV FILIPPOVICH POLYNOV",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": "other",
+      "confidence": "medium"
+    },
+    "id_number": {
+      "value": "4618801409",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Russia",
+      "confidence": "medium"
+    },
+    "issuing_country_code": {
+      "value": "RUS",
+      "confidence": "medium"
+    },
+    "date_of_birth": {
+      "value": "2004-10-12",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": "ПОС. ШЕСТИХИНО НЕКОУЗСКОГО Р-НА ЯРОСЛАВСКОЙ ОБЛ.",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 3.09,
+  "usage": {
+    "prompt_token_count": 2418,
+    "candidates_token_count": 421,
+    "total_token_count": 2839
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"handwritten\": false,\n  \"mrz\": null,\n  \"worker_name\": {\n    \"value\": \"LEV FILIPPOVICH POLYNOV\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": null,\n    \"confidence\": \"low\"\n  },\n  \"expiry_date\": {\n    \"value\": null,\n    \"confidence\": \"low\"\n  },\n  \"renewal_date\": {\n    \"value\": null,\n    \"confidence\": \"low\"\n  },\n  \"id_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"medium\"\n  },\n  \"id_number\": {\n    \"value\": \"46 18 801409\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Russia\",\n    \"confidence\": \"medium\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"RUS\",\n    \"confidence\": \"medium\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"12.10.2004\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": \"ПОС. ШЕСТИХИНО НЕКОУЗСКОГО Р-НА ЯРОСЛАВСКОЙ ОБЛ.\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

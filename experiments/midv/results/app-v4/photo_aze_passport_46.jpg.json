@@ -1,0 +1,71 @@
+{
+  "file": "photo_aze_passport_46.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "handwritten": false,
+  "mrz_checks": {
+    "id_number": "match",
+    "date_of_birth": "match",
+    "expiry_date": "match",
+    "sex": "match"
+  },
+  "fields": {
+    "worker_name": {
+      "value": "AYSEL AGHAYEVA",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2016-06-30",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2026-06-29",
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": "passport",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "C62990773",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Azerbaijan",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "AZE",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "1981-01-04",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "F",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 4.99,
+  "usage": {
+    "prompt_token_count": 2426,
+    "candidates_token_count": 466,
+    "total_token_count": 2892
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"handwritten\": false,\n  \"mrz\": \"PCAZEAGHAYEVA<<AYSEL<<<<<<<<<<<<<<<<<<<<<<<<<<<<\\nC629907737AZE8101040F26062990C17068<<<<<<<88\",\n  \"worker_name\": {\n    \"value\": \"AYSEL AGHAYEVA\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"30.06.2016\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"29.06.2026\",\n    \"confidence\": \"high\"\n  },\n  \"renewal_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"passport\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"C62990773\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Azerbaijan\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"AZE\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"04.01.1981\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"F\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

@@ -1,0 +1,66 @@
+{
+  "file": "scan_grc_passport_10.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "handwritten": false,
+  "mrz_checks": {},
+  "fields": {
+    "worker_name": {
+      "value": "EKTORAS DURENTIS",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2015-08-18",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2020-08-18",
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": "passport",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "AN6583040",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Greece",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "GRC",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "1974-09-17",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 4.67,
+  "usage": {
+    "prompt_token_count": 2418,
+    "candidates_token_count": 418,
+    "total_token_count": 2836
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"handwritten\": false,\n  \"mrz\": \"P<GRCDURENTIS<<EKTORAS<<<<<<<<<<<<<<<<<<<<<<<<<\\nAN65830409GRC7409174M2008181<<<<<<<<<<<<<08\",\n  \"worker_name\": {\n    \"value\": \"EKTORAS DURENTIS\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"18 Aug 15\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"18 Aug 20\",\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"passport\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"AN6583040\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Greece\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"GRC\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"17 Sep 74\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  }\n}"
+}

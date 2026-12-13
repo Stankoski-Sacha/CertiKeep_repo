@@ -66,6 +66,44 @@ For site and operations managers at small construction firms who need to keep wo
 
 Certificates arrive as scans, phone photos and PDFs in different layouts, so copying every name, certificate type and expiry date into a spreadsheet is slow and error-prone. AI-based document reading can extract the likely details and match them to a worker's record, while confidence checks send unclear cases to a person. It can also pre-fill renewal paperwork. A manager should still verify extracted dates and any role-specific legal requirements; AI should support compliance decisions, not make them unchecked.
 
+## 7. Milestone log
+
+Dates are taken from the git history. Full details: `docs/submission-one-page.md` (M2), `docs/m3-summary.md`,
+`docs/m4-summary.md` and `docs/final-report.md`.
+
+### M1–M2 (27 Oct 2026): problem, market and technical choice
+- Repository created; problem statement, users, market size (STATEC, Luxinnovation) and alternatives written.
+- Two candidate approaches compared on our first documents: Gemini (AI) and Tesseract OCR with rules (no AI).
+  Decision: Gemini, with a person confirming every value. Architecture diagram added.
+
+### Interviews (10 Nov 2026)
+- Interview A (HR, 36-person company) and interview B (owner, one-person business) added to this log (section 3).
+- Result: the segment is firms with 10+ employees; micro-businesses do not feel the problem.
+
+### M3 (16 Nov 2026): working MVP
+- 13 Nov: first website with Gemini extraction (Sacha).
+- 15–16 Nov: UI changes, lighter default model, backup model when the main one is overloaded, timeouts (Mattéo);
+  updated architecture diagram (Luc); README with run instructions, limitations and contributions.
+- Tag `m3`, M3 summary and video.
+
+### M4 (30 Nov 2026): measured and fixed
+- 28 Nov: experiment framework (`run_app.py`, `evaluate.py`); cost estimate for regular company use (Sacha).
+- 29 Nov: extraction prompt fixed and measured before/after; BG ETEM forklift forms filled in by hand.
+- 30 Nov: phone-photo test, costs and data protection; tag `m4`, M4 summary and narrated video.
+
+### Final (13 Dec 2026)
+- 5 Dec: 100 mock ID documents from MIDV-2020 tested (Sacha).
+- 6–7 Dec: app measured on 376 synthetic certificates; fixes from what it found (Mattéo).
+- 12 Dec: MIDV-2020 scored against its labels; extraction fixes; 130 synthetic certificates with handwriting and
+  defects; final results, costs and report draft (Sacha).
+- 13 Dec: team branches merged; 5 real documents of the team collected, redacted and tested before/after and with
+  Tesseract (app 18/20 → 19/20 core fields, Tesseract 5/20); date-converter bug (`28/JAN/2023` dropped) and the
+  audit-trail bug fixed; business case rewritten to the brief's 11 points; privacy and EU AI Act section;
+  README rewritten (Mattéo).
+- 13 Dec: final app run on all sets: team certificates 58/60 → 60/60, synthetic 98 % → 98 % with wrong values
+  presented as certain 6 → 2, ID documents 380/390 unchanged. Generator and MIDV download fixed to run on macOS.
+- Final results: `docs/final-results.md`. Tag `final-submission`.
+
 ## Sources
 
 - STATEC, *Le Luxembourg en chiffres 2024*, active enterprises by economic activity (Lustat D1300): https://statistiques.public.lu/dam-assets/catalogue-publications/luxembourg-en-chiffres/2024/luxembourg-en-chiffres-2024.pdf

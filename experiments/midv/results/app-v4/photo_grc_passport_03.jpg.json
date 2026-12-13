@@ -1,0 +1,71 @@
+{
+  "file": "photo_grc_passport_03.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "handwritten": false,
+  "mrz_checks": {
+    "id_number": "match",
+    "date_of_birth": "match",
+    "expiry_date": "match",
+    "sex": "match"
+  },
+  "fields": {
+    "worker_name": {
+      "value": "TELEMACHOS IOANNIDIS",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2016-04-24",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2021-04-24",
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": "passport",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "AN4125707",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Greece",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "GRC",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "1984-05-11",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 3.96,
+  "usage": {
+    "prompt_token_count": 2426,
+    "candidates_token_count": 447,
+    "total_token_count": 2873
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"handwritten\": false,\n  \"mrz\": \"P<GRCIOANNIDIS<<TELEMACHOS<<<<<<<<<<<<<<<<<<<\\nAN41257077GRC8405117M2104245<<<<<<<<<<<<<<02\",\n  \"worker_name\": {\n    \"value\": \"TELEMACHOS IOANNIDIS\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"24 Apr 16\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"24 Apr 21\",\n    \"confidence\": \"high\"\n  },\n  \"renewal_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"passport\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"AN4125707\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Greece\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"GRC\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"11 May 84\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

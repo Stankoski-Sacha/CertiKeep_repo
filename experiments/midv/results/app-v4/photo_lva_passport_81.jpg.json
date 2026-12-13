@@ -1,0 +1,71 @@
+{
+  "file": "photo_lva_passport_81.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "handwritten": false,
+  "mrz_checks": {
+    "id_number": "match",
+    "date_of_birth": "match",
+    "expiry_date": "match",
+    "sex": "match"
+  },
+  "fields": {
+    "worker_name": {
+      "value": "MARKUSS KĀRKLIŅŠ",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2017-08-17",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2027-08-17",
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": "passport",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "LV2571753",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Latvia",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "LVA",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "1963-01-13",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 3.09,
+  "usage": {
+    "prompt_token_count": 2426,
+    "candidates_token_count": 471,
+    "total_token_count": 2897
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"handwritten\": false,\n  \"mrz\": \"P<LVAKARKLINS<<MARKUSS<<<<<<<<<<<<<<<<<<<<<<<<<\\nLV25717536LVA6301134M2708171130163<12990<<92\",\n  \"worker_name\": {\n    \"value\": \"MARKUSS KĀRKLIŅŠ\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"17.08.2017.\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"17.08.2027.\",\n    \"confidence\": \"high\"\n  },\n  \"renewal_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"passport\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"LV2571753\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Latvia\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"LVA\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"13.01.1963.\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

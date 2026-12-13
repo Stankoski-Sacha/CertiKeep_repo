@@ -1,0 +1,71 @@
+{
+  "file": "photo_aze_passport_81.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "handwritten": false,
+  "mrz_checks": {
+    "id_number": "match",
+    "date_of_birth": "match",
+    "expiry_date": "match",
+    "sex": "match"
+  },
+  "fields": {
+    "worker_name": {
+      "value": "ELMIR CINGIZ OGLU ASADOV",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2016-09-15",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2026-09-14",
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": "passport",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "C41264844",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Azerbaijan",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "AZE",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "1956-08-15",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 3.0,
+  "usage": {
+    "prompt_token_count": 2426,
+    "candidates_token_count": 470,
+    "total_token_count": 2896
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"handwritten\": false,\n  \"mrz\": \"PCAZEASADOV<<ELMIR<<<<<<<<<<<<<<<<<<<<<<<<<<\\nC412648445AZE5608157M26091425LS820F<<<<<<<32\",\n  \"worker_name\": {\n    \"value\": \"ELMIR CINGIZ OGLU ASADOV\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"15.09.2016\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"14.09.2026\",\n    \"confidence\": \"high\"\n  },\n  \"renewal_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"passport\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"C41264844\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Azerbaijan\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"AZE\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"15.08.1956\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

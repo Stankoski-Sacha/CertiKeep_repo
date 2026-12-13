@@ -1,0 +1,66 @@
+{
+  "file": "photo_alb_id_46.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "handwritten": false,
+  "mrz_checks": {},
+  "fields": {
+    "worker_name": {
+      "value": "Arjana Chani",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2016-09-22",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2026-09-22",
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": "id_card",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "293268104",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Albania",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "ALB",
+      "confidence": "low"
+    },
+    "date_of_birth": {
+      "value": "1994-01-01",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "F",
+      "confidence": "high"
+    },
+    "address": {
+      "value": "Sarande, Sarande",
+      "confidence": "high"
+    }
+  },
+  "latency_s": 3.89,
+  "usage": {
+    "prompt_token_count": 2426,
+    "candidates_token_count": 416,
+    "total_token_count": 2842
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"handwritten\": false,\n  \"mrz\": null,\n  \"worker_name\": {\n    \"value\": \"Arjana Chani\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"22-09-2016\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"22-09-2026\",\n    \"confidence\": \"high\"\n  },\n  \"renewal_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"id_card\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"293268104\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Albania\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"ALB\",\n    \"confidence\": \"low\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"01-01-1994\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"F\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": \"Sarande, Sarande\",\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

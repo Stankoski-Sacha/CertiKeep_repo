@@ -132,6 +132,10 @@ def create_app(test_config: dict | None = None) -> Flask:
             if name and name_key(w["name"]) == name_key(name):
                 worker_id, name = w["id"], w["name"]
                 break
+        # What the AI itself answered, for the audit trail (before any rule adds a calculated expiry).
+        ai_answer = {"readable": ex.readable, "document_kind": ex.document_kind,
+                     **{f: ex.fields[f] for f in FIELDS},
+                     "confidence": {f: ex.confidences[f] for f in FIELDS}, "seconds": ex.latency_s}
         # No expiry printed but the type must be renewed by rule (forklift: yearly instruction):
         # suggest the date from the rule, marked as such; the review screen says it was calculated.
         if not ex.error and not ex.fields.get("expiry_date"):
@@ -155,10 +159,7 @@ def create_app(test_config: dict | None = None) -> Flask:
             log(doc_id, "system", "ai_failed", ex.error)
         else:
             # Certificate fields only: identity-document fields are personal data the app does not use.
-            log(doc_id, f"AI ({ex.model})", "ai_extracted",
-                {"readable": ex.readable, "document_kind": ex.document_kind,
-                 **{f: ex.fields[f] for f in FIELDS},
-                 "confidence": {f: ex.confidences[f] for f in FIELDS}, "seconds": ex.latency_s})
+            log(doc_id, f"AI ({ex.model})", "ai_extracted", ai_answer)
         db.commit()
 
     def start_ai(doc_id: int) -> None:

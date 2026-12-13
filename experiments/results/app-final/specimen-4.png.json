@@ -1,0 +1,66 @@
+{
+  "file": "specimen-4.png",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "certificate",
+  "handwritten": false,
+  "mrz_checks": {},
+  "fields": {
+    "worker_name": {
+      "value": "Sophie Martin",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "medical_fitness",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2026-10-02",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "id_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_number": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country_code": {
+      "value": null,
+      "confidence": "low"
+    },
+    "date_of_birth": {
+      "value": null,
+      "confidence": "low"
+    },
+    "sex": {
+      "value": null,
+      "confidence": "low"
+    },
+    "address": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "latency_s": 3.02,
+  "usage": {
+    "prompt_token_count": 2418,
+    "candidates_token_count": 371,
+    "total_token_count": 2789
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"certificate\",\n  \"handwritten\": false,\n  \"mrz\": null,\n  \"worker_name\": {\n    \"value\": \"Sophie Martin\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"medical_fitness\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"02/10/2026\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"renewal_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

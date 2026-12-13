@@ -1,0 +1,66 @@
+{
+  "file": "scan_aze_passport_50.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "identity_document",
+  "handwritten": false,
+  "mrz_checks": {},
+  "fields": {
+    "worker_name": {
+      "value": "CAVAD CEXOV",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "other",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2017-07-15",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2027-07-14",
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_type": {
+      "value": "passport",
+      "confidence": "high"
+    },
+    "id_number": {
+      "value": "C79102681",
+      "confidence": "high"
+    },
+    "issuing_country": {
+      "value": "Azerbaijan",
+      "confidence": "high"
+    },
+    "issuing_country_code": {
+      "value": "AZE",
+      "confidence": "high"
+    },
+    "date_of_birth": {
+      "value": "2002-07-01",
+      "confidence": "high"
+    },
+    "sex": {
+      "value": "M",
+      "confidence": "high"
+    },
+    "address": {
+      "value": null,
+      "confidence": "high"
+    }
+  },
+  "latency_s": 3.08,
+  "usage": {
+    "prompt_token_count": 2418,
+    "candidates_token_count": 467,
+    "total_token_count": 2885
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"identity_document\",\n  \"handwritten\": false,\n  \"mrz\": \"PCAZECHEKHOV<<CAVAD<<<<<<<<<<<<<<<<<<<<<<<<<<<<\\nC791026810AZE0207016M27071417WC8Y02<<<<<<94\",\n  \"worker_name\": {\n    \"value\": \"CAVAD CEXOV\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"other\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"15.07.2017\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"14.07.2027\",\n    \"confidence\": \"high\"\n  },\n  \"renewal_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"id_type\": {\n    \"value\": \"passport\",\n    \"confidence\": \"high\"\n  },\n  \"id_number\": {\n    \"value\": \"C79102681\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country\": {\n    \"value\": \"Azerbaijan\",\n    \"confidence\": \"high\"\n  },\n  \"issuing_country_code\": {\n    \"value\": \"AZE\",\n    \"confidence\": \"high\"\n  },\n  \"date_of_birth\": {\n    \"value\": \"01.07.2002\",\n    \"confidence\": \"high\"\n  },\n  \"sex\": {\n    \"value\": \"M\",\n    \"confidence\": \"high\"\n  },\n  \"address\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

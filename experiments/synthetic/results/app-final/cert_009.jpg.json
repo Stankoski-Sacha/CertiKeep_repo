@@ -1,0 +1,66 @@
+{
+  "file": "cert_009.jpg",
+  "method": "app",
+  "model": "gemini-3.5-flash-lite",
+  "readable": true,
+  "document_kind": "certificate",
+  "handwritten": false,
+  "mrz_checks": {},
+  "fields": {
+    "worker_name": {
+      "value": "NOAH FISCHER",
+      "confidence": "high"
+    },
+    "certificate_type": {
+      "value": "working_at_height",
+      "confidence": "high"
+    },
+    "issue_date": {
+      "value": "2026-11-05",
+      "confidence": "high"
+    },
+    "expiry_date": {
+      "value": "2029-11-05",
+      "confidence": "high"
+    },
+    "renewal_date": {
+      "value": null,
+      "confidence": "high"
+    },
+    "id_type": {
+      "value": null,
+      "confidence": "low"
+    },
+    "id_number": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country": {
+      "value": null,
+      "confidence": "low"
+    },
+    "issuing_country_code": {
+      "value": null,
+      "confidence": "low"
+    },
+    "date_of_birth": {
+      "value": null,
+      "confidence": "low"
+    },
+    "sex": {
+      "value": null,
+      "confidence": "low"
+    },
+    "address": {
+      "value": null,
+      "confidence": "low"
+    }
+  },
+  "latency_s": 1.87,
+  "usage": {
+    "prompt_token_count": 2418,
+    "candidates_token_count": 198,
+    "total_token_count": 2616
+  },
+  "raw": "{\n  \"readable\": true,\n  \"document_kind\": \"certificate\",\n  \"handwritten\": false,\n  \"mrz\": null,\n  \"worker_name\": {\n    \"value\": \"NOAH FISCHER\",\n    \"confidence\": \"high\"\n  },\n  \"certificate_type\": {\n    \"value\": \"working_at_height\",\n    \"confidence\": \"high\"\n  },\n  \"issue_date\": {\n    \"value\": \"05.11.2026\",\n    \"confidence\": \"high\"\n  },\n  \"expiry_date\": {\n    \"value\": \"5 November 2029\",\n    \"confidence\": \"high\"\n  },\n  \"renewal_date\": {\n    \"value\": null,\n    \"confidence\": \"high\"\n  },\n  \"notes\": null\n}"
+}

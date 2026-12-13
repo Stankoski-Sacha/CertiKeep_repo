@@ -65,8 +65,8 @@ def strip_accents(text: str) -> str:
 
 
 def name_key(name: str | None) -> str:
-    """Order- and accent-insensitive key: 'NÉRÉ Mattéo' == 'Mattéo Néré'."""
-    tokens = re.findall(r"[a-z]+", strip_accents(name or "").lower())
+    """Order- and accent-insensitive key: 'NÉRÉ Mattéo' == 'Mattéo Néré', 'SPIESS' == 'Spieß'."""
+    tokens = re.findall(r"[a-z]+", strip_accents(name or "").casefold())
     return " ".join(sorted(tokens))
 
 
@@ -134,7 +134,8 @@ _MONTHS = {
     "dez": 12, "dezember": 12,
 }
 _PRINTED_NUMERIC = re.compile(r"(\d{1,2})\s*[./\- ]\s*(\d{1,2})\s*[./\- ]\s*(\d{4}|\d{2})\.?")
-_PRINTED_WORDS = re.compile(r"(\d{1,2})(?:er|st|nd|rd|th)?\.?\s*([a-z]{3,9})\.?(?:\s*/\s*[a-z]{3,9}\.?)?\s*(\d{4}|\d{2})")
+# Day, month name and year may be separated by spaces, dots, slashes or dashes ("28/JAN/2023", "5-Sep-26").
+_PRINTED_WORDS = re.compile(r"(\d{1,2})(?:er|st|nd|rd|th)?[\s./\-]*([a-z]{3,9})\.?(?:\s*/\s*[a-z]{3,9}\.?)?[\s./\-]*(\d{4}|\d{2})")
 
 
 def _year(yy: str, birth: bool, today: date) -> int:

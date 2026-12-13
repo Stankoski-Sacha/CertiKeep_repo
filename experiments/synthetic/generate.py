@@ -43,10 +43,19 @@ S271_URL = "https://medien.bgetem.de/medienportal/artikel/UzI3MQ--/@@download/do
 DPI = 200
 PT = DPI / 72                      # PDF points -> pixels
 HAND_FONTS = ["Caveat.ttf", "Kalam.ttf", "IndieFlower.ttf", "ShadowsIntoLight.ttf", "NothingYouCouldDo.ttf"]
-SANS = "/usr/share/fonts/liberation-sans-fonts/LiberationSans-Regular.ttf"
-SANS_BOLD = "/usr/share/fonts/liberation-sans-fonts/LiberationSans-Bold.ttf"
-SERIF = "/usr/share/fonts/liberation-serif-fonts/LiberationSerif-Regular.ttf"
-SERIF_BOLD = "/usr/share/fonts/liberation-serif-fonts/LiberationSerif-Bold.ttf"
+
+
+def _liberation(family: str, name: str) -> str:
+    """Liberation font from the system (Linux), else the copy in fonts/ (macOS, Windows)."""
+    system = Path(f"/usr/share/fonts/liberation-{family}-fonts/{name}")
+    return str(system if system.exists() else FONTS / name)
+
+
+SANS = _liberation("sans", "LiberationSans-Regular.ttf")
+SANS_BOLD = _liberation("sans", "LiberationSans-Bold.ttf")
+SERIF = _liberation("serif", "LiberationSerif-Regular.ttf")
+SERIF_BOLD = _liberation("serif", "LiberationSerif-Bold.ttf")
+
 COLUMNS = ["file", "worker_name", "certificate_type", "issue_date", "expiry_date", "renewal_date", "readable",
            "source", "kind", "language", "layout", "handwritten_dates", "defects", "notes"]
 
